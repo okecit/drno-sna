@@ -4,40 +4,68 @@
 .drno-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
 .drno-take { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0; }
 .drno-banner { border: 1px solid var(--color-warn); color: var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
-/* ---------- Shell: sidebar + konten ---------- */
-.drno-shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 18px; align-items: start; }
-.drno-main { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
-.drno-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--color-panel); border: 1px solid var(--color-border-line);
-  border-radius: 12px; padding: 10px 8px 12px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; }
-.side-h { font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--color-fg-muted); padding: 12px 10px 4px; }
-.side-h:first-child { padding-top: 4px; }
-.drno-tab { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: none; border-radius: 8px; padding: 8px 10px;
-  font: inherit; font-size: 14px; color: var(--color-fg); cursor: pointer; }
-.drno-tab svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-.drno-tab:hover { background: var(--color-bg); color: var(--brand-accent); }
-.drno-tab[aria-selected="true"] { background: color-mix(in srgb, var(--brand-blue) 12%, transparent); color: var(--brand-accent); font-weight: var(--cds-font-weight-medium); box-shadow: inset 3px 0 0 var(--brand-teal); }
-.drno-tab[aria-selected="true"] svg { opacity: 1; }
-.side-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 14px; color: var(--color-fg-muted); border-radius: 8px; }
-.side-more summary::-webkit-details-marker { display: none; }
-.side-more summary::before { content: "›"; display: inline-block; width: 18px; text-align: center; transition: transform .15s; }
-.side-more[open] summary::before { transform: rotate(90deg); }
-.side-more .drno-tab { padding-left: 24px; }
-.side-insight { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 10px; cursor: pointer;
-  font: inherit; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: 13px; color: #fff; background: var(--brand-grad); box-shadow: 0 4px 14px rgba(20,48,107,.25); }
-.side-insight:hover { filter: brightness(1.08); }
+/* ---------- Shell: sidebar tetap + top bar + konten ---------- */
+.drno { display: grid !important; grid-template-columns: var(--side-w, 216px) minmax(0, 1fr); gap: 0 !important; min-height: 100vh; transition: grid-template-columns .2s; }
+.drno.rail { --side-w: 68px; }
+.drno-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; background: var(--side-bg); border-right: 1px solid var(--card-line);
+  display: flex; flex-direction: column; box-sizing: border-box; padding: 0 0 16px; z-index: 30; }
+.side-logo { display: flex; align-items: center; justify-content: center; padding: 16px 14px 10px; min-height: 64px; box-sizing: border-box; }
+.side-logo img { display: block; max-width: 100%; height: auto; }
+/* Pelat putih agar logo navy tetap kontras di tema gelap */
+.side-logo { background: #fff; margin: 8px; border-radius: 10px; padding: 8px 10px; min-height: 52px; }
+.side-logo .logo-mark { display: none; width: 40px; }
+.drno.rail .side-logo .logo-full { display: none; } .drno.rail .side-logo .logo-mark { display: block; }
+.side-nav { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; }
+.side-h { font-size: 13px; font-weight: 700; color: var(--color-fg); padding: 14px 6px 8px; margin-bottom: 6px; border-bottom: 1px solid var(--card-line); white-space: nowrap; }
+.drno-tab { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: none; border-radius: 6px; padding: 10px 10px;
+  font: inherit; font-size: 13px; color: var(--color-fg); cursor: pointer; white-space: nowrap; }
+.drno-tab svg { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.drno-tab:hover { background: var(--ui-indigo-soft); }
+.drno-tab[aria-selected="true"] { background: var(--ui-indigo); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(61,64,133,.28); }
+.drno-tab.nomatch { display: none; }
+.drno.rail .side-h { font-size: 0; padding: 8px 0 0; margin: 0 6px 6px; }
+.drno.rail .drno-tab { justify-content: center; font-size: 0; gap: 0; padding: 11px 0; }
+.drno-body { min-width: 0; display: flex; flex-direction: column; }
+.drno-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 22px; min-height: 60px; box-sizing: border-box;
+  background: var(--side-bg); border-bottom: 1px solid var(--card-line); }
+.top-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.top-ic { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--card-line); background: var(--card-bg); color: var(--color-fg); cursor: pointer; padding: 0; }
+.top-ic svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.top-ic:hover { background: var(--ui-indigo-soft); }
+#side-toggle { border: 0; width: 28px; height: 28px; }
+.drno.rail #side-toggle svg { transform: rotate(180deg); }
+.top-search { display: flex; align-items: center; gap: 8px; width: min(360px, 32vw); border: 1px solid var(--card-line); border-radius: 999px; padding: 0 12px; background: var(--card-bg); }
+.top-search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 14px; padding: 8px 0; color: var(--color-fg); outline: none; }
+.top-search svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; flex: none; }
+.drno-badge { flex: none; }
+#top-user .drno-userbar { margin: 0; gap: 8px; }
+#top-user .drno-userbar a { color: var(--ui-indigo); }
+#top-user .drno-userbar button { border-color: #f6b4b4; color: #e04848; background: #fff1f1; }
+.drno-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 16px 22px 40px; }
+/* Pita halaman (indigo) dengan tab saudara di kanan */
+.pg-band { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-radius: 10px; padding: 12px 14px;
+  background: linear-gradient(90deg, var(--ui-indigo), var(--ui-indigo-2, #5b5fa8)); color: #fff; box-shadow: 0 6px 18px rgba(61,64,133,.18); }
+.pg-band > div:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 18rem; }
+.pg-band b { font-size: 15px; }
+.pg-band .drno-take { color: rgba(255,255,255,.85); font-style: italic; font-size: 12.5px; }
+.pg-band .drno-take .dash-skeleton { background: rgba(255,255,255,.3); }
+.pg-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-pills button { font: inherit; font-size: 12.5px; font-weight: 600; border: 0; border-radius: 6px; padding: 8px 12px; background: transparent; color: #fff; cursor: pointer; }
+.pg-pills button:hover { background: rgba(255,255,255,.12); }
+.pg-pills button[aria-current="true"] { background: rgba(20,22,60,.45); }
+.pg-pills button.pg-report { background: #fff; color: var(--ui-indigo); }
 @media (max-width: 900px) {
-  .drno-shell { grid-template-columns: 1fr; }
-  .drno-side { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; }
-  .drno-side .side-h { width: 100%; padding: 6px 6px 2px; }
-  .drno-side .drno-tab { width: auto; }
-  .side-more { width: 100%; } .side-insight { width: 100%; margin-top: 6px; }
+  .drno { grid-template-columns: minmax(0, 1fr); }
+  .drno-side { position: fixed; left: 0; top: 0; width: 240px; transform: translateX(-100%); transition: transform .2s; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .drno.side-open .drno-side { transform: none; }
+  .drno.rail .side-h { font-size: 13px; padding: 14px 6px 8px; } .drno.rail .drno-tab { justify-content: flex-start; font-size: 13px; gap: 10px; padding: 10px; }
+  .drno.rail .side-logo .logo-full { display: block; } .drno.rail .side-logo .logo-mark { display: none; }
+  .drno-top { padding: 10px 16px; flex-wrap: wrap; }
+  .top-title { font-size: 13px; letter-spacing: .04em; }
+  .top-search { order: 10; width: 100%; }
+  .drno-main { padding: 14px 16px 32px; }
+  .drno-badge { display: none !important; }
 }
-/* Halaman Network: menu pindah ke puncak panel Settings (di atas pengaturan) agar graf memakai lebar penuh */
-.drno-shell.nav-in-sna { grid-template-columns: minmax(0, 1fr); }
-#sx-nav-slot .drno-side { position: static; max-height: none; overflow: visible; background: none; border: 0; border-bottom: 1px solid var(--color-border-line);
-  border-radius: 0; padding: 0 0 8px; margin-bottom: 6px; }
-#sx-nav-slot .drno-tab { padding: 6px 8px; font-size: 13px; }
-#sx-nav-slot .side-insight { margin-top: 10px; padding: 10px 8px; font-size: 12px; }
 /* ---------- Modul baru ---------- */
 .drno-filters input.sx-search { min-width: 14rem; }
 .drno td a { color: var(--brand-accent); }
@@ -161,43 +189,121 @@
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 .drno ol, .drno ul { margin: 0; padding-left: 1.2rem; font-size: var(--cds-font-size-body); }
 .drno li { margin-bottom: 4px; }
+/* ---------- Kartu bergaya ringkasan ---------- */
+.drno-card { background: var(--card-bg) !important; border: 1px solid var(--card-line) !important; border-radius: 12px !important; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.drno-card > h3:first-child, .drno-card > .vos-bar:first-child h3 { font-size: 15px; font-weight: 700; }
+.drno-card > h3:first-child + .drno-note, .drno-card > .vos-bar:first-child + .drno-note { font-style: italic; margin: -4px calc(-1 * var(--cds-pad-lg)) 6px; padding: 0 var(--cds-pad-lg) 12px; border-bottom: 1px solid var(--card-line); }
+.sx-panel { background: var(--card-bg); border-color: var(--card-line); border-radius: 12px; }
+.drno th { background: var(--card-bg); }
+.drno-kpi { box-shadow: none; }
+.drno-kpi .v { color: var(--color-fg); font-family: var(--font-anthropic-sans); font-weight: 700; }
+.drno-banner { background: var(--card-bg); }
+.btn-brand, .sx-apply { background: var(--ui-indigo) !important; }
+.sx-seg button[aria-pressed="true"] { border-color: var(--ui-indigo); color: var(--ui-indigo); background: var(--ui-indigo-soft); }
+.drno-card .card-head { display: flex; flex-direction: column; gap: 2px; margin: calc(-1 * var(--cds-pad-lg)) calc(-1 * var(--cds-pad-lg)) 6px; padding: 14px var(--cds-pad-lg) 12px; border-bottom: 1px solid var(--card-line); }
+.card-head b { font-size: 15px; } .card-head i { font-size: 12px; color: var(--color-fg-muted); }
+/* Kartu statistik (unggahan per platform) */
+.sum-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 14px; }
+.stat-card { padding: 0 !important; gap: 0 !important; }
+.stat-card .card-head { margin: 0; }
+.stat-b { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.stat-ic { width: 52px; height: 52px; border-radius: 10px; display: grid; place-items: center; background: var(--ui-indigo-soft); color: var(--ui-indigo); flex: none; }
+.stat-ic svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stat-v { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.stat-b i { font-size: 12px; color: var(--color-fg-muted); align-self: flex-end; margin-bottom: 6px; }
+/* Kartu sentimen (positif/netral/negatif) */
+.sent-card { position: relative; overflow: hidden; padding: 14px 16px !important; gap: 4px !important; }
+.sent-card .sh { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.sent-card .sh svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sent-card .sv { display: flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sent-card .chip { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; }
+.sent-card .sub { font-size: 12px; color: var(--color-fg-muted); }
+.sent-card .sub b { color: var(--color-fg); }
+.sent-card .ghost { position: absolute; right: -18px; top: 50%; transform: translateY(-50%); width: 110px; height: 110px; opacity: .1; fill: none; stroke: currentColor; stroke-width: 2.4; }
+/* Analisis nada per platform */
+.tone { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(16rem, 1.3fr) minmax(14rem, 1fr); gap: 20px; align-items: center; }
+@media (max-width: 1000px) { .tone { grid-template-columns: 1fr; } }
+.tone-list { display: flex; flex-direction: column; gap: 8px; max-height: 20rem; overflow: auto; padding: 2px; }
+.tone-item { display: flex; align-items: center; gap: 10px; font: inherit; font-size: 13px; text-align: left; border: 1px solid var(--card-line); border-radius: 10px; padding: 7px 10px; background: var(--card-bg); color: var(--color-fg); cursor: pointer; }
+.tone-item:hover { border-color: var(--ui-indigo-2, #5b5fa8); }
+.tone-item[aria-pressed="true"] { border-color: var(--ui-indigo); background: var(--ui-indigo-soft); box-shadow: 0 0 0 1px var(--ui-indigo); }
+.tone-item .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ui-indigo); color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+.tone-item .av svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+.tone-item .nm { flex: 1; }
+.tone-item .ct { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.tone-donut { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tone-donut b { font-size: 15px; }
+.tone-bars { display: flex; flex-direction: column; gap: 10px; }
+.tone-bar { border: 1px solid var(--card-line); border-radius: 10px; padding: 10px 14px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-size: 13px; }
+.tone-bar .pc { font-weight: 700; text-align: right; }
+.tone-bar .tr { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.tone-bar .tr span { display: block; height: 100%; border-radius: 4px; }
+.tone-bar .n { grid-column: 1 / -1; font-size: 12px; color: var(--color-fg-muted); }
+/* Distribusi geospasial */
+.geo-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px; }
+.geo-card { border: 1px solid var(--card-line); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px; background: var(--card-bg); box-shadow: 0 1px 3px rgba(16,24,40,.05); }
+.geo-card .pc { font-style: italic; color: var(--color-fg-muted); font-size: 12px; }
+.geo-card .tr { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.geo-card .tr span { display: block; height: 100%; background: linear-gradient(90deg, var(--ui-indigo), var(--ui-indigo-2, #5b5fa8)); border-radius: 4px; }
+.geo-card .of { color: var(--color-fg-muted); font-size: 12px; align-self: center; }
+.geo-card button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--card-line); background: var(--card-bg); color: var(--color-fg); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.geo-card button svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+.geo-card button:hover { background: var(--ui-indigo); color: #fff; }
 </style>
 
 <div class="drno">
-  <header class="drno-head">
-    <h1 id="judul"><img class="drno-logo" src="assets/drno-logo.webp" alt="DRNO — Digital Radicalization Network Observatory" width="900" height="162"></h1>
-    <div class="drno-head-meta"><b>Observatorium riset</b><span>Jaringan &amp; narasi radikalisasi digital · Indonesia</span><span class="drno-badge" id="drno-mode-badge">Memuat data…</span></div>
-  </header>
-  <div class="drno-banner" id="banner">Memuat status sumber data…</div>
-  <p class="drno-take" id="takeaway">Dashboard riset atas <span data-source="overview" data-field="total_posts" data-row="0" class="dash-skeleton">—</span> unggahan dari <span data-source="overview" data-field="total_accounts" data-row="0" class="dash-skeleton">—</span> akun berpseudonim; <span data-source="overview" data-field="manual_review_queue" data-row="0" class="dash-skeleton">—</span> unggahan menunggu validasi manual peneliti.</p>
-
-  <div class="drno-shell">
-  <nav class="drno-side" role="tablist" aria-label="Menu DRNO">
+  <aside class="drno-side" id="drno-side">
+    <div class="side-logo"><img class="logo-full" src="assets/drno-logo.webp" alt="DRNO — Digital Radicalization Network Observatory" width="900" height="162"><img class="logo-mark" src="assets/drno-icon.png" alt="DRNO" width="64" height="64"></div>
+  <nav class="side-nav" role="tablist" aria-label="Menu DRNO">
     <div class="side-h">Dashboard</div>
-    <button class="drno-tab" role="tab" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
-    <button class="drno-tab" role="tab" data-tab="platform" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Per platform</button>
-    <button class="drno-tab" role="tab" data-tab="narasi" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>Narrative intelligence</button>
+    <button class="drno-tab" role="tab" title="Summary" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-6"/></svg>Summary</button>
+    <button class="drno-tab" role="tab" title="Per platform" data-tab="platform" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Per platform</button>
+    <button class="drno-tab" role="tab" title="Narrative intelligence" data-tab="narasi" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>Narrative intelligence</button>
     <div class="side-h">Analisis</div>
-    <button class="drno-tab" role="tab" data-tab="sna" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Network</button>
-    <button class="drno-tab" role="tab" data-tab="entity" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Entity Explorer</button>
-    <button class="drno-tab" role="tab" data-tab="geo" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Geospasial</button>
-    <button class="drno-tab" role="tab" data-tab="mention" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Mention Explorer</button>
+    <button class="drno-tab" role="tab" title="Network" data-tab="sna" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Network</button>
+    <button class="drno-tab" role="tab" title="Entity Explorer" data-tab="entity" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Entity Explorer</button>
+    <button class="drno-tab" role="tab" title="Geospasial" data-tab="geo" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Geospasial</button>
+    <button class="drno-tab" role="tab" title="Mention Explorer" data-tab="mention" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Mention Explorer</button>
     <div class="side-h">Reporting</div>
-    <button class="drno-tab" role="tab" data-tab="report" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/></svg>Custom Report</button>
-    <button class="drno-tab" role="tab" data-tab="templates" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Report Templates</button>
-    <button class="drno-tab" role="tab" data-tab="generated" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 4v16M9 4v16M13 4l6 16"/></svg>Generated Reports</button>
-    <details class="side-more">
-      <summary>More Modules</summary>
-      <button class="drno-tab" role="tab" data-tab="temporal" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Temporal</button>
-      <button class="drno-tab" role="tab" data-tab="teori" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Lensa teori</button>
-      <button class="drno-tab" role="tab" data-tab="metode" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Metode &amp; etika</button>
-    </details>
-    <button class="side-insight" id="btn-insight" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>Quick Insight</button>
+    <button class="drno-tab" role="tab" title="Custom Report" data-tab="report" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3 3 3-3"/></svg>Custom Report</button>
+    <button class="drno-tab" role="tab" title="Report Templates" data-tab="templates" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Report Templates</button>
+    <button class="drno-tab" role="tab" title="Generated Reports" data-tab="generated" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 21h16M12 3v12M7 10l5 5 5-5"/></svg>Generated Reports</button>
+    <div class="side-h">Riset</div>
+    <button class="drno-tab" role="tab" title="Temporal" data-tab="temporal" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Temporal</button>
+    <button class="drno-tab" role="tab" title="Lensa teori" data-tab="teori" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 9h16M9 4v16"/><path d="M4 4h16v16H4z"/></svg>Lensa teori</button>
+    <button class="drno-tab" role="tab" title="Metode &amp; etika" data-tab="metode" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Metode &amp; etika</button>
   </nav>
+  </aside>
+
+  <div class="drno-body">
+  <header class="drno-top">
+    <button class="top-ic" id="side-toggle" type="button" title="Ciutkan / buka menu" aria-controls="drno-side"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <h1 class="top-title" id="judul">Digital Radicalization Network Observatory</h1>
+    <span class="drno-badge" id="drno-mode-badge">Memuat data…</span>
+    <label class="top-search"><input id="top-q" type="search" placeholder="Search" aria-label="Cari menu"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>
+    <button class="top-ic" id="btn-insight" type="button" title="Quick Insight"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button>
+    <button class="top-ic" id="theme-btn" type="button" title="Ganti tema terang / gelap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <div id="top-user"></div>
+  </header>
   <div class="drno-main">
+  <div class="drno-banner" id="banner">Memuat status sumber data…</div>
+  <div class="pg-band">
+    <div><b id="pg-title">Summary</b><p class="drno-take" id="takeaway">Dashboard riset atas <span data-source="overview" data-field="total_posts" data-row="0" class="dash-skeleton">—</span> unggahan dari <span data-source="overview" data-field="total_accounts" data-row="0" class="dash-skeleton">—</span> akun berpseudonim; <span data-source="overview" data-field="manual_review_queue" data-row="0" class="dash-skeleton">—</span> unggahan menunggu validasi manual peneliti.</p></div>
+    <div class="pg-pills" id="pg-pills"></div>
+  </div>
 
   <!-- OVERVIEW -->
   <section class="drno-page on" id="overview">
+    <div class="sum-row" id="sum-plat" data-source="platform_summary"></div>
+    <div class="sum-row" id="sum-sent" data-source="platform_sentiment"></div>
+    <div class="drno-card">
+      <div class="card-head"><b id="nada">Analisis Nada per Platform</b><i>sebaran sentimen unggahan (hasil mesin) pada setiap platform yang dipantau</i></div>
+      <div class="tone" id="sum-tone" data-source="platform_sentiment platform_summary"></div>
+    </div>
+    <div class="drno-card">
+      <div class="card-head"><b id="sebaran">Analisis Geospasial: Distribusi Penyebutan Wilayah</b><i>provinsi yang paling sering disebut dalam unggahan; buka menu Geospasial untuk peta lengkap</i></div>
+      <div class="geo-cards" id="sum-geo" data-source="geo_provinces"></div>
+    </div>
     <div class="drno-kpis">
       <div class="drno-card drno-kpi"><span class="l">Total unggahan</span><span class="v dash-skeleton" data-source="overview" data-field="total_posts" data-row="0">—</span></div>
       <div class="drno-card drno-kpi"><span class="l">Akun berpseudonim</span><span class="v dash-skeleton" data-source="overview" data-field="total_accounts" data-row="0">—</span></div>
@@ -307,7 +413,6 @@
   <section class="drno-page" id="sna">
     <div class="sx">
       <aside class="sx-panel" id="sx-left" data-source="sna_nodes sna_edges">
-        <div id="sx-nav-slot"></div>
         <div class="sx-h">Settings</div>
         <div class="sx-h">Tampilan</div>
         <div class="sx-seg" data-key="view"><button data-v="vos">VOSviewer</button><button data-v="density">Density</button><button data-v="graph">Graf</button></div>
@@ -569,7 +674,7 @@
     </div>
   </section>
   </div><!-- /drno-main -->
-  </div><!-- /drno-shell -->
+  </div><!-- /drno-body -->
 
   <div class="rpt-overlay" id="rpt-overlay" hidden>
     <div class="rpt-sheet">
@@ -1948,10 +2053,99 @@
   });
   document.getElementById('ins-close').addEventListener('click', () => insDlg.close ? insDlg.close() : insDlg.removeAttribute('open'));
 
+  // ---------- summary (overview) ----------
+  const SV = (p) => `<svg viewBox="0 0 24 24">${p}</svg>`;
+  const PLAT_IC = {   // ikon generik (bukan logo merek)
+    news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4"/>',
+    facebook: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.7-3.2 3-5 6-5s5.3 1.8 6 5"/><path d="M16 5a3 3 0 0 1 0 6M17.5 14c2 .5 3.2 2.2 3.5 5"/>',
+    instagram: '<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
+    x: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    youtube: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+    reddit: '<path d="M4 5h16v10H9l-5 4z"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/>',
+    _: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  };
+  const SENT_META = [
+    ['positif', 'Sentimen Positif', 'var(--pos)', '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'],
+    ['netral', 'Sentimen Netral', 'var(--neu)', '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>'],
+    ['negatif', 'Sentimen Negatif', 'var(--neg)', '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="m12 7.3-2 4 3 2-2 4"/>'],
+  ];
+  const short = (n) => n >= 1e6 ? d3.format('.1f')(n / 1e6) + 'jt' : n >= 1e4 ? d3.format('.1f')(n / 1e3) + 'rb' : fmt(n);
+  let toneSel = '';
+  function drawSummary() {
+    const pc = document.getElementById('sum-plat');
+    if (prep(pc, ['platform_summary'])) {
+      const rows = st('platform_summary').data.slice().sort((a, b) => num(b.posts) - num(a.posts));
+      pc.innerHTML = rows.map((r) => {
+        const nm = PLAT_ID[r.platform] || r.platform;
+        return `<div class="drno-card stat-card"><div class="card-head"><b>Unggahan ${esc(nm)}</b><i>total unggahan ${esc(nm)} yang terkumpul</i></div>` +
+          `<div class="stat-b"><span class="stat-ic">${SV(PLAT_IC[r.platform] || PLAT_IC._)}</span><span class="stat-v">${fmt(num(r.posts))}</span><i>unggahan</i></div></div>`;
+      }).join('');
+    }
+    const sc = document.getElementById('sum-sent');
+    if (prep(sc, ['platform_sentiment'])) {
+      const rows = st('platform_sentiment').data, tot = d3.sum(rows, (r) => num(r.posts)) || 1;
+      sc.innerHTML = SENT_META.map(([k, label, color, ic]) => {
+        const n = d3.sum(rows.filter((r) => r.sentiment === k), (r) => num(r.posts));
+        return `<div class="drno-card sent-card" style="color:${color}"><div class="sh">${SV(ic)}<span style="color:var(--color-fg)">${label}</span></div>` +
+          `<div class="sv"><span style="color:var(--color-fg)">${short(n)}</span><span class="chip" style="background:color-mix(in srgb, ${color} 15%, transparent)">${pct(n / tot)}</span></div>` +
+          `<div class="sub"><b>${fmt(n)}</b> dari ${fmt(tot)} unggahan berlabel</div><svg class="ghost" viewBox="0 0 24 24">${ic}</svg></div>`;
+      }).join('');
+    }
+    drawTone(); drawSumGeo();
+  }
+  function drawTone() {
+    const el = document.getElementById('sum-tone');
+    if (!prep(el, ['platform_sentiment'])) return;
+    const rows = st('platform_sentiment').data;
+    const plats = d3.rollups(rows, (v) => d3.sum(v, (r) => num(r.posts)), (r) => r.platform).sort((a, b) => b[1] - a[1]);
+    const items = [['', d3.sum(plats, (p) => p[1])], ...plats];
+    if (!items.some(([p]) => p === toneSel)) toneSel = '';
+    const list = document.createElement('div'); list.className = 'tone-list';
+    items.forEach(([p, n]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tone-item'; b.setAttribute('aria-pressed', String(p === toneSel));
+      const nm = p ? (PLAT_ID[p] || p) : 'Semua platform';
+      b.innerHTML = `<span class="av">${SV(PLAT_IC[p] || PLAT_IC._)}</span><span class="nm">${esc(nm)}</span><span class="ct">${fmt(n)} unggahan</span>`;
+      b.addEventListener('click', () => { toneSel = p; drawTone(); });
+      list.appendChild(b);
+    });
+    const sel = rows.filter((r) => !toneSel || r.platform === toneSel);
+    const tot = d3.sum(sel, (r) => num(r.posts)) || 1;
+    const parts = SENT_META.map(([k, label, color]) => ({ k, label: label.replace('Sentimen ', ''), color, n: d3.sum(sel.filter((r) => r.sentiment === k), (r) => num(r.posts)) }));
+    const mid = document.createElement('div'); mid.className = 'tone-donut';
+    mid.innerHTML = `<b>${esc(toneSel ? (PLAT_ID[toneSel] || toneSel) : 'Semua platform')}</b>`;
+    const S = 230, R = S / 2 - 6, svg = d3.select(mid).append('svg').attr('width', S).attr('height', S).attr('viewBox', `0 0 ${S} ${S}`).append('g').attr('transform', `translate(${S / 2},${S / 2})`);
+    const arc = d3.arc().innerRadius(R * 0.5).outerRadius(R).cornerRadius(3).padAngle(0.012);
+    const pie = d3.pie().sort(null).value((d) => d.n)(parts);
+    svg.selectAll('path').data(pie).join('path').attr('d', arc).attr('fill', (d) => d.data.color).append('title').text((d) => `${d.data.label}: ${fmt(d.data.n)} (${pct(d.data.n / tot)})`);
+    pie.filter((d) => d.data.n / tot >= 0.05).forEach((d) => {
+      const [x, y] = arc.centroid(d);
+      svg.append('text').attr('x', x).attr('y', y + 4).attr('text-anchor', 'middle').text(d3.format('.0%')(d.data.n / tot))
+        .style('font-size', '12px').style('font-weight', 700).attr('fill', '#fff').attr('paint-order', 'stroke').attr('stroke', 'rgba(0,0,0,.25)').attr('stroke-width', 2);
+    });
+    svg.append('circle').attr('r', R * 0.42).attr('fill', 'var(--card-bg)').attr('stroke', 'var(--card-line)');
+    svg.append('g').attr('transform', 'translate(-20,-20) scale(1.67)').attr('fill', 'none').attr('stroke', 'var(--ui-indigo)').attr('stroke-width', 1.6)
+      .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').html(PLAT_IC[toneSel] || PLAT_IC._);
+    const bars = document.createElement('div'); bars.className = 'tone-bars';
+    bars.innerHTML = parts.map((d) => `<div class="tone-bar"><span>${d.label}:</span><span class="pc" style="color:${d.color}">${pct(d.n / tot)}</span>` +
+      `<div class="tr"><span style="width:${(100 * d.n / tot).toFixed(1)}%;background:${d.color}"></span></div><span class="n">${fmt(d.n)} unggahan</span></div>`).join('');
+    el.replaceChildren(list, mid, bars);
+  }
+  function drawSumGeo() {
+    const el = document.getElementById('sum-geo');
+    if (!prep(el, ['geo_provinces'])) return;
+    const rows = st('geo_provinces').data.filter((r) => num(r.posts) > 0).sort((a, b) => num(b.posts) - num(a.posts));
+    const tot = d3.sum(rows, (r) => num(r.posts));
+    if (!rows.length) { el.innerHTML = '<div class="drno-note" style="padding:20px 0">Belum ada unggahan yang menyebut wilayah pada data ini.</div>'; return; }
+    el.innerHTML = rows.slice(0, 10).map((r) => `<div class="geo-card"><span>${esc(r.province)}</span><span class="pc">${d3.format('.2%')(num(r.posts) / tot)}</span>` +
+      `<div class="tr"><span style="width:${(100 * num(r.posts) / num(rows[0].posts)).toFixed(1)}%"></span></div>` +
+      `<span class="of">${fmt(num(r.posts))} dari ${fmt(tot)}</span><button type="button" title="Buka di peta Geospasial" data-geo>${SV('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 13l2-2 2 2M12 11v6"/>')}</button></div>`).join('');
+    el.querySelectorAll('[data-geo]').forEach((b) => b.addEventListener('click', () => root.querySelector('.drno-tab[data-tab="geo"]').click()));
+  }
+
   // ---------- tabs ----------
   function drawCurrent() {
     drawKPIs(); drawBanner();
-    if (current === 'overview') drawWeekly();
+    if (current === 'overview') { drawSummary(); drawWeekly(); }
     if (current === 'platform') drawPlatform();
     if (current === 'narasi') { drawContext(); drawStance(); drawKeywords(); drawTriggers(); drawHidden(); drawNarr(); drawCommunityContext(); }
     if (current === 'sna') drawSX();
@@ -1964,22 +2158,64 @@
     if (current === 'templates') drawTemplates();
     if (current === 'generated') drawGenerated();
   }
-  // Di halaman Network, menu dipindah ke puncak panel Settings (di atas pengaturan) agar graf SNA lebih lebar
-  const nav = root.querySelector('.drno-side'), shell = root.querySelector('.drno-shell');
-  function placeNav() {
-    const inSna = current === 'sna', slot = document.getElementById('sx-nav-slot');
-    if (inSna && nav.parentElement !== slot) slot.appendChild(nav);
-    if (!inSna && nav.parentElement !== shell) shell.insertBefore(nav, shell.firstElementChild);
-    shell.classList.toggle('nav-in-sna', inSna);
+  // ---------- shell: sidebar, pita halaman, pencarian, tema ----------
+  const tabs = [...root.querySelectorAll('.drno-tab')];
+  const groupOf = new Map(); let grp = [];
+  root.querySelectorAll('.side-nav > *').forEach((n) => { if (n.classList.contains('side-h')) { grp = []; } else if (n.classList.contains('drno-tab')) { grp.push(n); groupOf.set(n, grp); } });
+  let railByUser = false;
+  try { railByUser = localStorage.getItem('drno-rail') === '1'; } catch (e) { /* abaikan */ }
+  const narrow = () => matchMedia('(max-width: 900px)').matches;
+  // Di halaman Network menu diciutkan menjadi ikon agar graf SNA memakai lebar penuh
+  function placeNav() { root.classList.toggle('rail', !narrow() && (railByUser || current === 'sna')); }
+  document.getElementById('side-toggle').addEventListener('click', () => {
+    if (narrow()) { root.classList.toggle('side-open'); return; }
+    railByUser = !root.classList.contains('rail');
+    try { localStorage.setItem('drno-rail', railByUser ? '1' : '0'); } catch (e) { /* abaikan */ }
+    root.classList.toggle('rail', railByUser);
+  });
+  // Mobile: klik di luar menu menutup laci menu
+  root.querySelector('.drno-body').addEventListener('click', (ev) => { if (root.classList.contains('side-open') && !ev.target.closest('#side-toggle')) root.classList.remove('side-open'); });
+  function drawBand(btn) {
+    document.getElementById('pg-title').textContent = btn.textContent.trim();
+    const pills = document.getElementById('pg-pills'); pills.innerHTML = '';
+    const sibs = groupOf.get(btn) || [btn];
+    sibs.forEach((t) => {
+      const p = document.createElement('button'); p.type = 'button'; p.textContent = t.textContent.trim();
+      if (t === btn) p.setAttribute('aria-current', 'true');
+      p.addEventListener('click', () => t.click()); pills.appendChild(p);
+    });
+    if (!sibs.some((t) => t.dataset.tab === 'report')) {
+      const r = document.createElement('button'); r.type = 'button'; r.className = 'pg-report'; r.textContent = 'Reporting';
+      r.addEventListener('click', () => root.querySelector('.drno-tab[data-tab="report"]').click()); pills.appendChild(r);
+    }
   }
-  root.querySelectorAll('.drno-tab').forEach((b) => b.addEventListener('click', () => {
+  const q = document.getElementById('top-q');
+  q.addEventListener('input', () => { const s = q.value.trim().toLowerCase(); tabs.forEach((t) => t.classList.toggle('nomatch', !!s && !t.textContent.toLowerCase().includes(s))); });
+  q.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { const t = tabs.find((x) => !x.classList.contains('nomatch')); if (t) { t.click(); q.value = ''; q.dispatchEvent(new Event('input')); } } });
+  const themeBtn = document.getElementById('theme-btn');
+  function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+  try { setTheme(localStorage.getItem('drno-theme')); } catch (e) { /* abaikan */ }
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const t = dark ? 'light' : 'dark'; setTheme(t);
+    try { localStorage.setItem('drno-theme', t); } catch (e) { /* abaikan */ }
+    drawCurrent();
+  });
+  // Bilah pengguna (mode PHP) dan status muat dipindah ke top bar / area konten
+  const ub = document.querySelector('.drno-userbar'); if (ub) document.getElementById('top-user').appendChild(ub);
+  const main = root.querySelector('.drno-main');
+  ['drno-meta', 'drno-boot-error'].forEach((id) => { const n = document.getElementById(id); if (n) main.prepend(n); });
+  tabs.forEach((b) => b.addEventListener('click', () => {
     current = b.dataset.tab;
-    placeNav();
-    root.querySelectorAll('.drno-tab').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    placeNav(); drawBand(b);
+    root.classList.remove('side-open');
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     root.querySelectorAll('.drno-page').forEach((p) => p.classList.toggle('on', p.id === current));
     dash.setLink(current);
+    window.scrollTo(0, 0);
     drawCurrent();
   }));
+  placeNav(); drawBand(tabs[0]);
   const startTab = location.hash.slice(1);
   if (['overview', 'platform', 'narasi', 'sna', 'entity', 'geo', 'mention', 'report', 'templates', 'generated', 'temporal', 'teori', 'metode'].includes(startTab)) {
     const b = root.querySelector(`.drno-tab[data-tab="${startTab}"]`);

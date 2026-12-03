@@ -17,22 +17,39 @@
   --brand-navy: #14306b; --brand-blue: #1e63b8; --brand-teal: #13998c; --brand-green: #3dbb7a;
   --brand-grad: linear-gradient(90deg, var(--brand-navy), var(--brand-blue) 35%, var(--brand-teal) 70%, var(--brand-green));
   --brand-accent: var(--brand-blue);
+  /* Shell dashboard (sidebar putih, kartu putih di latar abu, aksen indigo) */
+  --app-bg: #f4f5f9; --card-bg: #ffffff; --card-line: #e8e9f0; --side-bg: #ffffff;
+  --ui-indigo: #3d4085; --ui-indigo-2: #5b5fa8; --ui-indigo-soft: rgba(61,64,133,.08); --track: #e6e7ee;
+  --pos: #10c99a; --neu: #3b82f6; --neg: #f26464;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #1c1c1a; --color-panel: #252523; --color-fg: #ecebe6; --color-fg-muted: #a3a19a;
-    --color-border-line: #3a3936; --color-warn: #f59e0b;
-    --cds-surface-popover: #2b2b28; --cds-border: #45443f; --cds-text-secondary: #a3a19a;
-    --cds-chart-axis: #4a4944; --cds-chart-grid: #34332f; --cds-chart-reference: #7c7a73; --cds-chart-muted: #5f5e58;
-    --brand-accent: #5aa2f0;
+  :root:not([data-theme="light"]) {
+    --color-bg: #15161c; --color-panel: #1c1e26; --color-fg: #ecebe6; --color-fg-muted: #a3a19a;
+    --color-border-line: #2e3140; --color-warn: #f59e0b;
+    --cds-surface-popover: #23252f; --cds-border: #3a3d4d; --cds-text-secondary: #a3a19a;
+    --cds-chart-axis: #4a4c58; --cds-chart-grid: #2c2e39; --cds-chart-reference: #7c7a73; --cds-chart-muted: #5f5e58;
+    --brand-accent: #8b90e8;
+    --app-bg: #111218; --card-bg: #1b1d25; --card-line: #2a2d3a; --side-bg: #171920;
+    --ui-indigo: #5d62b8; --ui-indigo-soft: rgba(139,144,232,.16); --track: #2c2f3c;
   }
 }
-html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
-#dash-root { max-width: 1600px; margin: 0 auto; padding: 20px 24px 40px; box-sizing: border-box; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+    --color-bg: #15161c; --color-panel: #1c1e26; --color-fg: #ecebe6; --color-fg-muted: #a3a19a;
+    --color-border-line: #2e3140; --color-warn: #f59e0b;
+    --cds-surface-popover: #23252f; --cds-border: #3a3d4d; --cds-text-secondary: #a3a19a;
+    --cds-chart-axis: #4a4c58; --cds-chart-grid: #2c2e39; --cds-chart-reference: #7c7a73; --cds-chart-muted: #5f5e58;
+    --brand-accent: #8b90e8;
+    --app-bg: #111218; --card-bg: #1b1d25; --card-line: #2a2d3a; --side-bg: #171920;
+    --ui-indigo: #5d62b8; --ui-indigo-soft: rgba(139,144,232,.16); --track: #2c2f3c;
+}
+:root[data-theme="light"] { color-scheme: light; }
+html, body { margin: 0; background: var(--app-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#dash-root { margin: 0; padding: 0; box-sizing: border-box; }
 .dash-skeleton { color: transparent !important; background: linear-gradient(90deg, var(--color-border-line), var(--color-panel), var(--color-border-line)); background-size: 200% 100%; animation: drno-sk 1.4s infinite; border-radius: 6px; min-height: 1em; }
 @keyframes drno-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 #drno-boot-error { display: none; border: 1px solid var(--color-bad); color: var(--color-bad); padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
-#drno-meta { font-size: 12px; color: var(--color-fg-muted); margin: 0 0 8px; }
+#drno-meta { font-size: 12px; color: var(--color-fg-muted); margin: 0; }
 /* Header merek: pelat putih agar logo (navy) tetap kontras di mode gelap */
 .drno-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #fff; border-radius: 12px;
   padding: 14px 22px; position: relative; overflow: hidden; box-shadow: 0 1px 2px rgba(20,48,107,.06), 0 6px 24px rgba(20,48,107,.07); }
