@@ -15,6 +15,7 @@ RUN grep -v -E "transformers|sentence-transformers|bertopic|spacy|igraph|leidena
 COPY backend/drno backend/drno
 COPY scripts scripts
 COPY deploy/static-site deploy/static-site
+COPY deploy/ego-sample deploy/ego-sample
 COPY exports exports
 COPY deploy/vps/worker_loop.sh /worker_loop.sh
 CMD ["bash", "/worker_loop.sh"]

@@ -18,6 +18,7 @@ Sistem riset akademik untuk analisis jaringan sosial (SNA) wacana radikalisasi d
 ## Status cabang (Des 2026)
 - `perbaikan-relevansi`: filter relevansi + kartu "Di luar topik" + pembersihan kata kunci umum (80 tes lolos di cabang berikutnya).
 - `fitur-ego-network` (turunan dari di atas): tab Ego-network (admin), `data.php` menolak `ego_*` untuk viewer, tab dibuang dari HTML non-admin.
+- Tab ego di VPS diaktifkan lewat `DRNO_EGO=sample` di `.env`, lalu `./deploy/vps/drno.sh update` dan `run-now` (worker meneruskan `--ego sample`). Bawaan `off`.
 - Belum di-deploy ke VPS. Angka dashboard akan turun drastis setelah filter relevansi aktif; kabari pengguna laporan lebih dulu.
 
 ## Gaya kerja pemilik

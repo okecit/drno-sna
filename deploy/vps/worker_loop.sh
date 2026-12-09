@@ -102,11 +102,15 @@ run_cycle() {
   rm -rf /tmp/exports_real /tmp/site_new
   python -m drno.analyze --out /tmp/exports_real || { log "analisis gagal"; return 1; }
   cd "$APP" || return 1
-  python scripts/build_static_site.py --data /tmp/exports_real --out /tmp/site_new >/dev/null || { log "perakitan situs gagal"; return 1; }
+  python scripts/build_static_site.py --data /tmp/exports_real --out /tmp/site_new "${EGO_ARGS[@]}" >/dev/null || { log "perakitan situs gagal"; return 1; }
   sync_site /tmp/site_new || { log "penyalinan situs gagal"; return 1; }
   log "situs diperbarui dengan data nyata"
 }
 
+# Tab Ego-network (admin saja). Mati bawaan; hanya "sample" (data ILUSTRASI) yang boleh diaktifkan dari .env.
+# Data ego nyata tidak pernah dirakit di server: lihat docs/crawling_nyata.md (versi lokal).
+EGO_ARGS=()
+if [ "${DRNO_EGO:-off}" = "sample" ]; then EGO_ARGS=(--ego sample); log "tab Ego-network aktif (data ilustrasi, admin saja)"; fi
 log "worker mulai; interval ${INTERVAL} jam"
 if [ -z "${DRNO_PSEUDONYM_KEY:-}" ] || [ "${#DRNO_PSEUDONYM_KEY}" -lt 32 ]; then
   log "FATAL: DRNO_PSEUDONYM_KEY kosong/terlalu pendek (min. 32)"; sleep 600; exit 1
@@ -114,7 +118,7 @@ fi
 cd "$APP/backend" && python -m drno.maintenance wait-db || { log "FATAL: database tidak siap"; exit 1; }
 if [ ! -f "$SITE/data/manifest.json" ]; then
   log "situs belum ada: tayangkan data sintetis sebagai tampilan awal"
-  cd "$APP" && python scripts/build_static_site.py --data exports --out /tmp/site_init >/dev/null && sync_site /tmp/site_init || log "gagal merakit tampilan awal"
+  cd "$APP" && python scripts/build_static_site.py --data exports --out /tmp/site_init "${EGO_ARGS[@]}" >/dev/null && sync_site /tmp/site_init || log "gagal merakit tampilan awal"
 fi
 fix_site_permissions || log "gagal menormalkan izin volume situs"
 [ -f "$SITE/private/setup_key.txt" ] && log "Kode setup admin sudah dibuat. Ambil dengan: ./deploy/vps/drno.sh setup-key"
