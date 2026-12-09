@@ -18,7 +18,7 @@ import math
 import re
 from collections import Counter
 
-from .keywords import KeywordDictionary, load_review, normalize
+from .keywords import GENERIC_FORMAL, KeywordDictionary, load_review, normalize
 
 TRIGGER_GROUPS = {"ideologis", "jaringan_ekstrem"}
 
@@ -35,6 +35,7 @@ satu dua tiga empat lima ada adanya oleh terhadap kepada sendiri baru lain lainn
 bukan bila guna hati sebut disebut istilah begitu begini memang sebenarnya benar betul paling makin semakin
 sama beda kata bilang tahu lihat dengar baca jangan boleh bisa pernah selalu sering kadang nanti tadi
 """.split())
+STOPWORDS |= GENERIC_FORMAL  # kosakata berita/formal (memberikan, memiliki, seluruh, ...) bukan kandidat istilah tersembunyi
 # Kosakata keagamaan umum: lazim di semua wacana keislaman, jadi tidak informatif sebagai istilah tersembunyi
 GENERIC_RELIGIOUS = set("islam allah agama muslim umat quran ayat nabi rasul ustadz ustaz ulama iman sholat shalat doa".split())
 
@@ -126,8 +127,11 @@ def disguised_variants(posts, kd: KeywordDictionary, min_count: int = 1) -> list
             for (tok, target, kind), n in seen.most_common() if n >= min_count]
 
 
-def associated_terms(posts, kd: KeywordDictionary, top: int = 40, min_df: int = 3, min_lift: float = 3.0) -> list[dict]:
-    """Istilah (uni/bigram) yang berasosiasi kuat dengan unggahan berpenanda pemicu."""
+def associated_terms(posts, kd: KeywordDictionary, top: int = 40, min_df: int = 3, min_lift: float = 3.0, max_df: float = 0.15) -> list[dict]:
+    """Istilah (uni/bigram) yang berasosiasi kuat dengan unggahan berpenanda pemicu.
+
+    max_df: pada korpus >= 200 unggahan, istilah yang muncul di lebih dari sebagian ini dibuang; kata yang ada di
+    mana-mana bukan penanda wacana, hanya gaya bahasa korpus (mis. berita)."""
     trig = set(_trigger_terms(kd))
     known = {v for e in kd.current.terms.values() for v in e["variants"]} | set(kd.current.terms)
     # Potongan istilah kamus multi-kata ("kafir", "harbi" dari "kafir harbi") bukan temuan baru
@@ -148,7 +152,10 @@ def associated_terms(posts, kd: KeywordDictionary, top: int = 40, min_df: int = 
             B.update(g)
     if nA < 3:
         return []
-    vocab = [x for x, n in A.items() if n >= min_df and x not in known and not all(part in known for part in x.split())]
+    n_all = max(1, nA + nB)
+    # Batas frekuensi hanya bermakna pada korpus besar; pada korpus kecil persentase terlalu kasar.
+    df_ok = (lambda x, n: True) if n_all < 200 else (lambda x, n: (n + B.get(x, 0)) / n_all <= max_df)
+    vocab = [x for x, n in A.items() if n >= min_df and x not in known and not all(part in known for part in x.split()) and df_ok(x, n)]
     alpha = 0.5
     a0 = alpha * max(1, len(vocab))
     out = []

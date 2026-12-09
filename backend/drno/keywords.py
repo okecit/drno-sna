@@ -34,6 +34,19 @@ GROUPS = {
 # Istilah keagamaan umum = pembanding, BUKAN sinyal ekstremisme
 BASELINE_GROUPS = {"keagamaan"}
 
+# Istilah kamus yang terlalu luas untuk menandai sebuah unggahan sebagai "di topik" (lazim di berita/politik umum).
+# Tetap dicocokkan sebagai penanda, tetapi sendirian tidak cukup membuat unggahan dianggap relevan.
+BROAD_TERMS = {"toleransi", "demokrasi", "sekularisme", "intoleransi"}
+
+# Kosakata berita/formal yang sangat umum. Bukan istilah tersembunyi dan tidak boleh masuk kamus lewat tinjauan.
+GENERIC_FORMAL = set("""
+memberikan memiliki seluruh kembali anggota menyatakan mengatakan menjadi melakukan menurut terkait sejumlah berbagai
+pihak merupakan menyampaikan mengungkapkan menjelaskan mengikuti memberi membuat mengambil menggunakan mendapat
+mendapatkan menunjukkan bersama selama sekitar sejak kemudian sementara sebuah sebanyak tersebut diduga disebut
+dilakukan diberikan dimiliki dibuat diambil digunakan berada berdasarkan bagian kegiatan masyarakat indonesia
+negara pemerintah daerah wilayah kasus proses hasil tindakan upaya program lembaga organisasi kelompok
+""".split())
+
 # Varian transliterasi Arab-Indonesia & salah eja yang umum (dapat diperluas peneliti)
 TRANSLIT = {
     "thaghut": ["thogut", "taghut", "thagut", "toghut", "taghout"],
@@ -85,6 +98,8 @@ def load_review(path: str | None = None) -> tuple[dict, set]:
         if not t:
             continue
         if d.get("decision") == "accept" and d.get("group") in REVIEW_GROUPS:
+            if t in GENERIC_FORMAL:
+                continue  # kata berita umum: diabaikan walau pernah diterima (membuat semua unggahan "cocok")
             accepted[t] = d["group"]
         elif d.get("decision") == "reject":
             rejected.add(t)
@@ -207,6 +222,43 @@ class KeywordDictionary:
 
     def history(self) -> list[dict]:
         return [{k: v for k, v in asdict(x).items() if k != "terms"} | {"n_terms": len(x.terms)} for x in self.versions]
+
+    def core_terms(self) -> set[str]:
+        """Istilah inti (kamus v1.0-v1.1) yang cukup spesifik untuk menandai unggahan sebagai 'di topik'.
+
+        Dikecualikan: kelompok pembanding keagamaan, istilah terlalu luas (BROAD_TERMS), dan istilah tambahan hasil
+        tinjauan (v1.2+) yang bisa berupa kata umum; istilah itu tetap tampil sebagai penanda, bukan penentu relevansi."""
+        base = self.versions[1] if len(self.versions) > 1 else self.current
+        return {t for t, e in base.terms.items() if set(e["groups"]) - BASELINE_GROUPS and t not in BROAD_TERMS}
+
+
+def mark_on_topic(posts: list[dict], core: set[str], max_depth: int = 6) -> None:
+    """Tandai tiap unggahan dengan `on_topic` dan `topic_via` ('sendiri' | 'percakapan' | '').
+
+    Unggahan relevan bila memuat istilah inti. Komentar/balasan tanpa istilah inti ikut relevan bila
+    induk percakapannya relevan (rantai reply_to), karena komentar itu bagian dari percakapan yang sama."""
+    own = {p["post_id"]: bool(core & set(p.get("keyword_matched") or [])) for p in posts}
+    parent = {p["post_id"]: p.get("reply_to") for p in posts}
+    memo: dict[str, bool] = {}
+
+    def via_thread(pid: str, depth: int = 0) -> bool:
+        par = parent.get(pid)
+        if par is None or par not in own or depth >= max_depth:
+            return False
+        if own[par]:
+            return True
+        if par not in memo:
+            memo[par] = via_thread(par, depth + 1)
+        return memo[par]
+
+    for p in posts:
+        pid = p["post_id"]
+        if own[pid]:
+            p["on_topic"], p["topic_via"] = True, "sendiri"
+        elif via_thread(pid):
+            p["on_topic"], p["topic_via"] = True, "percakapan"
+        else:
+            p["on_topic"], p["topic_via"] = False, ""
 
 
 # ---------------- Parser Boolean ----------------

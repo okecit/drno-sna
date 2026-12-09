@@ -310,6 +310,7 @@
       <div class="drno-card drno-kpi"><span class="l">Interaksi teramati</span><span class="v dash-skeleton" data-source="overview" data-field="total_interactions" data-row="0">—</span></div>
       <div class="drno-card drno-kpi"><span class="l">Antrean validasi manual</span><span class="v dash-skeleton" data-source="overview" data-field="manual_review_queue" data-row="0">—</span></div>
       <div class="drno-card drno-kpi"><span class="l">Klasifikasi tidak pasti</span><span class="v dash-skeleton" data-source="overview" data-field="uncertain_share" data-row="0">—</span></div>
+      <div class="drno-card drno-kpi" title="Unggahan yang terkumpul tetapi tidak memuat istilah inti kamus dan bukan bagian percakapan di topik; tidak ikut dihitung."><span class="l">Di luar topik (tidak dihitung)</span><span class="v dash-skeleton" data-source="overview" data-field="off_topic_share" data-row="0">—</span></div>
     </div>
     <div class="drno-card">
       <h3 id="tren">Tren percakapan per minggu dan platform</h3>
@@ -798,7 +799,8 @@
       if (o.status !== 'ok') { if (anyErr(['overview'])) { el.classList.remove('dash-skeleton'); el.textContent = '—'; } return; }
       el.classList.remove('dash-skeleton');
       const v = o.data[0][el.dataset.field];
-      el.textContent = el.dataset.field === 'uncertain_share' ? pct(num(v)) : fmt(num(v));
+      if (v === undefined || v === '') { el.textContent = '—'; return; }  // ekspor lama tanpa kolom ini
+      el.textContent = ['uncertain_share', 'off_topic_share'].includes(el.dataset.field) ? pct(num(v)) : fmt(num(v));
     });
   }
   function weeksFrom(rows) { return [...new Set(rows.map((r) => r.week))].sort(); }

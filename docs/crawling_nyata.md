@@ -52,3 +52,13 @@ tidak perlu: file itu memuat teks unggahan; dashboard hanya butuh agregat.
 1. Anotasi manual sampel acak (dua pengode) untuk konteks, stance, dan sentimen.
 2. Laporkan Cohen's kappa dan precision/recall per kategori.
 3. Laporkan versi kamus, rentang waktu, query asli per platform, dan isi `runs.jsonl`/`collection_run`.
+
+## Relevansi: yang dihitung dashboard
+
+Sumber berbasis Page/akun (`facebook_sc`, `x_sc`, `instagram_sc`, `instagram`) menyimpan semua posting karena daftar Page
+adalah kerangka sampelnya. Agar ringkasan tidak dipenuhi unggahan di luar topik, `python -m drno.analyze` memakai
+`--relevance topic` (bawaan): hanya unggahan **di topik** yang dihitung, yaitu yang memuat istilah inti kamus v1.0-v1.1
+(tanpa kelompok pembanding keagamaan dan istilah terlalu luas), serta komentar/balasan pada percakapan yang induknya di topik.
+Unggahan lain tetap ada di store; jumlahnya tampil di `overview.csv` (`total_collected`, `off_topic_posts`, `off_topic_share`).
+Pakai `--relevance all` untuk perilaku lama. Istilah tinjauan (v1.2+) tetap menjadi penanda, bukan penentu relevansi, dan
+kosakata berita umum (`GENERIC_FORMAL` di `keywords.py`) tidak bisa diterima lewat tinjauan.

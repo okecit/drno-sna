@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from . import discovery, explorer, nlp, sna
-from .keywords import KeywordDictionary
+from .keywords import KeywordDictionary, mark_on_topic
 
 PLATFORM_NOTES = {
     "x": "Recent search 7 hari; interaksi reply/mention/repost tersedia",
@@ -60,19 +60,35 @@ def annotate_all(posts, sentiment_model=None):
     return ann
 
 
-def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_names: dict | None = None):
-    """public_names: {pseudonim: {"type", "name"}} hanya untuk entitas publik (kanal, media, Page)."""
+def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_names: dict | None = None, relevance: str = "all"):
+    """public_names: {pseudonim: {"type", "name"}} hanya untuk entitas publik (kanal, media, Page).
+
+    relevance: "all"   = semua unggahan di store dihitung (perilaku lama; dipakai data sintetis).
+               "topic" = hanya unggahan DI TOPIK (memuat istilah inti kamus, atau komentar pada percakapan
+                         yang induknya di topik). Sisanya tetap tersimpan di store, hanya tidak dihitung, dan
+                         jumlahnya dilaporkan di overview.csv (total_collected, off_topic_posts, off_topic_share)."""
     public_names = public_names or {}
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     if not posts:
         raise SystemExit("Tidak ada unggahan di store. Jalankan drno.crawl dulu.")
-    ann = annotate_all(posts, sentiment_model)
-    queue = nlp.manual_review_queue(ann)
+    if relevance not in ("all", "topic"):
+        raise ValueError("relevance harus 'all' atau 'topic'")
     kd = KeywordDictionary.baseline()
     for p in posts:
         if not p.get("keyword_matched"):
             p["keyword_matched"] = kd.match(p["text"])
+    mark_on_topic(posts, kd.core_terms())
+    total_collected = len(posts)
+    if relevance == "topic":
+        posts = [p for p in posts if p["on_topic"]]
+        if not posts:
+            raise SystemExit("Tidak ada unggahan yang memuat istilah inti kamus. Periksa daftar Page/kueri crawl, atau pakai --relevance all.")
+        keep = {p["post_id"] for p in posts}
+        inter = [i for i in inter if i["post_id"] in keep]
+    off_topic = total_collected - sum(1 for p in posts if p["on_topic"]) if relevance == "all" else total_collected - len(posts)
+    ann = annotate_all(posts, sentiment_model)
+    queue = nlp.manual_review_queue(ann)
     triggers = {t for t, e in kd.current.terms.items() if discovery.TRIGGER_GROUPS & set(e["groups"])}
     weeks = sorted({week_start(p["timestamp"]) for p in posts})
     wlab = {w: f"W{w.isocalendar()[1]:02d}-{w.year}" for w in weeks}
@@ -91,14 +107,18 @@ def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_
     w("overview.csv", [{"total_posts": len(posts), "total_accounts": len(accounts), "total_interactions": len(inter),
                         "manual_review_queue": len(queue), "uncertain_share": round(sum(p["uncertain"] for p in posts) / len(posts), 4),
                         "network_density": summary.get("density"), "modularity": summary.get("modularity"),
-                        "n_communities": len(set(comm.values())), "data_mode": mode}],
-      ["total_posts", "total_accounts", "total_interactions", "manual_review_queue", "uncertain_share", "network_density", "modularity", "n_communities", "data_mode"])
+                        "n_communities": len(set(comm.values())), "data_mode": mode,
+                        "total_collected": total_collected, "off_topic_posts": off_topic,
+                        "off_topic_share": round(off_topic / total_collected, 4), "relevance": relevance}],
+      ["total_posts", "total_accounts", "total_interactions", "manual_review_queue", "uncertain_share", "network_density", "modularity", "n_communities", "data_mode",
+       "total_collected", "off_topic_posts", "off_topic_share", "relevance"])
     c = Counter((lab(p["timestamp"]), p["platform"]) for p in posts)
     w("weekly_platform.csv", [{"week": k[0], "week_start": start[k[0]], "platform": k[1], "posts": v} for k, v in sorted(c.items())], ["week", "week_start", "platform", "posts"])
     w("context_counts.csv", [{"context": k, "posts": v} for k, v in Counter(p["context"] for p in posts).most_common()], ["context", "posts"])
     sw = Counter((lab(p["timestamp"]), p["stance"]) for p in posts)
     w("stance_weekly.csv", [{"week": k[0], "week_start": start[k[0]], "stance": k[1], "posts": v} for k, v in sorted(sw.items())], ["week", "week_start", "stance", "posts"])
-    kw = Counter(k for p in posts for k in p["keyword_matched"]); top = [k for k, _ in kw.most_common(8)]
+    core = kd.core_terms()  # daftar teratas hanya dari istilah inti, bukan semua istilah kamus (tinjauan/pembanding)
+    kw = Counter(k for p in posts for k in p["keyword_matched"] if k in core); top = [k for k, _ in kw.most_common(8)]
     # Kata kunci pemicu (thaghut, kafir harbi, JI, ...) selalu ikut ditampilkan walau tidak masuk 8 teratas
     top += [k for k, _ in kw.most_common() if k in triggers and k not in top][:12]
     kwc = Counter((lab(p["timestamp"]), k) for p in posts for k in p["keyword_matched"] if k in top)
@@ -185,7 +205,7 @@ def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_
         w("narrative_edges.csv", [{"source": a, "target": b, "weight": d["weight"]} for a, b, d in N.edges(data=True)], ["source", "target", "weight"])
         sna.export_graph(N, str(out / f"narrative_cooccurrence_{mode.upper()}"))
     fields = ["post_id", "platform", "timestamp", "text", "url", "author_id_pseudonym", "language", "keyword_matched", "reply_to", "repost_of",
-              "engagement_count", "source_method", "is_synthetic", "context", "context_conf", "stance", "sentiment", "sentiment_conf", "uncertain"]
+              "engagement_count", "source_method", "is_synthetic", "context", "context_conf", "stance", "sentiment", "sentiment_conf", "uncertain", "on_topic", "topic_via"]
     w(f"posts_{mode.upper()}.csv", [{**p, "keyword_matched": ";".join(p["keyword_matched"])} for p in posts], fields)
     w("manual_review_queue.csv", [{"post_id": pid} for pid in queue], ["post_id"])
     return {"posts": len(posts), "interactions": len(inter), "review_queue": len(queue), "weeks": len(weeks), "graph": summary}
@@ -250,12 +270,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="drno.analyze")
     ap.add_argument("--out", default="exports_real")
     ap.add_argument("--sentiment-model", default=None, help="Model HuggingFace sentimen bahasa Indonesia (opsional)")
+    ap.add_argument("--relevance", choices=["topic", "all"], default="topic",
+                    help="topic (default): hitung hanya unggahan di topik; all: hitung semua unggahan di store")
     a = ap.parse_args(argv)
     from .storage import get_store
     store = get_store()
     posts, inter, _ = store.load()
     posts = [p for p in posts if not p.get("is_synthetic")]
-    print(export_dashboard(posts, inter, a.out, "real", a.sentiment_model, public_names=store.load_public_names()))
+    print(export_dashboard(posts, inter, a.out, "real", a.sentiment_model, public_names=store.load_public_names(), relevance=a.relevance))
 
 
 if __name__ == "__main__":
