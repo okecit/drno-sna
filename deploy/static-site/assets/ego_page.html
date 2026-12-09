@@ -1,0 +1,121 @@
+<style>
+.ego-note { border: 1px solid var(--color-warn); color: var(--color-warn); border-radius: var(--cds-radius); padding: 10px 14px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.ego-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.ego-seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 10px; overflow: hidden; }
+.ego-seg button { border: 0; background: transparent; color: var(--color-fg); padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.ego-seg button + button { border-left: 1px solid var(--card-line); }
+.ego-seg button[aria-pressed="true"] { background: var(--ui-indigo); color: #fff; }
+.ego-bar select { border: 1px solid var(--card-line); border-radius: 10px; background: var(--card-bg); color: var(--color-fg); padding: 7px 10px; font: inherit; font-size: 13px; }
+.ego-bar label { font-size: 12px; color: var(--color-fg-muted); display: inline-flex; gap: 6px; align-items: center; }
+.ego-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--cds-gap-md); }
+.ego-kpis .drno-card { gap: 2px; }
+.ego-kpis .l { font-size: 12px; color: var(--color-fg-muted); }
+.ego-kpis .v { font-size: 26px; font-weight: 700; }
+.ego-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--cds-gap-md); }
+@media (max-width: 1100px) { .ego-grid { grid-template-columns: 1fr; } }
+#ego-net svg { width: 100%; height: auto; display: block; }
+.ego-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-fg-muted); }
+.ego-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+#ego-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+#ego-tbl th, #ego-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--card-line); }
+#ego-tbl th { font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
+</style>
+<section class="drno-page" id="ego">
+  <div class="ego-note">TAMPILAN TERBATAS (admin) · Data pada tab ini adalah ILUSTRASI dari materi, bukan temuan penelitian. Jangan memasukkan data wawancara nyata ke server online; jalankan versi lokal untuk data nyata.</div>
+  <div class="drno-card">
+    <div class="ego-bar">
+      <div class="ego-seg" id="ego-period" role="group" aria-label="Periode"></div>
+      <div class="ego-seg" id="ego-mode" role="group" aria-label="Medium hubungan">
+        <button type="button" data-mode="daring" aria-pressed="false">Daring</button>
+        <button type="button" data-mode="luring" aria-pressed="false">Luring</button>
+        <button type="button" data-mode="both" aria-pressed="true">Daring + luring</button>
+      </div>
+      <label id="ego-plat-wrap">Per platform
+        <select id="ego-plat"><option value="">Semua platform</option><option>Facebook</option><option>Instagram</option><option>Twitter</option></select>
+      </label>
+    </div>
+  </div>
+  <div class="ego-kpis" id="ego-kpis"></div>
+  <div class="ego-grid">
+    <div class="drno-card"><h3>Peta ego-network</h3>
+      <p class="drno-note">Pusat = ego. Warna simpul = tipe relasi, garis putus-putus = hubungan belum terkonfirmasi, tebal garis = kekuatan ikatan.</p>
+      <div id="ego-net"></div><div class="ego-legend" id="ego-legend"></div></div>
+    <div class="drno-card"><h3>Rincian alter</h3>
+      <div style="overflow:auto"><table id="ego-tbl"><thead><tr><th>Alter</th><th>Relasi</th><th>Medium</th><th>Kuat</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="drno-note" id="ego-err" style="display:none"></div>
+</section>
+<script>
+(function () {
+  const btn = document.querySelector('.drno-tab[data-tab="ego"]');
+  if (!btn) return;
+  const FILES = { alters: 'ego_alters.csv', ties: 'ego_ties.csv', altertie: 'ego_altertie.csv' };
+  const url = (f) => (window.DRNO_DATA_URL ? window.DRNO_DATA_URL + encodeURIComponent(f) : 'data/' + f) + '&v=' + Date.now();
+  const urlStatic = (f) => 'data/' + f + '?v=' + Date.now();
+  const REL = ['Keluarga inti', 'Teman sekolah', 'Rekan kerja', 'Guru kajian', 'Teman grup daring', 'Admin grup daring', 'Pendamping (lapas)'];
+  const COL = ['#1e63b8', '#2fa36b', '#d97706', '#7c3aed', '#13998c', '#dc2626', '#8a94a6'];
+  let D = null, loading = false, period = null, mode = 'both', plat = '';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  async function load() {
+    if (D || loading) return; loading = true;
+    try {
+      const get = async (f) => {
+        const r = await fetch(window.DRNO_DATA_URL ? url(f) : urlStatic(f), { cache: 'no-store', credentials: 'same-origin' });
+        if (!r.ok) throw new Error(f + ' · HTTP ' + r.status);
+        const t = d3.csvParseRows((await r.text()).replace(/^﻿/, '')); const h = t.shift();
+        return t.filter((x) => x.length > 1).map((x) => Object.fromEntries(h.map((k, i) => [k, x[i] ?? ''])));
+      };
+      const [alters, ties, altertie] = await Promise.all([get(FILES.alters), get(FILES.ties), get(FILES.altertie)]);
+      ties.forEach((t) => { ['frekuensi', 'kedekatan', 'kepercayaan', 'sepaham'].forEach((k) => { t[k] = +t[k]; }); t.kuat = (t.frekuensi + t.kedekatan + t.kepercayaan) / 15; });
+      D = { alters, ties, altertie, rel: new Map(alters.map((a) => [a.alter, a.relasi])) };
+      period = [...new Set(ties.map((t) => t.periode))].sort().slice(-2)[0] || null;
+      $('ego-err').style.display = 'none';
+    } catch (e) { $('ego-err').textContent = 'Gagal memuat data ego: ' + e.message; $('ego-err').style.display = 'block'; }
+    loading = false; draw();
+  }
+  const inMode = (t) => mode === 'both' || (mode === 'daring' ? t.medium !== 'Luring' : t.medium !== 'Daring');
+  const pass = (t) => t.periode === period && inMode(t) && !(mode !== 'luring' && plat && t.medium !== 'Luring' && t.platform !== plat);
+  function draw() {
+    if (!D) return;
+    const periods = [...new Set(D.ties.map((t) => t.periode))].sort();
+    $('ego-period').innerHTML = periods.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === period}">${p}</button>`).join('');
+    document.querySelectorAll('#ego-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    $('ego-plat-wrap').style.display = mode === 'luring' ? 'none' : '';
+    const rows = D.ties.filter(pass);
+    const best = new Map();
+    rows.forEach((t) => { const o = best.get(t.alter); if (!o || t.kuat > o.kuat) best.set(t.alter, t); });
+    const al = [...best.values()];
+    const ids = new Set(al.map((t) => t.alter));
+    const links = D.altertie.filter((l) => l.periode === period && ids.has(l.a) && ids.has(l.b));
+    const n = al.length, dens = n > 1 ? links.length / (n * (n - 1) / 2) : 0;
+    const mean = n ? d3.mean(al, (t) => t.kuat) : 0;
+    const I = al.filter((t) => t.sepaham === 1).length, E = n - I;
+    const ei = n ? (E - I) / n : 0, f1 = d3.format('.2f');
+    $('ego-kpis').innerHTML = [['Alter aktif', n], ['Densitas', f1(dens).replace('.', ',')], ['Kekuatan ikatan', f1(mean).replace('.', ',')], ['Indeks E-I (kesamaan pandangan)', f1(ei).replace('.', ',')]]
+      .map(([l, v]) => `<div class="drno-card"><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');
+    // jaringan
+    const W = 560, H = 440, cx = W / 2, cy = H / 2, R = 170, pos = new Map();
+    al.forEach((t, i) => { const a = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2; pos.set(t.alter, [cx + R * Math.cos(a), cy + R * Math.sin(a)]); });
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ego-network">`;
+    links.forEach((l) => { const a = pos.get(l.a), b = pos.get(l.b); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--card-line)" stroke-width="1.2"/>`; });
+    al.forEach((t) => { const p = pos.get(t.alter); s += `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--color-fg-muted)" stroke-opacity=".55" stroke-width="${(0.8 + 4 * t.kuat).toFixed(1)}"${t.status === 'Terkonfirmasi' ? '' : ' stroke-dasharray="5 4"'}/>`; });
+    s += `<circle cx="${cx}" cy="${cy}" r="20" fill="var(--ui-indigo)"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Ego</text>`;
+    al.forEach((t) => { const p = pos.get(t.alter), c = COL[Math.max(0, REL.indexOf(D.rel.get(t.alter)))] || COL[6];
+      const sq = t.medium === 'Luring';
+      s += (sq ? `<rect x="${p[0] - 9}" y="${p[1] - 9}" width="18" height="18" rx="3"` : `<circle cx="${p[0]}" cy="${p[1]}" r="10"`) + ` fill="${c}" stroke="var(--card-bg)" stroke-width="2"><title>${esc(t.alter)} · ${esc(D.rel.get(t.alter) || '')} · ${esc(t.medium)}${t.platform && t.platform !== '-' ? ' · ' + esc(t.platform) : ''}</title>${sq ? '</rect>' : '</circle>'}`;
+      s += `<text x="${p[0]}" y="${p[1] + 24}" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">${esc(t.alter)}</text>`; });
+    $('ego-net').innerHTML = s + '</svg>';
+    const used = [...new Set(al.map((t) => D.rel.get(t.alter)))];
+    $('ego-legend').innerHTML = used.map((r) => `<span><i style="background:${COL[Math.max(0, REL.indexOf(r))]}"></i>${esc(r)}</span>`).join('') + '<span>□ luring · ○ daring/hibrida</span>';
+    $('ego-tbl').querySelector('tbody').innerHTML = al.sort((a, b) => b.kuat - a.kuat).map((t) =>
+      `<tr><td>${esc(t.alter)}</td><td>${esc(D.rel.get(t.alter) || '')}</td><td>${esc(t.medium)}${t.platform && t.platform !== '-' ? ' · ' + esc(t.platform) : ''}</td><td>${f1(t.kuat).replace('.', ',')}</td><td>${esc(t.status)}</td></tr>`).join('')
+      || '<tr><td colspan="5">Tidak ada alter pada filter ini.</td></tr>';
+  }
+  $('ego-mode').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) { mode = b.dataset.mode; draw(); } });
+  $('ego-period').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { period = b.dataset.p; draw(); } });
+  $('ego-plat').addEventListener('change', (e) => { plat = e.target.value; draw(); });
+  btn.addEventListener('click', load);
+  if (location.hash === '#ego') load();
+})();
+</script>

@@ -271,6 +271,7 @@
     <div class="side-h">Riset</div>
     <button class="drno-tab" role="tab" title="Temporal" data-tab="temporal" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Temporal</button>
     <button class="drno-tab" role="tab" title="Lensa teori" data-tab="teori" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 9h16M9 4v16"/><path d="M4 4h16v16H4z"/></svg>Lensa teori</button>
+<!--EGO_NAV-->
     <button class="drno-tab" role="tab" title="Metode &amp; etika" data-tab="metode" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Metode &amp; etika</button>
   </nav>
   </aside>
@@ -482,6 +483,7 @@
   </section>
 
   <!-- LENSA TEORI -->
+<!--EGO_PAGE-->
   <section class="drno-page" id="teori">
     <div class="drno-warn">Dua lensa dipilih karena dapat diukur dari data yang benar-benar dimiliki DRNO: interaksi publik teramati dan label hasil mesin. Pada data sintetis, pola yang tampak dibentuk oleh generator; ini demonstrasi metode, bukan temuan.</div>
     <h2 class="drno-title" style="font-size: var(--cds-font-size-heading)" id="lensa-a">Lensa A · Structural Holes (Burt, 1992) + Strength of Weak Ties (Granovetter, 1973)</h2>
@@ -2219,7 +2221,7 @@
   }));
   placeNav(); drawBand(tabs[0]);
   const startTab = location.hash.slice(1);
-  if (['overview', 'platform', 'narasi', 'sna', 'entity', 'geo', 'mention', 'report', 'templates', 'generated', 'temporal', 'teori', 'metode'].includes(startTab)) {
+  if (['overview', 'platform', 'narasi', 'sna', 'entity', 'geo', 'mention', 'report', 'templates', 'generated', 'temporal', 'teori', 'metode', 'ego'].includes(startTab)) {
     const b = root.querySelector(`.drno-tab[data-tab="${startTab}"]`);
     if (b) { const more = b.closest('details'); if (more) more.open = true; b.click(); }
   }

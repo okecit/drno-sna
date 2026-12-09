@@ -62,3 +62,16 @@ adalah kerangka sampelnya. Agar ringkasan tidak dipenuhi unggahan di luar topik,
 Unggahan lain tetap ada di store; jumlahnya tampil di `overview.csv` (`total_collected`, `off_topic_posts`, `off_topic_share`).
 Pakai `--relevance all` untuk perilaku lama. Istilah tinjauan (v1.2+) tetap menjadi penanda, bukan penentu relevansi, dan
 kosakata berita umum (`GENERIC_FORMAL` di `keywords.py`) tidak bisa diterima lewat tinjauan.
+
+## Tab Ego-network (opsional, terbatas)
+
+Tab ini tidak ikut build kecuali diminta. Hanya untuk peran **admin**; berkas `ego_*.csv` tidak masuk `manifest.json`
+dan `data.php` menolak peran `viewer` (403). Isi bawaan (`--ego sample`) adalah data ILUSTRASI.
+
+```
+python scripts/build_static_site.py --data exports_real --out deploy/dist/drno --ego sample      # online, admin saja
+python scripts/build_static_site.py --data exports_real --out ego_lokal --mode static --ego /folder/ego_asli --allow-ego-static   # LOKAL
+```
+
+Data wawancara nyata jangan diunggah ke VPS. Bangun versi lokal, simpan folder datanya terenkripsi dan di luar repo,
+lalu buka dengan `python -m http.server` dari folder hasil build (berkas tidak bisa dibuka langsung dari folder).

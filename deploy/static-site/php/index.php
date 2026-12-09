@@ -12,4 +12,7 @@ $users = drno_users();
 $bar = '<div class="drno-userbar"><span>Masuk sebagai <b>' . e($user) . '</b>' . (($users[$user]['role'] ?? '') === 'admin' ? ' · <a href="users.php">Kelola pengguna</a>' : '') . '</span>'
   . '<form method="post" action="logout.php"><input type="hidden" name="csrf" value="' . e(drno_csrf()) . '"><button type="submit">Keluar</button></form></div>';
 $html = file_get_contents(DRNO_PRIVATE . '/app.html');
+if (($users[$user]['role'] ?? '') !== 'admin') {  // tab ego dibuang dari HTML untuk non-admin
+    $html = preg_replace('/<!--EGO_[A-Z]+:BEGIN-->.*?<!--EGO_[A-Z]+:END-->/s', '', $html);
+}
 echo str_replace('<!--DRNO_USERBAR-->', $bar, $html);

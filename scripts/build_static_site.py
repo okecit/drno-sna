@@ -52,6 +52,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "exports"))
     ap.add_argument("--out", default=str(ROOT / "deploy" / "dist" / "drno"))
+    ap.add_argument("--ego", default="off",
+                    help="off (bawaan: tab Ego-network TIDAK ikut dirakit) | sample (data ilustrasi) | folder berisi ego_alters.csv, ego_ties.csv, ego_altertie.csv")
+    ap.add_argument("--allow-ego-static", action="store_true",
+                    help="izinkan tab ego pada mode static (tanpa login). Hanya untuk dijalankan LOKAL, jangan diunggah ke server")
     ap.add_argument("--mode", choices=["php", "static"], default="php",
                     help="php = dengan halaman login (default, butuh PHP 7.4+ di hosting); static = tanpa login")
     a = ap.parse_args()
@@ -64,6 +68,17 @@ def main():
         shutil.copy(SRC / "assets" / f, out / "assets" / f)
     ver = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
     body = (SRC / "assets" / "page_body.html").read_text(encoding="utf-8")
+    ego_dir = None
+    if a.ego != "off":
+        ego_dir = ROOT / "deploy" / "ego-sample" if a.ego == "sample" else Path(a.ego)
+        if a.mode == "static" and not a.allow_ego_static:
+            sys.exit("Tab ego pada mode static tidak punya login. Pakai --mode php, atau --allow-ego-static khusus untuk dijalankan lokal.")
+        need = ["ego_alters.csv", "ego_ties.csv", "ego_altertie.csv"]
+        miss = [f for f in need if not (ego_dir / f).exists()]
+        if miss:
+            sys.exit(f"Berkas ego tidak lengkap di {ego_dir}: {miss}")
+    body = body.replace("<!--EGO_NAV-->", ("<!--EGO_NAV:BEGIN-->\n" + (SRC / "assets" / "ego_nav.html").read_text(encoding="utf-8") + "<!--EGO_NAV:END-->") if ego_dir else "")
+    body = body.replace("<!--EGO_PAGE-->", ("<!--EGO_PAGE:BEGIN-->\n" + (SRC / "assets" / "ego_page.html").read_text(encoding="utf-8") + "<!--EGO_PAGE:END-->") if ego_dir else "")
     html = HTML.replace("{ver}", ver).replace("{body}", body)
     if a.mode == "php":
         html = html.replace('<script src="assets/d3.v7.min.js">',
@@ -97,13 +112,16 @@ def main():
     if ov.exists():
         rows = list(csv.DictReader(ov.open(encoding="utf-8")))
         mode = (rows[0].get("data_mode") or "synthetic") if rows else "synthetic"
+    if ego_dir:  # sengaja TIDAK masuk manifest: hanya dimuat tab ego, dan data.php hanya melayani admin
+        for f in ("ego_alters.csv", "ego_ties.csv", "ego_altertie.csv"):
+            shutil.copy(ego_dir / f, out / "data" / f)
     json.dump({"generated_at": datetime.now(timezone.utc).isoformat(), "data_mode": mode, "datasets": sets},
               open(out / "data" / "manifest.json", "w"), ensure_ascii=False, indent=1)
     shutil.copy(SRC / ("htaccess_php.txt" if a.mode == "php" else "htaccess.txt"), out / ".htaccess")
     shutil.copy(SRC / "robots.txt", out / "robots.txt")
     leaked = [p.name for p in (out / "data").iterdir() if p.name in NEVER_PUBLISH]
     assert not leaked, f"Berkas sensitif ikut tersalin: {leaked}"
-    info = {"out": str(out), "site_mode": a.mode, "data_mode": mode, "datasets": len(sets), "missing": missing}
+    info = {"out": str(out), "site_mode": a.mode, "ego": a.ego, "data_mode": mode, "datasets": len(sets), "missing": missing}
     if a.mode == "php":
         info["setup_key"] = (out / "private" / "setup_key.txt").read_text().strip()
     print(json.dumps(info, indent=1))
