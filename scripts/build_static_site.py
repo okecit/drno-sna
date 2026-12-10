@@ -48,6 +48,13 @@ HTML = """<!doctype html>
 """
 
 
+def _crawl():
+    """Modul backend drno.crawl_control (hanya pustaka standar) untuk metadata menu Monitoring crawling."""
+    sys.path.insert(0, str(ROOT / "backend"))
+    from drno import crawl_control
+    return crawl_control
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "exports"))
@@ -56,9 +63,15 @@ def main():
                     help="off (bawaan: tab Ego-network TIDAK ikut dirakit) | sample (data ilustrasi) | folder berisi ego_alters.csv, ego_ties.csv, ego_altertie.csv")
     ap.add_argument("--allow-ego-static", action="store_true",
                     help="izinkan tab ego pada mode static (tanpa login). Hanya untuk dijalankan LOKAL, jangan diunggah ke server")
+    ap.add_argument("--ego-komunitas", action="store_true",
+                    help="sub-tab Komunitas DRNO (pencocokan alter ke komunitas). KHUSUS LOKAL: wajib bersama --allow-ego-static")
+    ap.add_argument("--crawl-demo", action="store_true",
+                    help="mode static: tampilkan menu Monitoring crawling dengan status CONTOH (read-only). Khusus lokal")
     ap.add_argument("--mode", choices=["php", "static"], default="php",
                     help="php = dengan halaman login (default, butuh PHP 7.4+ di hosting); static = tanpa login")
     a = ap.parse_args()
+    if a.ego_komunitas and not (a.allow_ego_static and a.ego != "off"):
+        sys.exit("--ego-komunitas khusus lokal: butuh --ego dan --allow-ego-static. Jangan dipakai untuk build server.")
     data, out = Path(a.data), Path(a.out)
     if out.exists():
         shutil.rmtree(out)
@@ -79,6 +92,12 @@ def main():
             sys.exit(f"Berkas ego tidak lengkap di {ego_dir}: {miss}")
     body = body.replace("<!--EGO_NAV-->", ("<!--EGO_NAV:BEGIN-->\n" + (SRC / "assets" / "ego_nav.html").read_text(encoding="utf-8") + "<!--EGO_NAV:END-->") if ego_dir else "")
     body = body.replace("<!--EGO_PAGE-->", ("<!--EGO_PAGE:BEGIN-->\n" + (SRC / "assets" / "ego_page.html").read_text(encoding="utf-8") + "<!--EGO_PAGE:END-->") if ego_dir else "")
+    # Menu Monitoring crawling (khusus admin): selalu di mode php (index.php membuangnya untuk non-admin);
+    # di mode static hanya dengan --crawl-demo (status contoh, tanpa penyimpanan) karena mode static tanpa login.
+    crawl = a.mode == "php" or a.crawl_demo
+    for slot, f in (("CRAWL_NAV", "crawl_nav.html"), ("CRAWL_PAGE", "crawl_page.html")):
+        part = f"<!--ADMIN_{slot}:BEGIN-->\n" + (SRC / "assets" / f).read_text(encoding="utf-8") + f"<!--ADMIN_{slot}:END-->"
+        body = body.replace(f"<!--{slot}-->", part if crawl else "")
     html = HTML.replace("{ver}", ver).replace("{body}", body)
     if a.mode == "php":
         html = html.replace('<script src="assets/d3.v7.min.js">',
@@ -93,10 +112,15 @@ def main():
             shutil.copy(f, dst)
         import secrets
         (out / "private" / "setup_key.txt").write_text(secrets.token_urlsafe(18) + "\n")
+        (out / "private" / "crawl_meta.json").write_text(json.dumps(_crawl().meta(), ensure_ascii=False), encoding="utf-8")
         for d in ("private", "inc", "data"):
             shutil.copy(SRC / "deny_all.htaccess", out / d / ".htaccess")
     else:
         (out / "index.html").write_text(html, encoding="utf-8")
+        if a.crawl_demo:  # status & metadata CONTOH (sintetis), dibaca crawl_page.html saat crawl_config.php tidak ada
+            cc = _crawl()
+            (out / "data" / "crawl_demo.json").write_text(json.dumps({"demo": True, "can_edit": False, "meta": cc.meta(), "config": {},
+                                                                      "status": cc.demo_status()}, ensure_ascii=False), encoding="utf-8")
     missing, sets = [], []
     for d in DATASETS:
         src = data / f"{d}.csv"
@@ -113,8 +137,11 @@ def main():
         rows = list(csv.DictReader(ov.open(encoding="utf-8")))
         mode = (rows[0].get("data_mode") or "synthetic") if rows else "synthetic"
     if ego_dir:  # sengaja TIDAK masuk manifest: hanya dimuat tab ego, dan data.php hanya melayani admin
-        for f in ("ego_alters.csv", "ego_ties.csv", "ego_altertie.csv"):
-            shutil.copy(ego_dir / f, out / "data" / f)
+        sys.path.insert(0, str(ROOT / "backend"))
+        from drno import ego as ego_mod
+        ego_info = ego_mod.build(ego_dir, out / "data", include_komunitas=a.ego_komunitas)
+        ego_info["sample"] = a.ego == "sample"
+        (out / "data" / "ego_meta.json").write_text(json.dumps(ego_info), encoding="utf-8")
     json.dump({"generated_at": datetime.now(timezone.utc).isoformat(), "data_mode": mode, "datasets": sets},
               open(out / "data" / "manifest.json", "w"), ensure_ascii=False, indent=1)
     shutil.copy(SRC / ("htaccess_php.txt" if a.mode == "php" else "htaccess.txt"), out / ".htaccess")
