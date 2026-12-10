@@ -66,6 +66,11 @@ def test_build_refuses_komunitas_without_local_flag(tmp_path):
     assert r.returncode != 0 and "khusus lokal" in (r.stderr + r.stdout)
 
 
+def test_worker_syncs_ego_json():
+    # sync_site dulu hanya menyalin data/*.csv sehingga ego_meta.json/ego_pola.json tidak sampai ke situs
+    assert 'data/ego_*.json' in (ROOT / "deploy/vps/worker_loop.sh").read_text(encoding="utf-8")
+
+
 def test_server_scripts_never_enable_komunitas():
     for f in ["deploy/vps/worker_loop.sh", "deploy/vps/drno.sh"]:
         p = ROOT / f

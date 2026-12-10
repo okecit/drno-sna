@@ -54,6 +54,7 @@ sync_site() {
   cp "$src/private/app.html" "$src/private/.htaccess" "$src/private/crawl_meta.json" "$SITE/private/" || return 1
   [ -f "$SITE/private/users.php" ] || cp "$src/private/setup_key.txt" "$SITE/private/setup_key.txt"
   cp "$src"/data/*.csv "$src/data/.htaccess" "$SITE/data/" || return 1
+  for f in "$src"/data/ego_*.json; do [ -e "$f" ] && { cp "$f" "$SITE/data/" || return 1; }; done  # ego_meta/ego_pola (tab Ego-network)
   cp "$src/data/manifest.json" "$SITE/data/manifest.json.new" && mv "$SITE/data/manifest.json.new" "$SITE/data/manifest.json" || return 1
   fix_site_permissions
 }
