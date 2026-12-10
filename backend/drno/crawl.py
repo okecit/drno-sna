@@ -72,6 +72,11 @@ def main(argv=None):
         # Kueri asli X (--native-query) sudah menyaring istilah tersamar di sumber; IG sudah tersaring hashtag; X = akun pilihan / hasil kueri itu sendiri; Page FB pilihan peneliti adalah kerangka sampelnya sendiri (semua posting + percakapan
         # disimpan, kredit komentar tidak terbuang); keyword_matched tetap menandai posting yang memuat kata pemicu.
         pred = (lambda t: True) if (a.platform in ("instagram", "instagram_sc", "facebook_sc", "x_sc") or (a.platform == "x" and a.native_query)) else compile_query(a.query)
+        # Istilah pengecualian dari menu Monitoring crawling berlaku untuk SEMUA platform, termasuk yang tidak memakai query Boolean
+        from .crawl_control import excluded_predicate
+        exc = excluded_predicate()
+        if exc:
+            pred = (lambda p, x: lambda t: p(t) and not x(t))(pred, exc)
         records, inter, rep = col.run(job, pred, kd.match)
     except NotConfigured as e:
         print(f"[DRNO] Konektor {a.platform} tidak dijalankan: {e}", file=sys.stderr)

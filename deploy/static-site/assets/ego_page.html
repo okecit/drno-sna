@@ -1,120 +1,572 @@
 <style>
-.ego-note { border: 1px solid var(--color-warn); color: var(--color-warn); border-radius: var(--cds-radius); padding: 10px 14px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
-.ego-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.ego-seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 10px; overflow: hidden; }
-.ego-seg button { border: 0; background: transparent; color: var(--color-fg); padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
-.ego-seg button + button { border-left: 1px solid var(--card-line); }
-.ego-seg button[aria-pressed="true"] { background: var(--ui-indigo); color: #fff; }
-.ego-bar select { border: 1px solid var(--card-line); border-radius: 10px; background: var(--card-bg); color: var(--color-fg); padding: 7px 10px; font: inherit; font-size: 13px; }
-.ego-bar label { font-size: 12px; color: var(--color-fg-muted); display: inline-flex; gap: 6px; align-items: center; }
-.ego-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--cds-gap-md); }
-.ego-kpis .drno-card { gap: 2px; }
-.ego-kpis .l { font-size: 12px; color: var(--color-fg-muted); }
-.ego-kpis .v { font-size: 26px; font-weight: 700; }
-.ego-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--cds-gap-md); }
-@media (max-width: 1100px) { .ego-grid { grid-template-columns: 1fr; } }
-#ego-net svg { width: 100%; height: auto; display: block; }
-.ego-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-fg-muted); }
-.ego-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-#ego-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
-#ego-tbl th, #ego-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--card-line); }
-#ego-tbl th { font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
+#ego { --eg-navy: #1f3f8f; --eg-navy2: #2563c9; --eg-teal: #13998c; --eg-gold: #e0a526; --eg-soft: color-mix(in srgb, var(--card-line) 40%, transparent); }
+#ego .eg-banner { border: 1px solid var(--card-line); background: var(--card-bg); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+#ego .eg-warn { border: 1px solid color-mix(in srgb, var(--eg-gold) 70%, transparent); background: color-mix(in srgb, var(--eg-gold) 10%, var(--card-bg)); border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.55; }
+#ego .eg-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
+#ego .eg-sub button, #ego .eg-per button { text-align: left; border: 1px solid var(--card-line); background: var(--card-bg); color: var(--color-fg); border-radius: 12px; padding: 11px 16px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+#ego .eg-sub button b { font-size: 15px; } #ego .eg-sub button span, #ego .eg-per button span { font-size: 12px; color: var(--color-fg-muted); }
+#ego .eg-sub button[aria-pressed="true"], #ego .eg-per button[aria-pressed="true"] { background: linear-gradient(90deg, var(--eg-navy), var(--eg-navy2)); color: #fff; border-color: transparent; }
+#ego .eg-sub button[aria-pressed="true"] span, #ego .eg-per button[aria-pressed="true"] span { color: #dbe6ff; }
+#ego .eg-ctl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+#ego .eg-lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--eg-navy); }
+#ego .eg-per { display: flex; gap: 8px; flex: 1; min-width: min(100%, 26rem); } #ego .eg-per button { flex: 1; padding: 7px 14px; }
+#ego .eg-seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 10px; overflow: hidden; }
+#ego .eg-seg button { border: 0; background: transparent; color: var(--color-fg); padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+#ego .eg-seg button + button { border-left: 1px solid var(--card-line); }
+#ego .eg-seg button[aria-pressed="true"] { background: var(--eg-navy); color: #fff; }
+#ego .eg-muted { color: var(--color-fg-muted); font-size: 12px; line-height: 1.5; }
+#ego .eg-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+#ego .eg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 10px; }
+#ego .eg-kpi { border: 1px solid var(--card-line); border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column; gap: 1px; }
+#ego .eg-kpi .l { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); }
+#ego .eg-kpi .v { font-size: 26px; font-weight: 700; color: var(--eg-navy); line-height: 1.15; }
+#ego .eg-kpi .s { font-size: 11px; color: var(--color-fg-muted); }
+#ego .eg-up { color: var(--eg-teal); } #ego .eg-down { color: #c2410c; }
+#ego .eg-ind { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: start; }
+#ego .eg-side { display: flex; flex-direction: column; gap: 12px; }
+#ego .eg-side .drno-card { padding: 12px; gap: 6px; }
+#ego .eg-side h4 { margin: 4px 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--eg-navy); }
+#ego .eg-opt { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13px; padding: 5px 8px; border-radius: 8px; cursor: pointer; border: 0; background: transparent; color: inherit; width: 100%; font-family: inherit; text-align: left; }
+#ego .eg-opt[aria-pressed="true"] { background: var(--ui-indigo-soft); box-shadow: inset 3px 0 0 var(--eg-teal); font-weight: 600; }
+#ego .eg-opt span:last-child, #ego .eg-chk span:last-child { color: var(--color-fg-muted); font-size: 12px; }
+#ego .eg-chk { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 2px 0; }
+#ego .eg-chk span:nth-child(2) { flex: 1; }
+#ego .eg-side select { border: 1px solid var(--card-line); border-radius: 8px; background: var(--card-bg); color: var(--color-fg); padding: 3px 6px; font: inherit; font-size: 12px; max-width: 90px; }
+#ego .eg-btn { border: 0; border-radius: 9px; padding: 9px 12px; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; color: #fff; background: linear-gradient(90deg, var(--eg-navy2), var(--eg-teal)); }
+#ego .eg-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+#ego .eg-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+#ego .eg-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#ego .eg-2e { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1150px) { #ego .eg-ind, #ego .eg-2, #ego .eg-3, #ego .eg-2e { grid-template-columns: 1fr; } }
+#ego svg { width: 100%; height: auto; display: block; }
+#ego .eg-node { cursor: pointer; }
+#ego .eg-grp { margin-top: 6px; }
+#ego .eg-grp > .eg-head { border-bottom: 1px solid var(--card-line); padding: 6px 0; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--eg-navy); }
+#ego .eg-cards { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+#ego .eg-acard { display: flex; gap: 10px; border: 1px solid var(--card-line); border-radius: 10px; padding: 10px; width: min(100%, 290px); font-size: 12px; line-height: 1.5; cursor: pointer; }
+#ego .eg-acard.sel { border-color: var(--eg-navy2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--eg-navy2) 30%, transparent); }
+#ego .eg-acard .bd { flex: none; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: 11px; }
+#ego .eg-acard b.t { font-size: 13px; }
+#ego .eg-star { float: right; border: 0; background: none; cursor: pointer; font-size: 15px; color: var(--eg-gold); padding: 0 2px; }
+#ego .eg-chip { border: 1px solid var(--card-line); border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; background: var(--card-bg); color: inherit; font-family: inherit; }
+#ego .eg-cloud { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: baseline; padding: 6px 0; }
+#ego .eg-cloud span { border-bottom: 2px solid; line-height: 1.3; } #ego .eg-cloud sup { font-size: 9px; color: var(--color-fg-muted); margin-left: 2px; }
+#ego table.eg-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+#ego .eg-tbl th, #ego .eg-tbl td { padding: 9px 10px; border-bottom: 1px solid var(--card-line); text-align: right; }
+#ego .eg-tbl th:first-child, #ego .eg-tbl td:first-child, #ego .eg-tbl .l { text-align: left; }
+#ego .eg-tbl th { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--eg-navy); }
+#ego .eg-cal td { text-align: center; padding: 3px; font-size: 11px; border: 0; }
+#ego .eg-cal td div { border-radius: 6px; padding: 3px 0; border: 1.5px solid transparent; }
+#ego .eg-kv { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--card-line); font-size: 13px; }
+#ego .eg-kv b { text-align: right; }
+#ego .eg-note2 { border: 1px solid color-mix(in srgb, var(--eg-gold) 70%, transparent); background: color-mix(in srgb, var(--eg-gold) 10%, var(--card-bg)); border-radius: 10px; padding: 9px 12px; font-size: 12px; }
+#ego .eg-badge { border: 1px solid var(--card-line); border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+#ego .eg-badge.ok { border-color: var(--eg-navy2); color: var(--eg-navy); background: color-mix(in srgb, var(--eg-navy2) 10%, transparent); }
+#ego .eg-badge.val { border-color: var(--eg-teal); color: #fff; background: var(--eg-teal); }
+#ego .eg-badge.no { border-color: #c2410c; color: #c2410c; }
+#ego code.eg-rule { font-size: 11px; background: var(--eg-soft); border-radius: 5px; padding: 1px 6px; word-break: break-all; }
+#ego .eg-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 700px) { #ego .eg-pc { grid-template-columns: 1fr; } }
+#ego .eg-hash { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--eg-soft); border-radius: 6px; padding: 6px 8px; word-break: break-all; }
+#ego .eg-steps > div { padding: 8px 0; border-bottom: 1px solid var(--card-line); font-size: 13px; }
+#ego .eg-steps b { display: block; font-size: 13px; margin-bottom: 2px; }
+#ego details.drno-card summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; }
+#ego details.drno-card summary::after { content: "+"; color: var(--color-fg-muted); } #ego details.drno-card[open] summary::after { content: "−"; }
+#ego details.drno-card p, #ego details.drno-card li { font-size: 13px; line-height: 1.6; }
+#ego .eg-foot { font-size: 11px; color: var(--color-fg-muted); line-height: 1.6; }
+#ego [hidden] { display: none !important; }
 </style>
 <section class="drno-page" id="ego">
-  <div class="ego-note">TAMPILAN TERBATAS (admin) · Data pada tab ini adalah ILUSTRASI dari materi, bukan temuan penelitian. Jangan memasukkan data wawancara nyata ke server online; jalankan versi lokal untuk data nyata.</div>
-  <div class="drno-card">
-    <div class="ego-bar">
-      <div class="ego-seg" id="ego-period" role="group" aria-label="Periode"></div>
-      <div class="ego-seg" id="ego-mode" role="group" aria-label="Medium hubungan">
-        <button type="button" data-mode="daring" aria-pressed="false">Daring</button>
-        <button type="button" data-mode="luring" aria-pressed="false">Luring</button>
-        <button type="button" data-mode="both" aria-pressed="true">Daring + luring</button>
+  <div class="eg-banner" id="eg-banner"><b>TAMPILAN TERBATAS (admin).</b> Memuat data ego…</div>
+  <div class="eg-sub" id="eg-sub" role="tablist" aria-label="Bagian ego-network">
+    <button type="button" data-act="tab" data-v="individu" aria-pressed="true"><b>Individu</b><span>satu informan, peta alter</span></button>
+    <button type="button" data-act="tab" data-v="kelompok" aria-pressed="false" hidden><b>Kelompok</b><span id="eg-sub-k">informan</span></button>
+    <button type="button" data-act="tab" data-v="pola" aria-pressed="false" hidden><b>Pola jaringan</b><span>dugaan, uji, status</span></button>
+    <button type="button" data-act="tab" data-v="komunitas" aria-pressed="false" hidden><b>Komunitas DRNO</b><span>pencocokan, khusus lokal</span></button>
+  </div>
+  <div class="drno-note" id="eg-err" hidden></div>
+
+  <!-- ============ INDIVIDU ============ -->
+  <div id="eg-p-individu" class="eg-main">
+    <div id="ei-sum" style="font-size:14px"></div>
+    <div class="drno-card"><div class="eg-ctl"><span class="eg-lbl">Periode analisis</span><div class="eg-per" id="ei-period"></div></div></div>
+    <div class="eg-ind">
+      <aside class="eg-side">
+        <div class="drno-card"><h4>Medium hubungan</h4><div id="ei-mode"></div>
+          <div class="eg-muted">Daring dan luring memuat juga hubungan campuran. Dropdown platform hanya menyaring hubungan daring.</div></div>
+        <div class="drno-card"><h4>Metadata</h4><div id="ei-meta"></div></div>
+        <div class="drno-card"><h4>Bookmark</h4><div id="ei-bm"></div></div>
+        <div class="drno-card"><h4>Asosiasi</h4><div id="ei-asos"></div>
+          <button type="button" class="eg-btn" data-act="reset">Atur ulang filter</button></div>
+      </aside>
+      <div class="eg-main">
+        <div class="eg-2">
+          <div class="drno-card"><div class="eg-head"><h3>Peta ego-network</h3><span class="eg-muted">klik node untuk memilih</span></div>
+            <div class="eg-muted">Informan di tengah, alter di lingkar. Alter yang tidak aktif pada periode ini tampil sebagai lingkaran putus-putus.</div>
+            <div id="ei-net"></div>
+            <div class="eg-muted">Warna node = tipe relasi · bentuk: lingkaran luring, kotak daring, belah ketupat keduanya · garis ego: utuh terkonfirmasi, putus-putus belum terkonfirmasi, titik-titik belum pasti · tebal garis = kekuatan ikatan · garis lengkung = hubungan antar-alter menurut informan.</div></div>
+          <div class="drno-card"><div class="eg-head"><h3>Tren jaringan T1–T3</h3><span class="eg-muted" id="ei-tren-p"></span></div>
+            <div class="eg-muted">Jumlah alter per kelompok. Klik titik untuk berpindah periode.</div>
+            <div class="eg-kpis" id="ei-kpis"></div><div id="ei-line"></div><div class="eg-muted" id="ei-tren-note"></div></div>
+        </div>
+        <div class="drno-card"><div class="eg-head"><h3>Rincian alter</h3><span class="eg-muted">dikelompokkan menurut tipe relasi</span></div>
+          <div class="eg-muted">Hasil pengkodean hubungan. Kode alter anonim; tidak ada nama atau identitas.</div><div id="ei-cards"></div></div>
+        <div class="eg-3">
+          <div class="drno-card"><h3>Porsi medium hubungan</h3><div class="eg-muted">Persentase alter yang terhubung luring, daring, atau keduanya.</div><div id="ei-med"></div></div>
+          <div class="drno-card"><h3>Awan alter</h3><div class="eg-muted">Ukuran huruf mengikuti kekuatan ikatan.</div><div class="eg-cloud" id="ei-cloud"></div></div>
+          <div class="drno-card"><h3>Kalender hubungan</h3><div class="eg-muted">Angka = kekuatan ikatan 1–5. Tepi: utuh terkonfirmasi, putus-putus belum terkonfirmasi, titik-titik belum pasti.</div><div id="ei-cal"></div></div>
+        </div>
       </div>
-      <label id="ego-plat-wrap">Per platform
-        <select id="ego-plat"><option value="">Semua platform</option><option>Facebook</option><option>Instagram</option><option>Twitter</option></select>
-      </label>
     </div>
   </div>
-  <div class="ego-kpis" id="ego-kpis"></div>
-  <div class="ego-grid">
-    <div class="drno-card"><h3>Peta ego-network</h3>
-      <p class="drno-note">Pusat = ego. Warna simpul = tipe relasi, garis putus-putus = hubungan belum terkonfirmasi, tebal garis = kekuatan ikatan.</p>
-      <div id="ego-net"></div><div class="ego-legend" id="ego-legend"></div></div>
-    <div class="drno-card"><h3>Rincian alter</h3>
-      <div style="overflow:auto"><table id="ego-tbl"><thead><tr><th>Alter</th><th>Relasi</th><th>Medium</th><th>Kuat</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+
+  <!-- ============ KELOMPOK ============ -->
+  <div id="eg-p-kelompok" class="eg-main" hidden>
+    <div id="ek-sum" style="font-size:14px"></div>
+    <div class="drno-card"><div class="eg-ctl"><span class="eg-lbl">Periode</span><div class="eg-per" id="ek-period"></div>
+      <span class="eg-lbl">Gelombang</span><div class="eg-seg" id="ek-wave"></div></div></div>
+    <div class="drno-card"><div class="eg-head"><h3>Gambaran kelompok</h3><span class="eg-muted" id="ek-ctx"></span></div>
+      <div class="eg-muted">Nilai tengah (median) dengan rentang tengah (kuartil 1 sampai 3). Angka ini ringkasan kelompok, bukan penilaian terhadap satu informan.</div>
+      <div class="eg-kpis" id="ek-kpis"></div></div>
+    <div class="drno-card"><div class="eg-head"><h3>Sebaran per periode</h3><span class="eg-muted">klik periode untuk memilihnya</span></div>
+      <div class="eg-muted">Garis tipis = nilai terendah sampai tertinggi, kotak = kuartil 1 sampai 3, garis tebal = median. Kelompok dengan informan kurang dari 5 tidak ditampilkan.</div>
+      <div class="eg-kpis" id="ek-box" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))"></div></div>
+    <div class="eg-2">
+      <div class="drno-card"><h3>Porsi medium hubungan</h3><div class="eg-muted">Rata-rata persentase alter yang terhubung luring, daring, atau keduanya.</div><div id="ek-med"></div></div>
+      <div class="drno-card"><h3>Cakupan data dan persetujuan</h3><div class="eg-muted">Seberapa lengkap data dan apakah semua informan memakai teks persetujuan yang sama.</div><div id="ek-cov"></div></div>
+    </div>
+    <div class="drno-card"><div class="eg-head"><h3>Gelombang 1 dibanding gelombang 2</h3><span class="eg-muted" id="ek-ctx2"></span></div>
+      <div class="eg-muted">Median tiap gelombang pada periode terpilih. Perbedaan besar berarti pola dari gelombang 1 mungkin hanya berlaku pada kelompok yang lebih dulu bersedia.</div>
+      <div style="overflow:auto"><table class="eg-tbl" id="ek-wtbl"></table></div><div class="eg-muted" id="ek-wnote"></div></div>
   </div>
-  <div class="drno-note" id="ego-err" style="display:none"></div>
+
+  <!-- ============ POLA ============ -->
+  <div id="eg-p-pola" class="eg-main" hidden>
+    <div class="eg-warn"><b>Peran menurut informan, belum diverifikasi.</b> Pola di sini adalah bentuk jaringan, bukan penilaian terhadap orang atau akun. Hasilnya dipakai untuk menyusun dan menguji dugaan, bukan untuk menandai individu.</div>
+    <div class="drno-card"><div class="eg-ctl"><span class="eg-lbl">Keyakinan informan minimal</span><div class="eg-seg" id="ep-thr"></div>
+      <span class="eg-muted" style="flex:1">Jawaban dengan keyakinan di bawah batas dihitung sebagai “tidak pasti” dan keluar dari perhitungan persentase.</span></div></div>
+    <div class="eg-2">
+      <div class="drno-card"><h3>Ringkasan lintas pola</h3><div class="eg-muted">Seberapa banyak jawaban “penghantar” dari informan yang tertangkap oleh pola, dan sebaliknya.</div><div id="ep-sum"></div></div>
+      <div class="drno-card"><h3>Pra-registrasi pola</h3><div class="eg-muted">Aturan pola dikunci dengan sidik digital (SHA-256) dan tanggal. Ubah aturan setelah melihat gelombang 2 dan sidiknya berubah.</div><div id="ep-reg"></div></div>
+    </div>
+    <div class="eg-2e" id="ep-cards"></div>
+    <div class="drno-card"><h3>Dari pola ke penandaan di DRNO dinamis</h3><div class="eg-steps">
+      <div><b>1. Pola tervalidasi</b>Hanya pola berstatus “Tervalidasi” (diuji pada gelombang yang tidak dipakai menyusunnya) yang boleh dipakai.</div>
+      <div><b>2. Cocokkan ke komunitas, bukan akun</b>Di DRNO, pola dipakai untuk menandai komunitas atau pola penyebaran konten, tidak pernah untuk peringkat individu.</div>
+      <div><b>3. Dua sumber</b>Satu penanda baru dianggap kuat jika didukung dua sumber yang berdiri sendiri, misalnya jawaban informan dan pola struktur DRNO.</div>
+      <div><b>4. Tinjauan manusia</b>Hasilnya berupa kandidat untuk ditinjau peneliti. Tabel pencocokan kode alter ke akun tidak disimpan di DRNO, repo, atau VPS.</div>
+      <div><b>5. Izin dulu</b>Pencocokan ke akun publik menunggu izin etik dan kepastian bahwa persetujuan informan mencakupnya.</div></div></div>
+  </div>
+
+  <!-- ============ KOMUNITAS (khusus lokal) ============ -->
+  <div id="eg-p-komunitas" class="eg-main" hidden>
+    <div class="eg-warn"><b>Khusus lokal, tingkat komunitas.</b> Tampilan ini hanya menunjukkan komunitas, tidak pernah akun. Peran penghantar masih laporan informan yang belum diverifikasi. “Kandidat” berarti bahan tinjauan peneliti, bukan penilaian terhadap komunitas atau orang di dalamnya. Jangan unggah halaman ini ke hosting, repo, atau VPS.</div>
+    <div class="drno-card"><h3>Cakupan pencocokan</h3><div class="eg-kpis" id="eo-cov"></div></div>
+    <div class="drno-card"><div class="eg-head"><h3>Komunitas DRNO dan laporan informan</h3><span class="eg-muted">urut kode komunitas, bukan peringkat</span></div>
+      <div class="eg-muted" id="eo-intro"></div><div style="overflow:auto"><table class="eg-tbl" id="eo-tbl"></table></div></div>
+    <div class="drno-card"><h3>Cara membaca</h3><div class="eg-steps">
+      <div><b>Dua sumber</b>“Kandidat dua sumber” = minimal 2 informan berbeda melapor penghantar dan DRNO punya sinyal struktural untuk komunitas itu. Satu sumber saja belum cukup.</div>
+      <div><b>Pembanding</b>Bandingkan persentase komunitas dengan baris “Tanpa tautan dominan”. Selisih kecil berarti komunitas itu tidak berbeda dari informan lain.</div>
+      <div><b>Selang kepercayaan</b>Selang lebar berarti datanya sedikit. Jangan membaca titik tengahnya saja.</div>
+      <div><b>Bukan alat menandai akun</b>Tabel kunci (alter ke akun) tetap di komputer Anda dan tidak ikut dashboard.</div></div></div>
+  </div>
+
+  <!-- ============ BERSAMA ============ -->
+  <details class="drno-card"><summary>Dari konsep teori ke indikator</summary>
+    <ul>
+      <li><b>Ukuran jaringan</b> = jumlah alter aktif pada periode itu.</li>
+      <li><b>Density</b> = ikatan antar-alter yang disebut informan dibagi semua pasangan alter yang mungkin, n(n−1)/2. Tinggi berarti lingkaran tertutup.</li>
+      <li><b>Kekuatan ikatan</b> = rata-rata frekuensi, kedekatan, dan kepercayaan (skala 1–5).</li>
+      <li><b>Indeks E-I</b> (Krackhardt &amp; Stern, 1988) = (alter tidak sepaham − alter sepaham) / jumlah alter. Mendekati −1 berarti homofili pandangan.</li>
+      <li><b>Ego betweenness</b> (Everett &amp; Borgatti, 2005) = untuk tiap pasangan alter yang tidak saling kenal, ego mendapat 1 dibagi jumlah jalur dua langkah di antara keduanya. Tinggi berarti ego menjadi penghubung.</li>
+      <li><b>% daring</b> = alter yang berhubungan daring atau daring + luring.</li>
+    </ul></details>
+  <details class="drno-card"><summary>Skema data dan alur kerja</summary>
+    <p>Individu: <code>ego_alters.csv</code> (alter, relasi), <code>ego_ties.csv</code> (alter, periode, medium, frekuensi, kedekatan, kepercayaan, sepaham, status, platform), <code>ego_altertie.csv</code> (periode, a, b).</p>
+    <p>Kelompok dan pola: <code>egog_informan.csv</code> (informan, gelombang, persetujuan, penghantar, keyakinan), <code>egog_ties.csv</code>, <code>egog_altertie.csv</code> dengan kolom informan, serta <code>ego_pola.json</code> berisi aturan dan sidik SHA-256. Metrik dihitung oleh <code>python -m drno.ego build</code> saat situs dirakit.</p>
+    <p>Komunitas (khusus lokal): <code>ego_kom_cocok.csv</code> dan <code>ego_kom_sinyal.csv</code>. Yang masuk dashboard hanya ringkasan per komunitas; tabel kunci alter ke akun tidak pernah dibaca.</p>
+    <p>Data wawancara nyata ditaruh di folder <code>ego-data</code> di komputer peneliti dan dijalankan lokal. Server hanya memuat data buatan.</p></details>
+  <details class="drno-card"><summary>Batas metodologis dan etika</summary>
+    <ul>
+      <li>Data bersifat retrospektif dan menurut ingatan informan; T1–T3 rawan bias ingatan dan rasionalisasi.</li>
+      <li>Ikatan antar-alter adalah persepsi informan, bukan pengamatan.</li>
+      <li>Pola disusun dari gelombang 1 dan baru boleh disebut tervalidasi setelah diuji pada gelombang yang tidak dipakai menyusunnya.</li>
+      <li>Tidak ada peringkat individu. Pencocokan hanya pada tingkat komunitas dan menunggu izin etik.</li>
+      <li>Data wawancara nyata tidak boleh masuk repo atau VPS.</li>
+    </ul></details>
+  <div class="eg-foot" id="eg-foot">Disusun dari materi “Social Network Analysis dalam Kajian Radikalisasi Digital” (Muhammad Rosyid, Program Doktoral KPI UIN Syarif Hidayatullah Jakarta). Rujukan metode: Wasserman &amp; Faust (1994); Perry, Pescosolido &amp; Borgatti (2018); Crossley dkk. (2015); Krackhardt &amp; Stern (1988) untuk indeks E-I; Everett &amp; Borgatti (2005) untuk ego betweenness; Wilson (1927) untuk selang kepercayaan proporsi.</div>
 </section>
 <script>
 (function () {
   const btn = document.querySelector('.drno-tab[data-tab="ego"]');
   if (!btn) return;
-  const FILES = { alters: 'ego_alters.csv', ties: 'ego_ties.csv', altertie: 'ego_altertie.csv' };
-  const url = (f) => (window.DRNO_DATA_URL ? window.DRNO_DATA_URL + encodeURIComponent(f) : 'data/' + f) + '&v=' + Date.now();
-  const urlStatic = (f) => 'data/' + f + '?v=' + Date.now();
-  const REL = ['Keluarga inti', 'Teman sekolah', 'Rekan kerja', 'Guru kajian', 'Teman grup daring', 'Admin grup daring', 'Pendamping (lapas)'];
-  const COL = ['#1e63b8', '#2fa36b', '#d97706', '#7c3aed', '#13998c', '#dc2626', '#8a94a6'];
-  let D = null, loading = false, period = null, mode = 'both', plat = '';
+  const root = document.getElementById('ego');
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nf = (v, d = 2) => (v == null || v === '' || isNaN(v)) ? '—' : (+v).toFixed(d).replace('.', ',');
+  const PER = { T1: 'Sebelum keterlibatan', T2: 'Masa keterlibatan', T3: 'Pelepasan / sesudahnya' };
+  const REL = ['Keluarga inti', 'Teman sekolah', 'Rekan kerja', 'Guru kajian', 'Admin grup daring', 'Teman grup daring', 'Pendamping (lapas)'];
+  const COL = ['#2f6fde', '#f07a2a', '#8b5cf6', '#e0a526', '#ec6fa0', '#1f9d55', '#8a94a6'];
+  const relCol = (r) => COL[REL.indexOf(r)] || '#8a94a6';
+  const STAT = ['Terkonfirmasi', 'Belum terkonfirmasi', 'Belum pasti'];
+  const DASH = { 'Terkonfirmasi': '', 'Belum terkonfirmasi': '6 4', 'Belum pasti': '1.5 4' };
+  const BORDER = { 'Terkonfirmasi': 'solid', 'Belum terkonfirmasi': 'dashed', 'Belum pasti': 'dotted' };
+  const fileUrl = (f) => window.DRNO_DATA_URL ? window.DRNO_DATA_URL + encodeURIComponent(f) + '&v=' + Date.now() : 'data/' + f + '?v=' + Date.now();
+  async function text(f, optional) {
+    const r = await fetch(fileUrl(f), { cache: 'no-store', credentials: 'same-origin' });
+    if (!r.ok) { if (optional) return null; throw new Error(f + ' · HTTP ' + r.status); }
+    return (await r.text()).replace(/^﻿/, '');
+  }
+  async function csv(f, optional) {
+    const t = await text(f, optional); if (t == null) return null;
+    const rows = d3.csvParseRows(t), h = rows.shift();
+    return rows.filter((x) => x.length > 1).map((x) => Object.fromEntries(h.map((k, i) => [k, x[i] ?? ''])));
+  }
+  async function json(f, optional) { const t = await text(f, optional); return t == null ? null : JSON.parse(t); }
+  const S = { tab: 'individu', meta: null, ind: null, grp: null, pola: null, kom: null };
+  let loading = false;
+
+  // ---------------- muat ----------------
   async function load() {
-    if (D || loading) return; loading = true;
+    if (S.ind || loading) return; loading = true;
     try {
-      const get = async (f) => {
-        const r = await fetch(window.DRNO_DATA_URL ? url(f) : urlStatic(f), { cache: 'no-store', credentials: 'same-origin' });
-        if (!r.ok) throw new Error(f + ' · HTTP ' + r.status);
-        const t = d3.csvParseRows((await r.text()).replace(/^﻿/, '')); const h = t.shift();
-        return t.filter((x) => x.length > 1).map((x) => Object.fromEntries(h.map((k, i) => [k, x[i] ?? ''])));
-      };
-      const [alters, ties, altertie] = await Promise.all([get(FILES.alters), get(FILES.ties), get(FILES.altertie)]);
-      ties.forEach((t) => { ['frekuensi', 'kedekatan', 'kepercayaan', 'sepaham'].forEach((k) => { t[k] = +t[k]; }); t.kuat = (t.frekuensi + t.kedekatan + t.kepercayaan) / 15; });
-      D = { alters, ties, altertie, rel: new Map(alters.map((a) => [a.alter, a.relasi])) };
-      period = [...new Set(ties.map((t) => t.periode))].sort().slice(-2)[0] || null;
-      $('ego-err').style.display = 'none';
-    } catch (e) { $('ego-err').textContent = 'Gagal memuat data ego: ' + e.message; $('ego-err').style.display = 'block'; }
+      S.meta = (await json('ego_meta.json', true)) || { individu: true };
+      const [alters, ties, at] = await Promise.all([csv('ego_alters.csv'), csv('ego_ties.csv'), csv('ego_altertie.csv')]);
+      S.ind = prepInd(alters, ties, at);
+      if (S.meta.kelompok) {
+        const [gm, gi] = await Promise.all([csv('ego_group_metrics.csv'), csv('ego_group_informan.csv')]);
+        gm.forEach((r) => Object.keys(r).forEach((k) => { if (!['informan', 'gelombang', 'periode'].includes(k)) r[k] = r[k] === '' ? NaN : +r[k]; }));
+        S.grp = { gm, gi };
+      }
+      if (S.meta.pola) S.pola = await json('ego_pola.json');
+      if (S.meta.komunitas) S.kom = await json('ego_komunitas.json', true);
+      const sample = !!S.meta.sample;
+      $('eg-banner').innerHTML = sample
+        ? '<b>DATA BUATAN.</b> Tab Individu: 1 informan fiktif. Seluruh angka di tab Kelompok dan Pola dibuat acak oleh program dengan pola yang sengaja ditanam, untuk menguji tampilan dan alur kerja. Tidak boleh dikutip sebagai temuan penelitian.'
+        : '<b>DATA PENELITIAN, KHUSUS LOKAL.</b> Jangan unggah situs ini ke hosting, repo, atau VPS. Angka kelompok adalah ringkasan, bukan penilaian terhadap informan.';
+      $('eg-foot').insertAdjacentHTML('afterbegin', sample ? 'Seluruh data buatan: satu informan fiktif (tab Individu) dan informan buatan acak (tab Kelompok dan Pola). Pola dan batasnya adalah contoh.<br>' : '');
+      root.querySelector('[data-v="kelompok"]').hidden = !S.grp;
+      root.querySelector('[data-v="pola"]').hidden = !(S.grp && S.pola);
+      root.querySelector('[data-v="komunitas"]').hidden = !S.kom;
+      if (S.grp) $('eg-sub-k').textContent = new Set(S.grp.gi.map((r) => r.informan)).size + ' informan';
+      $('eg-err').hidden = true;
+    } catch (e) { $('eg-err').textContent = 'Gagal memuat data ego: ' + e.message; $('eg-err').hidden = false; }
     loading = false; draw();
   }
-  const inMode = (t) => mode === 'both' || (mode === 'daring' ? t.medium !== 'Luring' : t.medium !== 'Daring');
-  const pass = (t) => t.periode === period && inMode(t) && !(mode !== 'luring' && plat && t.medium !== 'Luring' && t.platform !== plat);
   function draw() {
-    if (!D) return;
-    const periods = [...new Set(D.ties.map((t) => t.periode))].sort();
-    $('ego-period').innerHTML = periods.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === period}">${p}</button>`).join('');
-    document.querySelectorAll('#ego-mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    $('ego-plat-wrap').style.display = mode === 'luring' ? 'none' : '';
-    const rows = D.ties.filter(pass);
-    const best = new Map();
-    rows.forEach((t) => { const o = best.get(t.alter); if (!o || t.kuat > o.kuat) best.set(t.alter, t); });
-    const al = [...best.values()];
-    const ids = new Set(al.map((t) => t.alter));
-    const links = D.altertie.filter((l) => l.periode === period && ids.has(l.a) && ids.has(l.b));
-    const n = al.length, dens = n > 1 ? links.length / (n * (n - 1) / 2) : 0;
-    const mean = n ? d3.mean(al, (t) => t.kuat) : 0;
-    const I = al.filter((t) => t.sepaham === 1).length, E = n - I;
-    const ei = n ? (E - I) / n : 0, f1 = d3.format('.2f');
-    $('ego-kpis').innerHTML = [['Alter aktif', n], ['Densitas', f1(dens).replace('.', ',')], ['Kekuatan ikatan', f1(mean).replace('.', ',')], ['Indeks E-I (kesamaan pandangan)', f1(ei).replace('.', ',')]]
-      .map(([l, v]) => `<div class="drno-card"><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');
-    // jaringan
-    const W = 560, H = 440, cx = W / 2, cy = H / 2, R = 170, pos = new Map();
-    al.forEach((t, i) => { const a = (2 * Math.PI * i) / Math.max(n, 1) - Math.PI / 2; pos.set(t.alter, [cx + R * Math.cos(a), cy + R * Math.sin(a)]); });
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ego-network">`;
-    links.forEach((l) => { const a = pos.get(l.a), b = pos.get(l.b); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--card-line)" stroke-width="1.2"/>`; });
-    al.forEach((t) => { const p = pos.get(t.alter); s += `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--color-fg-muted)" stroke-opacity=".55" stroke-width="${(0.8 + 4 * t.kuat).toFixed(1)}"${t.status === 'Terkonfirmasi' ? '' : ' stroke-dasharray="5 4"'}/>`; });
-    s += `<circle cx="${cx}" cy="${cy}" r="20" fill="var(--ui-indigo)"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Ego</text>`;
-    al.forEach((t) => { const p = pos.get(t.alter), c = COL[Math.max(0, REL.indexOf(D.rel.get(t.alter)))] || COL[6];
-      const sq = t.medium === 'Luring';
-      s += (sq ? `<rect x="${p[0] - 9}" y="${p[1] - 9}" width="18" height="18" rx="3"` : `<circle cx="${p[0]}" cy="${p[1]}" r="10"`) + ` fill="${c}" stroke="var(--card-bg)" stroke-width="2"><title>${esc(t.alter)} · ${esc(D.rel.get(t.alter) || '')} · ${esc(t.medium)}${t.platform && t.platform !== '-' ? ' · ' + esc(t.platform) : ''}</title>${sq ? '</rect>' : '</circle>'}`;
-      s += `<text x="${p[0]}" y="${p[1] + 24}" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">${esc(t.alter)}</text>`; });
-    $('ego-net').innerHTML = s + '</svg>';
-    const used = [...new Set(al.map((t) => D.rel.get(t.alter)))];
-    $('ego-legend').innerHTML = used.map((r) => `<span><i style="background:${COL[Math.max(0, REL.indexOf(r))]}"></i>${esc(r)}</span>`).join('') + '<span>□ luring · ○ daring/hibrida</span>';
-    $('ego-tbl').querySelector('tbody').innerHTML = al.sort((a, b) => b.kuat - a.kuat).map((t) =>
-      `<tr><td>${esc(t.alter)}</td><td>${esc(D.rel.get(t.alter) || '')}</td><td>${esc(t.medium)}${t.platform && t.platform !== '-' ? ' · ' + esc(t.platform) : ''}</td><td>${f1(t.kuat).replace('.', ',')}</td><td>${esc(t.status)}</td></tr>`).join('')
-      || '<tr><td colspan="5">Tidak ada alter pada filter ini.</td></tr>';
+    root.querySelectorAll('#eg-sub button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.tab)));
+    ['individu', 'kelompok', 'pola', 'komunitas'].forEach((t) => { $('eg-p-' + t).hidden = t !== S.tab; });
+    if (S.tab === 'individu') drawInd();
+    if (S.tab === 'kelompok') drawGrp();
+    if (S.tab === 'pola') drawPola();
+    if (S.tab === 'komunitas') drawKom();
   }
-  $('ego-mode').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) { mode = b.dataset.mode; draw(); } });
-  $('ego-period').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { period = b.dataset.p; draw(); } });
-  $('ego-plat').addEventListener('change', (e) => { plat = e.target.value; draw(); });
+
+  // ---------------- INDIVIDU ----------------
+  const I = { period: null, mode: 'both', plat: '', rel: new Set(), st: new Set(), sp: new Set(), sel: null,
+    bm: new Set((() => { try { return JSON.parse(localStorage.getItem('drno-ego-bm') || '[]'); } catch (e) { return []; } })()) };
+  function prepInd(alters, ties, at) {
+    ties.forEach((t) => { ['frekuensi', 'kedekatan', 'kepercayaan', 'sepaham'].forEach((k) => { t[k] = +t[k]; }); t.kuat = (t.frekuensi + t.kedekatan + t.kepercayaan) / 3; });
+    const rel = new Map(alters.map((a) => [a.alter, a.relasi]));
+    const periods = [...new Set(ties.map((t) => t.periode))].sort();
+    const by = new Map(periods.map((p) => [p, new Map()]));
+    ties.forEach((t) => { const m = by.get(t.periode), o = m.get(t.alter); if (!o || t.kuat > o.kuat) m.set(t.alter, t); });
+    const order = alters.map((a) => a.alter); ties.forEach((t) => { if (!order.includes(t.alter)) order.push(t.alter); });
+    I.period = periods.includes('T2') ? 'T2' : periods[periods.length - 1];
+    return { rel, periods, by, at, order, plats: [...new Set(ties.map((t) => t.platform).filter((p) => p && p !== '-'))].sort() };
+  }
+  const key = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
+  function egoBetw(nodes, pairs) {
+    let s = 0;
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j]; if (pairs.has(key(a, b))) continue;
+      let c = 0; for (const x of nodes) if (x !== a && x !== b && pairs.has(key(a, x)) && pairs.has(key(b, x))) c++;
+      s += 1 / (1 + c);
+    }
+    return s;
+  }
+  function stats(p) {
+    const D = S.ind, m = D.by.get(p) || new Map(), al = [...m.keys()], set = new Set(al);
+    const pairs = new Set(D.at.filter((l) => l.periode === p && set.has(l.a) && set.has(l.b) && l.a !== l.b).map((l) => key(l.a, l.b)));
+    const n = al.length, sep = al.filter((a) => m.get(a).sepaham === 1).length;
+    return { n, al, pairs, sep, dar: al.filter((a) => m.get(a).medium !== 'Luring').length,
+      density: n > 1 ? pairs.size / (n * (n - 1) / 2) : 0, kuat: n ? d3.mean(al, (a) => m.get(a).kuat) : 0,
+      ei: n ? ((n - sep) - sep) / n : 0, betw: egoBetw(al, pairs) };
+  }
+  function shape(x, y, med, fill, r, extra) {
+    if (med === 'Luring') return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+    if (med === 'Daring') return `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="2" fill="${fill}" ${extra}/>`;
+    return `<path d="M${x} ${y - r - 3}L${x + r + 2} ${y}L${x} ${y + r + 3}L${x - r - 2} ${y}Z" fill="${fill}" ${extra}/>`;
+  }
+  function drawInd() {
+    const D = S.ind; if (!D) return;
+    const p = I.period, m = D.by.get(p) || new Map(), st = stats(p), act = [...m.values()];
+    $('ei-period').innerHTML = D.periods.map((x) => `<button type="button" data-act="per" data-v="${x}" aria-pressed="${x === p}"><b>${x}</b><span>${PER[x] || ''}</span></button>`).join('');
+    $('ei-sum').innerHTML = `Pada <b>${p} · ${PER[p] || ''}</b>, jaringan pribadi informan berisi <b>${st.n}</b> alter, dengan density <b>${nf(st.density)}</b> dan indeks E-I <b>${nf(st.ei)}</b>. Sebanyak <b>${st.sep}</b> dari ${st.n} alter sepaham dengan informan.`;
+    const inMode = (t) => I.mode === 'both' || (I.mode === 'daring' ? t.medium !== 'Luring' : t.medium !== 'Daring');
+    const okPlat = (t) => !(I.mode !== 'luring' && I.plat && t.medium !== 'Luring' && t.platform !== I.plat);
+    const spOf = (t) => (t.sepaham === 1 ? 'Sepaham' : 'Tidak sepaham');
+    const F = act.filter((t) => inMode(t) && okPlat(t) && (!I.rel.size || I.rel.has(D.rel.get(t.alter))) && (!I.st.size || I.st.has(t.status)) && (!I.sp.size || I.sp.has(spOf(t))));
+    const Fset = new Set(F.map((t) => t.alter));
+    // sidebar
+    const cnt = (f) => act.filter(f).length;
+    $('ei-mode').innerHTML = `<button type="button" class="eg-opt" data-act="mode" data-v="daring" aria-pressed="${I.mode === 'daring'}"><span>Daring</span><span>${cnt((t) => t.medium !== 'Luring')}</span></button>
+      <div class="eg-opt" style="cursor:default;padding-left:22px"><span class="eg-muted">Per platform</span><select id="ei-plat"><option value="">Semua</option>${D.plats.map((x) => `<option${x === I.plat ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+      <button type="button" class="eg-opt" data-act="mode" data-v="luring" aria-pressed="${I.mode === 'luring'}"><span>Luring</span><span>${cnt((t) => t.medium !== 'Daring')}</span></button>
+      <button type="button" class="eg-opt" data-act="mode" data-v="both" aria-pressed="${I.mode === 'both'}"><span>Daring + luring</span><span>${act.length}</span></button>`;
+    const chk = (g, v, n, set) => `<label class="eg-chk"><input type="checkbox" data-g="${g}" value="${esc(v)}"${set.has(v) ? ' checked' : ''}><span>${esc(v)}</span><span>${n}</span></label>`;
+    $('ei-meta').innerHTML = '<div class="eg-lbl" style="font-size:10px;margin:2px 0">Tipe relasi</div>' + REL.map((r) => chk('rel', r, cnt((t) => D.rel.get(t.alter) === r), I.rel)).join('')
+      + '<div class="eg-lbl" style="font-size:10px;margin:8px 0 2px">Status data</div>' + STAT.map((s) => chk('st', s, cnt((t) => t.status === s), I.st)).join('')
+      + '<div class="eg-lbl" style="font-size:10px;margin:8px 0 2px">Kesamaan pandangan</div>' + ['Sepaham', 'Tidak sepaham'].map((s) => chk('sp', s, cnt((t) => spOf(t) === s), I.sp)).join('');
+    const bms = D.order.filter((a) => I.bm.has(a));
+    $('ei-bm').innerHTML = bms.length ? bms.map((a) => `<button type="button" class="eg-opt" data-act="sel" data-v="${esc(a)}"><span>★ ${esc(a)} · ${esc(D.rel.get(a) || '')}</span></button>`).join('') : '<div class="eg-muted">Klik bintang pada kartu alter untuk menyematkan.</div>';
+    const deg = F.map((t) => [t.alter, [...st.pairs].filter((k) => k.split('|').includes(t.alter)).length]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+    $('ei-asos').innerHTML = `<div class="eg-muted">Alter paling terhubung pada ${p}</div>` + deg.map(([a, k]) => `<div class="eg-chk"><i style="width:9px;height:9px;border-radius:2px;background:${relCol(D.rel.get(a))}"></i><span><b>${esc(a)}</b> <span class="eg-muted">${esc(D.rel.get(a) || '')}</span></span><span>${k}</span></div>`).join('')
+      + '<div class="eg-muted">Angka = jumlah alter lain yang dikenal (menurut informan).</div>';
+    // peta
+    const W = 460, H = 430, cx = W / 2, cy = H / 2 - 4, R = 160, pos = new Map();
+    D.order.forEach((a, i) => { const ang = (2 * Math.PI * i) / D.order.length - Math.PI / 2; pos.set(a, [cx + R * Math.cos(ang), cy + R * Math.sin(ang), ang]); });
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta ego-network ${p}">`;
+    D.at.filter((l) => l.periode === p && Fset.has(l.a) && Fset.has(l.b)).forEach((l) => {
+      const a = pos.get(l.a), b = pos.get(l.b), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      s += `<path d="M${a[0]} ${a[1]}Q${mx + (cx - mx) * 0.45} ${my + (cy - my) * 0.45} ${b[0]} ${b[1]}" fill="none" stroke="var(--cds-chart-muted)" stroke-width="1"/>`;
+    });
+    F.forEach((t) => { const q = pos.get(t.alter); s += `<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="var(--color-fg-muted)" stroke-opacity=".75" stroke-width="${(0.6 + (t.kuat - 1) * 0.9).toFixed(1)}"${DASH[t.status] ? ` stroke-dasharray="${DASH[t.status]}"` : ''}/>`; });
+    s += `<circle cx="${cx}" cy="${cy}" r="17" fill="var(--eg-navy)"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ego</text>`;
+    D.order.forEach((a) => {
+      const q = pos.get(a), t = m.get(a), lx = cx + (R + 24) * Math.cos(q[2]), ly = cy + (R + 24) * Math.sin(q[2]) + 4;
+      if (!t) { s += `<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="none" stroke="var(--cds-chart-muted)" stroke-dasharray="2 2"/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="9" fill="var(--cds-chart-muted)">${esc(a)}</text>`; return; }
+      const on = Fset.has(a), sel = I.sel === a;
+      s += `<g class="eg-node" data-act="sel" data-v="${esc(a)}" opacity="${on ? 1 : 0.22}"><title>${esc(a)} · ${esc(D.rel.get(a) || '')} · ${esc(t.medium)}${t.platform && t.platform !== '-' ? ' (' + esc(t.platform) + ')' : ''} · kekuatan ${nf(t.kuat, 1)}</title>`
+        + shape(q[0], q[1], t.medium, relCol(D.rel.get(a)), 9, sel ? 'stroke="var(--color-fg)" stroke-width="2.5"' : 'stroke="var(--card-bg)" stroke-width="2"')
+        + `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--color-fg)">${esc(a)}</text></g>`;
+    });
+    $('ei-net').innerHTML = s + '</svg>';
+    // tren
+    const idx = D.periods.indexOf(p), prevP = D.periods[idx - 1], all = D.periods.map((x) => [x, stats(x)]), prev = prevP ? stats(prevP) : null;
+    $('ei-tren-p').textContent = `${p} · ${PER[p] || ''}`;
+    const dl = (v, d, k) => { if (!prev) return ''; const x = v - prev[k]; const c = x > 0 ? 'eg-up' : x < 0 ? 'eg-down' : ''; return `<span class="s ${c}">${x > 0 ? '▲ +' : x < 0 ? '▼ ' : '± '}${nf(x, d)}</span>`; };
+    $('ei-kpis').innerHTML = [['Alter', st.n, 0, 'n'], ['Density', st.density, 2, 'density'], ['Kekuatan', st.kuat, 1, 'kuat'], ['Indeks E-I', st.ei, 2, 'ei'], ['Betweenness', st.betw, 1, 'betw']]
+      .map(([l, v, d, k]) => `<div class="eg-kpi"><span class="l">${l}</span><span class="v">${nf(v, d)}</span>${dl(v, d, k)}</div>`).join('')
+      + (prev ? `<div class="eg-muted" style="align-self:center">Perubahan dibanding ${prevP}</div>` : '');
+    const LW = 380, LH = 170, x = d3.scalePoint(D.periods, [30, LW - 70]), ymax = Math.max(4, ...all.map(([, v]) => v.n));
+    const y = d3.scaleLinear([0, ymax], [LH - 22, 10]).nice();
+    const ser = [['Semua', (v) => v.n, 'var(--eg-navy)', ''], ['Tidak', (v) => v.n - v.sep, 'var(--eg-teal)', '3 3'], ['Sepaham', (v) => v.sep, 'var(--eg-teal)', ''], ['Daring', (v) => v.dar, 'var(--eg-teal)', '6 3']];
+    let ls = `<svg viewBox="0 0 ${LW} ${LH}" role="img" aria-label="Tren jumlah alter">`;
+    y.ticks(5).forEach((v) => { ls += `<line x1="26" x2="${LW - 66}" y1="${y(v)}" y2="${y(v)}" stroke="var(--cds-chart-grid)"/><text x="20" y="${y(v) + 3}" text-anchor="end" font-size="9" fill="var(--color-fg-muted)">${v}</text>`; });
+    ls += `<line x1="${x(p)}" x2="${x(p)}" y1="8" y2="${LH - 22}" stroke="var(--cds-chart-reference)" stroke-dasharray="2 3"/>`;
+    ser.forEach(([lab, f, c, da]) => {
+      const pts = all.map(([k, v]) => [x(k), y(f(v))]);
+      ls += `<polyline points="${pts.map((q) => q.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${lab === 'Semua' ? 2.2 : 1.6}"${da ? ` stroke-dasharray="${da}"` : ''}/>`;
+      pts.forEach((q) => { ls += `<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${lab === 'Semua' || lab === 'Sepaham' ? c : 'var(--card-bg)'}" stroke="${c}" stroke-width="1.5"/>`; });
+      ls += `<text x="${pts[pts.length - 1][0] + 8}" y="${pts[pts.length - 1][1] + 3}" font-size="9" fill="var(--color-fg-muted)">${lab}</text>`;
+    });
+    D.periods.forEach((k) => { ls += `<text x="${x(k)}" y="${LH - 6}" text-anchor="middle" font-size="10" font-weight="${k === p ? 700 : 400}" fill="var(--color-fg)">${k}</text><rect x="${x(k) - 18}" y="0" width="36" height="${LH}" fill="transparent" style="cursor:pointer" data-act="per" data-v="${k}"/>`; });
+    $('ei-line').innerHTML = ls + '</svg>';
+    if (prev) {
+      const ps = new Set(prev.al), cs = new Set(st.al);
+      $('ei-tren-note').textContent = `Angka dan grafik ini tidak ikut filter sidebar. Dari periode sebelumnya: bertahan ${st.al.filter((a) => ps.has(a)).length}, masuk ${st.al.filter((a) => !ps.has(a)).length}, keluar ${prev.al.filter((a) => !cs.has(a)).length}. Dengan tiga titik waktu dan satu informan, ini cara membaca pola, bukan tren yang bisa diuji.`;
+    } else $('ei-tren-note').textContent = 'Angka dan grafik ini tidak ikut filter sidebar. Ini periode pertama; belum ada pembanding.';
+    // rincian alter
+    const appear = (a) => D.periods.filter((k) => D.by.get(k).has(a)).join(', ');
+    const groups = [...REL, ...[...new Set(F.map((t) => D.rel.get(t.alter)))].filter((r) => !REL.includes(r))]
+      .map((r) => [r, F.filter((t) => D.rel.get(t.alter) === r).sort((a, b) => b.kuat - a.kuat)]).filter(([, v]) => v.length);
+    $('ei-cards').innerHTML = groups.map(([r, v]) => `<div class="eg-grp"><div class="eg-head"><span>${esc(r)}</span><span>${v.length} alter</span></div><div class="eg-cards">` + v.map((t, i) => {
+      const a = t.alter, star = `<button type="button" class="eg-star" data-act="bm" data-v="${esc(a)}" title="Bookmark">${I.bm.has(a) ? '★' : '☆'}</button>`;
+      if (i > 0 && I.sel !== a) return `<button type="button" class="eg-chip" data-act="sel" data-v="${esc(a)}"><b>${esc(a)}</b> · ${esc(t.medium)} · kekuatan ${nf(t.kuat, 1)} · ${t.sepaham === 1 ? 'Sepaham' : 'Tidak sepaham'}</button>`;
+      return `<div class="eg-acard${I.sel === a ? ' sel' : ''}" data-act="sel" data-v="${esc(a)}"><div class="bd" style="background:color-mix(in srgb, ${relCol(r)} 22%, transparent);color:${relCol(r)}">${esc(a)}</div><div style="flex:1">${star}<b class="t">${esc(a)} · ${esc(r)}</b><br>`
+        + `Medium <b>${esc(t.medium)}</b>${t.platform && t.platform !== '-' ? ' (' + esc(t.platform) + ')' : ''} · pandangan <b>${t.sepaham === 1 ? 'Sepaham' : 'Tidak sepaham'}</b> · status data <b>${esc(t.status)}</b><br>`
+        + `Kekuatan ikatan <b>${nf(t.kuat, 1)}</b> dari 5 (frekuensi ${t.frekuensi}, kedekatan ${t.kedekatan}, kepercayaan ${t.kepercayaan})<br><span class="eg-muted">Muncul di ${appear(a)}</span></div></div>`;
+    }).join('') + '</div></div>').join('') || '<div class="eg-muted">Tidak ada alter pada filter ini.</div>';
+    // porsi medium
+    const nF = F.length || 1, lu = F.filter((t) => t.medium === 'Luring').length, da = F.filter((t) => t.medium === 'Daring').length, ke = F.length - lu - da;
+    const bars = [['Luring', lu, 'var(--eg-navy)'], ['Daring', da, 'var(--eg-teal)'], ['Keduanya', ke, 'var(--eg-gold)']];
+    let mb = '<svg viewBox="0 0 240 170" role="img" aria-label="Porsi medium">';
+    bars.forEach(([l, v, c], i) => { const h = 120 * v / nF, bx = 20 + i * 75; mb += `<rect x="${bx}" y="${140 - h}" width="50" height="${h}" rx="3" fill="${c}"/><text x="${bx + 25}" y="${134 - h}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--color-fg)">${Math.round(100 * v / nF)}%</text><text x="${bx + 25}" y="156" text-anchor="middle" font-size="10" fill="var(--color-fg-muted)">${l}</text>`; });
+    $('ei-med').innerHTML = mb + '</svg>';
+    $('ei-cloud').innerHTML = [...F].sort((a, b) => a.alter.localeCompare(b.alter)).map((t) => `<span style="font-size:${(12 + (t.kuat - 1) * 4.5).toFixed(0)}px;border-color:${relCol(D.rel.get(t.alter))}">${esc((D.rel.get(t.alter) || '').toLowerCase())}<sup>${esc(t.alter)}</sup></span>`).join('') || '<span class="eg-muted" style="border:0">—</span>';
+    // kalender
+    const rows = D.order.filter((a) => D.periods.some((k) => D.by.get(k).has(a))).sort((a, b) => (REL.indexOf(D.rel.get(a)) - REL.indexOf(D.rel.get(b))) || a.localeCompare(b));
+    $('ei-cal').innerHTML = `<table class="eg-tbl eg-cal"><thead><tr><th style="text-align:left">Alter</th>${D.periods.map((k) => `<th style="text-align:center">${k}</th>`).join('')}</tr></thead><tbody>`
+      + rows.map((a) => `<tr><td style="text-align:left;white-space:nowrap"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${relCol(D.rel.get(a))};margin-right:5px"></i>${esc(a)}</td>` + D.periods.map((k) => {
+        const t = D.by.get(k).get(a); if (!t) return `<td><div style="opacity:.5">—</div></td>`;
+        return `<td><div style="background:color-mix(in srgb, var(--eg-navy2) ${Math.round(15 + (t.kuat - 1) * 17)}%, transparent);border:1.5px ${BORDER[t.status] || 'solid'} ${k === p ? 'var(--eg-navy)' : 'color-mix(in srgb, var(--eg-navy2) 50%, transparent)'};${t.kuat >= 3.5 ? 'color:#fff;' : ''}font-weight:600">${nf(t.kuat, 1)}</div></td>`;
+      }).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+
+  // ---------------- KELOMPOK ----------------
+  const G = { period: 'T2', wave: 'all' };
+  const qs = (arr) => { const v = arr.filter((x) => !isNaN(x)).sort(d3.ascending); return v.length ? { n: v.length, min: v[0], q1: d3.quantileSorted(v, 0.25), med: d3.quantileSorted(v, 0.5), q3: d3.quantileSorted(v, 0.75), max: v[v.length - 1] } : { n: 0 }; };
+  const MET = [['alter', 'Alter', 0], ['density', 'Density', 2], ['kekuatan', 'Kekuatan ikatan', 1], ['ei', 'Indeks E-I', 2], ['betw', 'Ego betweenness', 1]];
+  function drawGrp() {
+    if (!S.grp) return;
+    const { gm, gi } = S.grp, periods = [...new Set(gm.map((r) => r.periode))].sort();
+    if (!periods.includes(G.period)) G.period = periods[0];
+    const waves = [...new Set(gi.map((r) => r.gelombang))].sort(), wv = (r) => G.wave === 'all' || r.gelombang === G.wave;
+    const rowsP = (p, w) => gm.filter((r) => r.periode === p && (w ? r.gelombang === w : wv(r)));
+    const cur = rowsP(G.period), p = G.period, wl = G.wave === 'all' ? 'semua gelombang' : 'gelombang ' + G.wave;
+    $('ek-period').innerHTML = periods.map((x) => `<button type="button" data-act="gper" data-v="${x}" aria-pressed="${x === p}"><b>${x}</b><span>${PER[x] || ''}</span></button>`).join('');
+    const wset = [...new Set(['1', '2', ...waves])].sort();
+    $('ek-wave').innerHTML = [['all', 'Semua'], ...wset.map((w) => [w, 'Gelombang ' + w])].map(([v, l]) => `<button type="button" data-act="gwave" data-v="${v}" aria-pressed="${G.wave === v}">${l}</button>`).join('');
+    const Q = Object.fromEntries(MET.map(([k]) => [k, qs(cur.map((r) => r[k]))]));
+    $('ek-sum').innerHTML = `Pada <b>${p} · ${PER[p] || ''}</b>, <b>${cur.length} informan</b> (${wl}) punya data. Jaringan pribadi tipikal mereka berisi <b>${nf(Q.alter.med, 0)}</b> alter, dengan density <b>${nf(Q.density.med)}</b> dan indeks E-I <b>${nf(Q.ei.med)}</b>. Nilai tipikal = median.`;
+    $('ek-ctx').textContent = $('ek-ctx2').textContent = `${p} · ${PER[p] || ''} · ${wl}`;
+    const byW = (w) => cur.filter((r) => r.gelombang === w).length;
+    $('ek-kpis').innerHTML = `<div class="eg-kpi"><span class="l">Informan</span><span class="v">${cur.length}</span><span class="s">${wset.map((w) => `gel. ${w}: ${byW(w)}`).join(' · ')}</span></div>`
+      + MET.map(([k, l, d]) => `<div class="eg-kpi"><span class="l">${l}</span><span class="v">${nf(Q[k].med, d === 0 ? 0 : d)}</span><span class="s">kuartil: ${nf(Q[k].q1, d || 0)} sampai ${nf(Q[k].q3, d || 0)}</span></div>`).join('');
+    // boxplot
+    const DOM = { alter: null, density: [0, 1], kekuatan: [1, 5], ei: [-1, 1], betw: null };
+    $('ek-box').innerHTML = MET.map(([k, l, d]) => {
+      const st = periods.map((x) => [x, qs(rowsP(x).map((r) => r[k]))]);
+      const mx = d3.max(st, ([, v]) => v.max) || 1, dom = DOM[k] || [0, mx];
+      const BW = 210, BH = 190, y = d3.scaleLinear(dom, [BH - 34, 10]).nice(), x = d3.scalePoint(periods, [50, BW - 20]).padding(0.3);
+      let s = `<svg viewBox="0 0 ${BW} ${BH}" role="img" aria-label="Sebaran ${l}">`;
+      y.ticks(5).forEach((v) => { s += `<line x1="34" x2="${BW - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--cds-chart-grid)"/><text x="30" y="${y(v) + 3}" text-anchor="end" font-size="9" fill="var(--color-fg-muted)">${nf(v, k === 'alter' ? 0 : 1)}</text>`; });
+      st.forEach(([per, v]) => {
+        const cx = x(per), on = per === p;
+        if (v.n >= 5) s += `<line x1="${cx}" x2="${cx}" y1="${y(v.min)}" y2="${y(v.max)}" stroke="var(--eg-navy)"/><line x1="${cx - 6}" x2="${cx + 6}" y1="${y(v.min)}" y2="${y(v.min)}" stroke="var(--eg-navy)"/><line x1="${cx - 6}" x2="${cx + 6}" y1="${y(v.max)}" y2="${y(v.max)}" stroke="var(--eg-navy)"/>`
+          + `<rect x="${cx - 16}" y="${y(v.q3)}" width="32" height="${Math.max(1, y(v.q1) - y(v.q3))}" fill="color-mix(in srgb, var(--eg-navy) ${on ? 55 : 18}%, var(--card-bg))" stroke="var(--eg-navy)"/><line x1="${cx - 16}" x2="${cx + 16}" y1="${y(v.med)}" y2="${y(v.med)}" stroke="var(--eg-navy)" stroke-width="3"/>`;
+        else s += `<text x="${cx}" y="${BH / 2}" text-anchor="middle" font-size="9" fill="var(--color-fg-muted)">n&lt;5</text>`;
+        s += `<text x="${cx}" y="${BH - 18}" text-anchor="middle" font-size="10" font-weight="${on ? 700 : 400}" fill="var(--color-fg)">${per}</text><text x="${cx}" y="${BH - 6}" text-anchor="middle" font-size="9" fill="var(--color-fg-muted)">n=${v.n}</text>`
+          + `<rect x="${cx - 22}" y="0" width="44" height="${BH}" fill="transparent" style="cursor:pointer" data-act="gper" data-v="${per}"/>`;
+      });
+      return `<div class="eg-kpi"><span class="l">${l}</span>${s}</svg></div>`;
+    }).join('');
+    // porsi medium
+    $('ek-med').innerHTML = '<div class="eg-muted" style="margin:6px 0"><span style="color:var(--eg-navy)">■</span> Luring &nbsp; <span style="color:var(--eg-teal)">■</span> Daring &nbsp; <span style="color:var(--eg-gold)">■</span> Daring + luring</div>' + periods.map((x) => {
+      const r = rowsP(x), a = d3.mean(r, (q) => q.pct_luring) || 0, b = d3.mean(r, (q) => q.pct_daring_saja) || 0, c = d3.mean(r, (q) => q.pct_campuran) || 0, t = a + b + c || 1, on = x === p;
+      const seg = (v, col, lab) => v > 0 ? `<div style="width:${100 * v / t}%;background:${col};opacity:${on ? 1 : 0.65};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden">${v / t >= 0.06 ? Math.round(100 * v / t) + '%' : ''}</div>` : '';
+      return `<div style="display:flex;align-items:center;gap:10px;margin:8px 0;cursor:pointer" data-act="gper" data-v="${x}"><span style="width:22px;font-size:12px;font-weight:${on ? 700 : 400}">${x}</span><div style="flex:1;display:flex;height:22px;border-radius:4px;overflow:hidden">${seg(a, 'var(--eg-navy)')}${seg(b, 'var(--eg-teal)')}${seg(c, 'var(--eg-gold)')}</div></div>`;
+    }).join('');
+    // cakupan
+    const giW = gi.filter(wv), cons = d3.rollups(giW, (v) => v.length, (r) => r.persetujuan || '(kosong)');
+    const w2 = gi.filter((r) => r.gelombang === '2').length;
+    $('ek-cov').innerHTML = `<div class="eg-kv"><span>Informan terdaftar</span><b>${gi.length} (${wset.map((w) => `gel. ${w}: ${gi.filter((r) => r.gelombang === w).length}`).join(' · ')})</b></div>`
+      + `<div class="eg-kv"><span>Data lengkap T1 sampai T3</span><b>${giW.filter((r) => r.lengkap === '1').length} dari ${giW.length}</b></div>`
+      + cons.map(([v, n]) => `<div class="eg-kv"><span>Persetujuan ${esc(v)}</span><b>${n} informan</b></div>`).join('')
+      + `<div class="eg-kv"><span>Versi persetujuan</span><b>${cons.length <= 1 ? 'seragam' : 'campuran: periksa sebelum digabung'}</b></div>`
+      + (w2 < 5 ? '<div class="eg-note2" style="margin-top:10px">Gelombang 2 belum cukup (kurang dari 5 informan). Perbandingan gelombang dan pengujian pola belum bisa dibuat.</div>' : '');
+    // tabel gelombang
+    const r1 = rowsP(p, '1'), r2 = rowsP(p, '2'), ok2 = r2.length >= 5;
+    const TM = [...MET, ['pct_daring', '% daring', 1], ['pct_sepaham', '% sepaham', 1]];
+    $('ek-wtbl').innerHTML = '<thead><tr><th>Ukuran (median)</th><th>Gelombang 1</th><th>Gelombang 2</th><th>Selisih (2 − 1)</th></tr></thead><tbody>'
+      + `<tr><td><b>Informan pada periode ini</b></td><td>${r1.length}</td><td>${r2.length}</td><td>—</td></tr>`
+      + TM.map(([k, l, d]) => { const a = qs(r1.map((r) => r[k])).med, b = ok2 ? qs(r2.map((r) => r[k])).med : null; return `<tr><td><b>${l}</b></td><td>${nf(a, d || 0)}</td><td>${b == null ? '—' : nf(b, d || 0)}</td><td>${b == null ? '—' : nf(b - a, d || 0)}</td></tr>`; }).join('') + '</tbody>';
+    $('ek-wnote').textContent = ok2 ? '' : `Gelombang 2 punya ${r2.length} informan pada periode ini, kurang dari 5. Kolom gelombang 2 terisi setelah data masuk.`;
+  }
+
+  // ---------------- POLA ----------------
+  const P = { thr: 0 };
+  const CONF = { rendah: 1, sedang: 2, tinggi: 3 };
+  const MNAME = { pct_daring: '% daring', pct_sepaham: '% sepaham', pct_luring: '% luring', betw: 'ego betweenness', density: 'density', alter: 'jumlah alter', kekuatan: 'kekuatan ikatan', ei: 'indeks E-I' };
+  const human = (rule) => rule.split(';').filter(Boolean).map((c) => { const m = c.match(/^(\w+):(T\d)(?:-(T\d))?(>=|<=|>|<|==)(-?[\d.]+)$/); if (!m) return c; return `${MNAME[m[1]] || m[1]} ${m[2]}${m[3] ? ' − ' + m[3] : ''} ${{ '>=': '≥', '<=': '≤', '==': '=' }[m[4]] || m[4]} ${m[5]}`; }).join(' dan ');
+  function wilson(k, n) { if (!n) return [0, 0]; const z = 1.96, ph = k / n, d = 1 + z * z / n, c = (ph + z * z / (2 * n)) / d, h = z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; }
+  const canon = (v) => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : (v && typeof v === 'object') ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);
+  let hashState = null;
+  async function checkHash() {
+    if (hashState) return;
+    hashState = 'menghitung…';
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon(S.pola.patterns)));
+      const h = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      hashState = h === S.pola.sha256 ? 'cocok: aturan belum berubah' : 'TIDAK COCOK: aturan berubah setelah pra-registrasi';
+    } catch (e) { hashState = 'tidak bisa diperiksa di browser ini'; }
+    drawPola();
+  }
+  function grpStats(rows, pid) {
+    const pasti = (r) => (r.penghantar === 'ya' || r.penghantar === 'tidak') && (CONF[r.keyakinan] || 1) >= P.thr;
+    const M = rows.filter((r) => r[pid] === '1'), U = rows.filter((r) => r[pid] !== '1');
+    const f = (X) => { const q = X.filter(pasti), k = q.filter((r) => r.penghantar === 'ya').length; return { all: X.length, n: q.length, k, p: q.length ? k / q.length : NaN, ci: wilson(k, q.length) }; };
+    return { m: f(M), u: f(U), total: rows.length };
+  }
+  function dotPlot(g) {
+    const W = 260, x = (v) => 14 + v * (W - 70);
+    let s = `<svg viewBox="0 0 ${W} 78" role="img" aria-label="Persentase penghantar">`;
+    [[g.m, 18, 'cocok'], [g.u, 40, 'tidak']].forEach(([v, y, kind]) => {
+      if (!v.n) { s += `<text x="${x(0)}" y="${y + 3}" font-size="9" fill="var(--color-fg-muted)">tidak ada jawaban pasti</text>`; return; }
+      s += `<line x1="${x(v.ci[0])}" x2="${x(v.ci[1])}" y1="${y}" y2="${y}" stroke="${kind === 'cocok' ? 'var(--eg-navy)' : 'var(--eg-teal)'}" stroke-width="2"/>`
+        + (kind === 'cocok' ? `<circle cx="${x(v.p)}" cy="${y}" r="4.5" fill="var(--eg-navy)"/>` : `<rect x="${x(v.p) - 4.5}" y="${y - 4.5}" width="9" height="9" fill="var(--card-bg)" stroke="var(--eg-teal)" stroke-width="2"/>`)
+        + `<text x="${W - 48}" y="${y + 4}" font-size="10" font-weight="600" fill="var(--color-fg)">${Math.round(v.p * 100)}%</text>`;
+    });
+    s += `<line x1="${x(0)}" x2="${x(1)}" y1="56" y2="56" stroke="var(--cds-chart-axis)"/><line x1="${W - 56}" x2="${W - 56}" y1="6" y2="50" stroke="var(--cds-chart-axis)"/>` + [0, 0.5, 1].map((t) => `<text x="${x(t)}" y="70" text-anchor="middle" font-size="9" fill="var(--color-fg-muted)">${t * 100}%</text>`).join('');
+    return s + '</svg>';
+  }
+  function drawPola() {
+    if (!S.grp || !S.pola) return;
+    const gi = S.grp.gi, pats = S.pola.patterns || [], date = S.pola.prereg_date || '';
+    const dateTxt = date ? new Date(date + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+    $('ep-thr').innerHTML = [[0, 'Semua'], [2, 'Sedang ke atas'], [3, 'Tinggi saja']].map(([v, l]) => `<button type="button" data-act="thr" data-v="${v}" aria-pressed="${P.thr === v}">${l}</button>`).join('');
+    const pasti = (r) => (r.penghantar === 'ya' || r.penghantar === 'tidak') && (CONF[r.keyakinan] || 1) >= P.thr;
+    const main = pats.filter((q) => !q.pembanding), hit = (r) => main.filter((q) => r[q.id] === '1').length;
+    const ps = gi.filter(pasti), ya = ps.filter((r) => r.penghantar === 'ya'), any = gi.filter((r) => hit(r) > 0), anyP = any.filter(pasti), anyY = anyP.filter((r) => r.penghantar === 'ya');
+    const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
+    $('ep-sum').innerHTML = [['Informan dengan jawaban pasti', `${ps.length} dari ${gi.length} (tidak pasti: ${gi.length - ps.length})`], ['Melapor penghantar', ya.length],
+      ['…yang cocok minimal satu pola', `${ya.filter((r) => hit(r) > 0).length} (${pc(ya.filter((r) => hit(r) > 0).length, ya.length)})`], ['…yang lolos dari semua pola', ya.filter((r) => hit(r) === 0).length],
+      ['Cocok minimal satu pola', `${any.length} informan`], ['…yang melapor penghantar', `${anyY.length} dari ${anyP.length} pasti (${pc(anyY.length, anyP.length)})`], ['Cocok lebih dari satu pola', gi.filter((r) => hit(r) > 1).length]]
+      .map(([k, v]) => `<div class="eg-kv"><span>${k}</span><b>${v}</b></div>`).join('')
+      + '<div class="eg-muted" style="margin-top:8px">Pola pembanding tidak dihitung. Angka ini memakai semua gelombang, termasuk gelombang penyusun pola, jadi cenderung terlalu bagus. Pakai kartu pola di bawah untuk pengujian yang sebenarnya.</div>';
+    if (!hashState) checkHash();
+    $('ep-reg').innerHTML = `<div class="eg-kv"><span>Jumlah pola</span><b>${pats.length}</b></div><div class="eg-kv"><span>Tanggal pra-registrasi</span><b>${esc(dateTxt)}</b></div>`
+      + `<div class="eg-hash" style="margin:8px 0">${esc(S.pola.sha256 || '(belum ada sidik)')}</div><div class="eg-kv"><span>Pemeriksaan di browser</span><b>${esc(hashState || '…')}</b></div>`
+      + '<div class="eg-muted" style="margin-top:8px">Tanggal di berkas diisi sendiri. Agar bisa dibuktikan, simpan sidik ini di luar komputer (misalnya email ke diri sendiri atau OSF) sebelum gelombang 2 dianalisis.</div>';
+    const w1 = gi.filter((r) => r.gelombang === '1'), wt = gi.filter((r) => r.gelombang !== '1');
+    $('ep-cards').innerHTML = pats.map((q) => {
+      const g1 = grpStats(w1, q.id), gt = grpStats(wt, q.id), ga = grpStats(gi, q.id);
+      const testOk = gt.m.n >= 10 && gt.u.n >= 10;
+      let badge = ['Dugaan', ''];
+      if (testOk) badge = gt.m.p >= 2 * gt.u.p && gt.m.ci[0] > gt.u.ci[1] ? ['Tervalidasi', 'val'] : ['Tidak terkonfirmasi di gelombang uji', 'no'];
+      else if (!q.pembanding && g1.m.n >= 10 && g1.u.n >= 10 && g1.m.p >= 2 * g1.u.p) badge = ['Terkonfirmasi eksploratif', 'ok'];
+      const ratio = ga.u.p > 0 ? nf(ga.m.p / ga.u.p, 1) + '×' : '—';
+      return `<div class="drno-card"><div class="eg-head"><span class="eg-lbl">${esc(q.id)}${q.pembanding ? ' · pembanding' : ''}</span><span class="eg-badge ${badge[1]}">${badge[0]}</span></div>`
+        + `<h3 style="margin:0">${esc(q.judul)}</h3><div class="eg-muted">${esc(q.deskripsi)}</div>`
+        + `<div style="font-size:12px">Aturan: ${esc(human(q.aturan))} <code class="eg-rule">${esc(q.aturan)}</code></div>`
+        + `<div class="eg-pc"><div><div class="eg-lbl" style="font-size:10px">Gelombang 1 (penyusun)</div><div class="eg-muted">Cocok ${g1.m.all} dari ${g1.total} informan</div>${g1.total ? dotPlot(g1) : ''}<div class="eg-muted">dipakai menyusun aturan: bukan bukti</div></div>`
+        + `<div><div class="eg-lbl" style="font-size:10px">Gelombang uji</div>${gt.total ? `<div class="eg-muted">Cocok ${gt.m.all} dari ${gt.total} informan</div>${dotPlot(gt)}${testOk ? '' : '<div class="eg-muted">Belum 10 jawaban pasti di tiap kelompok.</div>'}` : '<div class="eg-muted">Belum ada informan</div><div class="eg-muted">Menunggu data, bukan gelombang 1.</div>'}</div></div>`
+        + `<div class="eg-muted" style="border-top:1px solid var(--card-line);padding-top:8px">Penghantar menurut informan: ${isNaN(ga.m.p) ? '—' : Math.round(100 * ga.m.p) + '%'} pada yang cocok vs ${isNaN(ga.u.p) ? '—' : Math.round(100 * ga.u.p) + '%'} pada yang tidak cocok (semua gelombang). Rasio ${ratio}. Sumber yang cocok dan melapor penghantar: ${ga.m.k}. `
+        + (testOk ? 'Status diambil dari gelombang uji.' : 'Pengujian menunggu gelombang uji dengan minimal 10 jawaban pasti di tiap kelompok.') + ` Pra-registrasi ${esc(dateTxt)}.</div></div>`;
+    }).join('');
+  }
+
+  // ---------------- KOMUNITAS ----------------
+  function drawKom() {
+    const K = S.kom; if (!K) return;
+    const c = K.coverage, pc = c.dicari ? Math.round(100 * c.cocok / c.dicari) : 0;
+    $('eo-cov').innerHTML = [['Alter berhasil dicocokkan', pc + '%', `${c.cocok} dari ${c.dicari} yang dicari di DRNO`], ['Tidak ditemukan di DRNO', c.tidak_ditemukan, 'bisa belum terkumpul atau beda akun'],
+      ['Dilewati (keyakinan rendah)', c.dilewati, `dari ${c.baris_cocok} baris, batas: ${esc(c.batas_keyakinan)}`], ['Informan dengan tautan dominan', `${c.informan_dominan} dari ${c.informan}`, esc(c.aturan)]]
+      .map(([l, v, s]) => `<div class="eg-kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></div>`).join('');
+    $('eo-intro').textContent = `Informan dihitung di sebuah komunitas hanya jika banyak akun jaringannya jatuh di sana (aturan tautan dominan). Komunitas dengan kurang dari ${K.min_informan} informan digabung.`;
+    $('eo-tbl').innerHTML = '<thead><tr><th>Komunitas</th><th>Informan</th><th>Akun cocok</th><th>Penghantar / pasti</th><th>% (selang 95%)</th><th class="l">Sinyal DRNO</th><th class="l">Status</th></tr></thead><tbody>'
+      + K.rows.map((r) => {
+        const lab = r.jenis === 'kom' ? esc(r.komunitas) : r.jenis === 'gabungan' ? `<b>GABUNGAN</b> (komunitas kurang dari ${K.min_informan} informan)` : '<b>TANPA TAUTAN DOMINAN</b>';
+        const pct = r.cukup ? `${nf(r.pct, 0)}% (${nf(r.lo, 0)}%–${nf(r.hi, 0)}%)` : '&lt;5 jawaban pasti';
+        const st = r.status === 'Kandidat dua sumber' ? `<span class="eg-badge ok">${esc(r.status)}</span>` : esc(r.status);
+        return `<tr><td>${lab}</td><td>${r.informan}</td><td>${r.akun_cocok}</td><td>${r.penghantar} / ${r.pasti}</td><td>${pct}</td><td class="l">${esc(r.sinyal)}</td><td class="l">${st}</td></tr>`;
+      }).join('') + '</tbody>';
+  }
+
+  // ---------------- kejadian ----------------
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b || !root.contains(b)) return;
+    const v = b.dataset.v;
+    switch (b.dataset.act) {
+      case 'tab': S.tab = v; break;
+      case 'per': I.period = v; break;
+      case 'mode': I.mode = v; break;
+      case 'sel': I.sel = I.sel === v ? null : v; break;
+      case 'bm': e.stopPropagation(); I.bm.has(v) ? I.bm.delete(v) : I.bm.add(v); try { localStorage.setItem('drno-ego-bm', JSON.stringify([...I.bm])); } catch (x) { /* abaikan */ } break;
+      case 'reset': Object.assign(I, { mode: 'both', plat: '', sel: null }); I.rel.clear(); I.st.clear(); I.sp.clear(); break;
+      case 'gper': G.period = v; break;
+      case 'gwave': G.wave = v; break;
+      case 'thr': P.thr = +v; break;
+      default: return;
+    }
+    draw();
+  });
+  root.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.id === 'ei-plat') { I.plat = t.value; draw(); return; }
+    const set = { rel: I.rel, st: I.st, sp: I.sp }[t.dataset.g];
+    if (set) { t.checked ? set.add(t.value) : set.delete(t.value); draw(); }
+  });
   btn.addEventListener('click', load);
   if (location.hash === '#ego') load();
 })();

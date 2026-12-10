@@ -175,6 +175,10 @@ class KeywordDictionary:
         accepted, _ = load_review()
         if accepted:
             d.new_version("v1.2-tinjauan-peneliti", created_by, f"{len(accepted)} istilah diterima lewat tinjauan dashboard", add=accepted)
+        from .crawl_control import accepted_terms  # aturan menu Monitoring crawling; istilah inti tidak tersentuh
+        extra = accepted_terms()
+        if extra:
+            d.new_version("v1.3-aturan-dashboard", created_by, f"{len(extra)} istilah tambahan dari menu Monitoring crawling", add=extra)
         return d
 
     @property
