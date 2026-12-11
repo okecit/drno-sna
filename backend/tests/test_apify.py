@@ -116,3 +116,56 @@ def test_people_urls_are_pages_and_evaluated_pages_skipped(tmp_path, monkeypatch
     seen = []
     discover(str(cand), str(rev), str(rej), token="t", queries=['"hukum thaghut"'], transport=_transport(seen, ds))
     assert not [s for s in seen if s[0] == "input" and s[1] == "apify~facebook-posts-scraper"]  # tidak dinilai ulang
+
+
+def test_search_collector_pseudonymizes_all_authors_and_excludes_pages(monkeypatch):
+    from drno.collectors.apify_fb import ApifyFacebookSearchCollector
+    monkeypatch.setenv("DRNO_FB_EXCLUDE_PAGES", "https://www.facebook.com/FK.FatwaKehidupan")
+    found = [
+        {"postId": "501", "url": "https://www.facebook.com/budi.orang/posts/501", "time": "2026-12-10T05:00:00.000Z",
+         "user": {"id": "100071", "name": "Budi Orang"}, "text": "pemerintah thaghut", "likes": 2, "comments": 1, "shares": 0},
+        {"postId": "502", "url": "https://www.facebook.com/FK.FatwaKehidupan/posts/502", "time": "2026-12-10T05:00:00.000Z",
+         "user": {"id": "200", "name": "FK"}, "text": "takfir", "comments": 3},
+        {"postId": "501", "url": "https://www.facebook.com/budi.orang/posts/501", "time": "2026-12-10T05:00:00.000Z",
+         "user": {"id": "100071", "name": "Budi Orang"}, "text": "pemerintah thaghut", "comments": 1},
+    ]
+    comments = [{"facebookUrl": "https://www.facebook.com/budi.orang/posts/501", "commentId": "c1", "date": "2026-12-10T06:00:00.000Z",
+                 "text": "setuju", "profileId": "300", "profileName": "Ani"}]
+    seen = []
+    col = ApifyFacebookSearchCollector(token="tok", terms=["thaghut", "takfir"],
+                                       transport=_transport(seen, {"apify~facebook-search-scraper": found, "apify~facebook-comments-scraper": comments}))
+    recs, inter, rep = col.run(_job(), lambda t: True, lambda t: [])
+    assert rep.status == "success"
+    ids = sorted(r["post_id"] for r in recs)
+    assert ids == ["facebook:501", "facebook:c1"] and col.skipped_excluded == 2  # FK dibuang di kedua run istilah
+    post = next(r for r in recs if r["post_id"] == "facebook:501")
+    assert post["author_id_pseudonym"].startswith("fa_") and post["source_method"] == "apify_search"
+    raw = json.dumps(recs + inter, default=str)
+    assert "Budi Orang" not in raw and "100071" not in raw and "Ani" not in raw and "FatwaKehidupan" not in raw
+    searches = [s[2] for s in seen if s[0] == "input" and s[1] == "apify~facebook-search-scraper"]
+    assert [s["categories"] for s in searches] == [["thaghut"], ["takfir"]] and {s["searchType"] for s in searches} == {"posts"}
+    assert [(i["target"], i["type"]) for i in inter] == [(post["author_id_pseudonym"], "comment")]  # komentar -> penulis posting
+
+
+def test_page_collector_skips_excluded_and_ignores_sc_pages(monkeypatch):
+    import pytest
+    from drno.collectors.base import NotConfigured
+    monkeypatch.setenv("FB_SC_PAGES", "https://www.facebook.com/FK.FatwaKehidupan")
+    monkeypatch.setenv("FB_APIFY_PAGES", "")
+    monkeypatch.setenv("DRNO_PAGE_REVIEW", "tidak-ada.json")
+    with pytest.raises(NotConfigured):
+        ApifyFacebookCollector(token="tok")
+    monkeypatch.setenv("DRNO_FB_EXCLUDE_PAGES", "FK.FatwaKehidupan")
+    with pytest.raises(NotConfigured):
+        ApifyFacebookCollector(token="tok", pages=["https://www.facebook.com/FK.FatwaKehidupan/"])
+
+
+def test_search_terms_default_groups(monkeypatch):
+    from drno.collectors.apify_fb import search_terms
+    monkeypatch.delenv("DRNO_APIFY_FB_SEARCH_GROUPS", raising=False)
+    monkeypatch.delenv("DRNO_APIFY_FB_SEARCH_EXTRA", raising=False)
+    monkeypatch.setenv("DRNO_APIFY_FB_SEARCH_SKIP", "negara islam indonesia")
+    t = search_terms()
+    assert {"thaghut", "takfir", "isis", "bom bunuh diri", "mujahidin indonesia timur"} <= set(t)
+    assert {"negara islam", "khilafah", "daulah"} <= set(t)
+    assert "negara islam indonesia" not in t and "jihad" not in t and "radikalisasi" not in t and "demokrasi" not in t

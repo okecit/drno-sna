@@ -88,10 +88,17 @@ crawl_all() (
   # Alternatif sementara (pihak ketiga, bukan API resmi Meta); kredit dibatasi DRNO_SC_MAX_CALLS per run
   if [ -n "${SCRAPECREATORS_API_KEY:-}" ] && { [ -n "${FB_SC_PAGES:-}" ] || [ -f "$DRNO_PAGE_REVIEW" ]; } && on facebook_sc; then crawl "facebook (scrapecreators)" facebook_sc --query "$Q" --from "$FROM" --to "$TO" || log "facebook (scrapecreators) gagal"; fi
   # Facebook via Apify (pihak ketiga): sekali per DRNO_APIFY_EVERY_HOURS (bawaan 24 jam) agar kredit bulanan cukup
-  if [ -n "${APIFY_TOKEN:-}" ] && { [ -n "${FB_APIFY_PAGES:-}${FB_SC_PAGES:-}" ] || [ -f "$DRNO_PAGE_REVIEW" ]; } && on facebook_apify; then
+  #   - pencarian posting per kata kunci (Page + profil pribadi, penulis dipseudonimkan)
+  #   - Page pilihan: hanya FB_APIFY_PAGES atau Page yang diterima di dashboard (FB_SC_PAGES tidak lagi dipakai)
+  if [ -n "${APIFY_TOKEN:-}" ]; then
     alast=$(cat "$SITE/private/.last_apify" 2>/dev/null || echo 0); anow=$(date +%s)
     if [ $((anow - alast)) -ge $((${DRNO_APIFY_EVERY_HOURS:-24} * 3600 - 900)) ]; then
-      crawl "facebook (apify)" facebook_apify --query "$Q" --from "$FROM" --to "$TO" && echo "$anow" > "$SITE/private/.last_apify" || log "facebook (apify) gagal"
+      aok=0
+      if on facebook_apify_search; then crawl "facebook (apify, kata kunci)" facebook_apify_search --query "$Q" --from "$FROM" --to "$TO" && aok=1 || log "facebook (apify, kata kunci) gagal"; fi
+      if on facebook_apify && { [ -n "${FB_APIFY_PAGES:-}" ] || grep -q '"accept"' "$DRNO_PAGE_REVIEW" 2>/dev/null; }; then
+        crawl "facebook (apify)" facebook_apify --query "$Q" --from "$FROM" --to "$TO" && aok=1 || log "facebook (apify) gagal"
+      fi
+      [ "$aok" = 1 ] && echo "$anow" > "$SITE/private/.last_apify"
     fi
   fi
   # X & Instagram via ScrapeCreators; pilih platform lewat DRNO_SC_PLATFORMS (default facebook,x,instagram)
