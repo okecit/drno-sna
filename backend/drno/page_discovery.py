@@ -164,6 +164,84 @@ class PageDiscovery:
         return out
 
 
+class ApifyPageDiscovery(PageDiscovery):
+    """Penemuan Page lewat aktor resmi apify/facebook-search-scraper, mode "pages" SAJA.
+
+    Mode "posts"/"profiles" sengaja tidak dipakai: hasilnya memuat posting & profil pribadi. Hasil berupa profil
+    pribadi dicatat tanpa identitas (sama seperti jalur ScrapeCreators). Skor nada dihitung dari posting terbaru yang
+    dikembalikan pencarian; bila tidak ada, dari judul/intro Page (posts_sampled = 0)."""
+    ACTOR = "apify/facebook-search-scraper"
+
+    def __init__(self, token=None, transport=None, min_followers=None, max_candidates=None, queries=None, kd=None, max_usd=None):
+        from .collectors.apify import ApifyClient
+        self.client = ApifyClient(token=token, transport=transport)
+        self.key = "apify"
+        self.min_followers = int(min_followers or os.environ.get("DRNO_PAGE_MIN_FOLLOWERS", 1000))
+        self.rejected: list[dict] = []
+        self.max_candidates = int(max_candidates or os.environ.get("DRNO_DISCOVERY_MAX_CANDIDATES", 10))
+        self.queries = queries or DEFAULT_QUERIES
+        self.min_tone = float(os.environ.get("DRNO_DISCOVERY_MIN_TONE", 0.33))
+        self.kd = kd or KeywordDictionary.baseline()
+        self.tone_terms = {t for t, e in self.kd.current.terms.items() if TONE_GROUPS & set(e["groups"])}
+        self.max_usd = float(max_usd or os.environ.get("DRNO_APIFY_DISCOVERY_MAX_USD", 0.30))
+        self.calls = 0
+
+    def run(self, exclude: set[str]) -> list[dict]:
+        terms = [q.replace('"', "").strip() for q in self.queries]
+        items = self.client.run(self.ACTOR, {"categories": terms, "locations": ["Indonesia"], "searchType": "pages",
+                                             "resultsLimit": self.max_candidates * 4}, max_usd=self.max_usd, limit=self.max_candidates * 4 + 10)
+        self.calls = len(self.client.runs)
+        out, seen = [], set()
+        for it in items:
+            via = str(it.get("facebookUrl") or "")
+            url = str(it.get("pageUrl") or it.get("url") or "")
+            q = next((t for t in terms if t.split()[0].lower() in via.lower()), terms[0] if terms else "")
+            if it.get("personalProfile"):
+                self._reject(f"profile:{it.get('id') or url}", "profil_pribadi", q, self._tone(f"{it.get('name') or ''} {it.get('bio') or ''}"))
+                continue
+            rk = rejected_key(url)
+            if rk:
+                self._reject(rk[0], rk[1], q, False)
+                continue
+            h = candidate_handle(url)
+            if not h or h.lower() in exclude or h.lower() in seen:
+                continue
+            seen.add(h.lower())
+            followers = int(it.get("followers") or it.get("likes") or 0)
+            if followers < self.min_followers:
+                self._reject(h.lower(), "page_kecil", q, False, followers)
+                continue
+            texts = [str(p.get("text") or p.get("postText") or "") for p in (it.get("posts") or []) if isinstance(p, dict)]
+            if not texts:
+                texts = [" ".join(str(it.get(k) or "") for k in ("title", "intro", "description"))]
+            hits, terms_hit = 0, set()
+            for t in texts:
+                m = set(self.kd.match(t)) & self.tone_terms
+                if m:
+                    hits += 1
+                    terms_hit |= m
+            score = round(hits / len(texts), 2) if texts else 0.0
+            if score < self.min_tone or len(out) >= self.max_candidates:
+                continue
+            cats = it.get("categories") or []
+            out.append({"handle": h, "url": f"https://www.facebook.com/{h}", "name": it.get("title") or it.get("name") or h,
+                        "category": ", ".join(map(str, cats))[:80] if isinstance(cats, list) else str(cats), "followers": followers,
+                        "posts_sampled": len(it.get("posts") or []), "tone_posts": hits, "tone_score": score,
+                        "matched_terms": sorted(terms_hit), "found_via": q, "search_title": str(it.get("title") or "")[:140],
+                        "discovered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "apify"})
+        return out
+
+
+def make_discovery(**kw) -> PageDiscovery:
+    """DRNO_DISCOVERY_BACKEND=apify|scrapecreators; bawaan: apify bila APIFY_TOKEN ada, selain itu ScrapeCreators."""
+    backend = os.environ.get("DRNO_DISCOVERY_BACKEND") or ("apify" if os.environ.get("APIFY_TOKEN") or kw.get("token") else "scrapecreators")
+    if backend == "apify":
+        kw.pop("api_key", None)
+        return ApifyPageDiscovery(**kw)
+    kw.pop("token", None)
+    return PageDiscovery(**kw)
+
+
 def merge_rejected(path: str, rows: list[dict]) -> dict:
     """Gabungkan catatan tanpa identitas: per pseudonim simpan jenis, jumlah kemunculan, tanggal, kueri, nada."""
     store = load_json(path, {"items": {}})
@@ -196,7 +274,7 @@ def discover(candidates_path: str | None = None, review_path: str | None = None,
     have = {c["handle"].lower(): c for c in store.get("candidates", []) if c.get("tone_score", 0) >= min_tone}
     decided = {d["handle"].lower() for d in load_json(review_path, {"decisions": []}).get("decisions", [])}
     seeds = {page_handle(p).lower() for p in os.environ.get("FB_SC_PAGES", "").split(",") if p.strip()}
-    pd = PageDiscovery(**kw)
+    pd = make_discovery(**kw)
     new = pd.run(exclude=set(have) | decided | seeds)
     for c in new:
         have[c["handle"].lower()] = c

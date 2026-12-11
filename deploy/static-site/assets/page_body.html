@@ -416,7 +416,7 @@
   <!-- SNA -->
   <section class="drno-page" id="sna">
     <div class="sx">
-      <aside class="sx-panel" id="sx-left" data-source="sna_nodes sna_edges">
+      <aside class="sx-panel" id="sx-left" data-source="sna_nodes sna_edges platform_summary">
         <div class="sx-h">Settings</div>
         <div class="sx-h">Tampilan</div>
         <div class="sx-seg" data-key="view"><button data-v="vos">VOSviewer</button><button data-v="density">Density</button><button data-v="graph">Graf</button></div>
@@ -440,6 +440,7 @@
         <div class="sx-checks" id="sx-etypes"></div>
         <div class="sx-h">Channel</div>
         <div class="sx-checks" id="sx-plats"></div>
+        <p class="drno-note" id="sx-plats-note" hidden></p>
         <div class="sx-h">Date range</div>
         <div class="sx-seg" data-key="range"><button data-v="7">7 hari</button><button data-v="15">15 hari</button><button data-v="30">1 bulan</button><button data-v="90">3 bulan</button><button data-v="all">Semua</button></div>
         <button class="sx-apply" id="sx-apply">Apply</button>
@@ -1265,7 +1266,7 @@
   let sxReady = false, sxDirty = false, sxSel = null, sxHi = new Set(), sxView = null;
 
   function sxSetupControls() {
-    if (sxReady || !allOk(['sna_nodes', 'sna_edges'])) return;
+    if (sxReady || !allOk(['sna_nodes', 'sna_edges']) || st('platform_summary').status === 'loading') return;
     const N = st('sna_nodes').data, E = st('sna_edges').data;
     const box = (id, vals, labels, key) => {
       const el = document.getElementById(id); el.innerHTML = '';
@@ -1279,6 +1280,7 @@
     box('sx-ntypes', [...new Set(N.map((n) => n.node_type))].sort(), TYPE_ID, 'ntypes');
     box('sx-etypes', [...new Set(E.map((e) => e.type))].sort(), ET_ID, 'etypes');
     box('sx-plats', [...new Set(E.map((e) => e.platform))].sort(), PLAT_ID, 'plats');
+    sxPlatCoverage(E);
     document.querySelectorAll('#sna .sx-seg').forEach((g) => {
       const key = g.dataset.key;
       g.querySelectorAll('button').forEach((b) => {
@@ -1295,6 +1297,24 @@
     document.getElementById('sx-apply').addEventListener('click', () => { sxDirty = false; document.getElementById('sx-apply').dataset.dirty = 'false'; sxDraw(); });
     document.getElementById('sx-search').addEventListener('input', sxTopList);
     sxReady = true;
+  }
+  // Platform yang terkumpul tetapi (hampir) tanpa interaksi di topik tetap ditampilkan, dinonaktifkan, dengan jumlahnya
+  function sxPlatCoverage(E) {
+    const ps = st('platform_summary'), el = document.getElementById('sx-plats'), note = document.getElementById('sx-plats-note');
+    if (!ps || ps.status !== 'ok') return;
+    const inEdges = new Set(E.map((e) => e.platform)), rows = ps.data, thin = [];
+    rows.forEach((r) => {
+      const name = PLAT_ID[r.platform] || r.platform, onI = num(r.interactions), off = num(r.off_topic);
+      if (!inEdges.has(r.platform) && num(r.collected) > 0) {
+        const l = document.createElement('label'); l.style.opacity = '0.55';
+        l.title = `${fmt(num(r.posts))} unggahan di topik · ${fmt(off)} di luar topik (tersaring)`;
+        const c = document.createElement('input'); c.type = 'checkbox'; c.disabled = true;
+        l.append(c, document.createTextNode(`${name} (tidak ada di jaringan)`)); el.appendChild(l);
+      }
+      if (num(r.collected) > 0 && onI < 5 && off > 0) thin.push(`${name}: ${fmt(onI)} interaksi di topik, ${fmt(off)} unggahan di luar topik`);
+    });
+    note.hidden = !thin.length;
+    note.textContent = thin.length ? `Data terkumpul tetapi tersaring filter relevansi (tidak memuat istilah inti dan bukan bagian percakapan bertopik) — ${thin.join('; ')}. Tinjau daftar Page/kueri crawl.` : '';
   }
   function sxMarkDirty() { sxDirty = true; document.getElementById('sx-apply').dataset.dirty = 'true'; }
 

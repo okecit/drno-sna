@@ -87,6 +87,13 @@ crawl_all() (
   if [ -n "${META_ACCESS_TOKEN:-}" ] && [ -n "${FB_PAGE_IDS:-}" ] && on facebook; then crawl facebook facebook --query "$Q" --from "$FROM" --to "$TO" || log "facebook gagal"; fi
   # Alternatif sementara (pihak ketiga, bukan API resmi Meta); kredit dibatasi DRNO_SC_MAX_CALLS per run
   if [ -n "${SCRAPECREATORS_API_KEY:-}" ] && { [ -n "${FB_SC_PAGES:-}" ] || [ -f "$DRNO_PAGE_REVIEW" ]; } && on facebook_sc; then crawl "facebook (scrapecreators)" facebook_sc --query "$Q" --from "$FROM" --to "$TO" || log "facebook (scrapecreators) gagal"; fi
+  # Facebook via Apify (pihak ketiga): sekali per DRNO_APIFY_EVERY_HOURS (bawaan 24 jam) agar kredit bulanan cukup
+  if [ -n "${APIFY_TOKEN:-}" ] && { [ -n "${FB_APIFY_PAGES:-}${FB_SC_PAGES:-}" ] || [ -f "$DRNO_PAGE_REVIEW" ]; } && on facebook_apify; then
+    alast=$(cat "$SITE/private/.last_apify" 2>/dev/null || echo 0); anow=$(date +%s)
+    if [ $((anow - alast)) -ge $((${DRNO_APIFY_EVERY_HOURS:-24} * 3600 - 900)) ]; then
+      crawl "facebook (apify)" facebook_apify --query "$Q" --from "$FROM" --to "$TO" && echo "$anow" > "$SITE/private/.last_apify" || log "facebook (apify) gagal"
+    fi
+  fi
   # X & Instagram via ScrapeCreators; pilih platform lewat DRNO_SC_PLATFORMS (default facebook,x,instagram)
   if [ -n "${SCRAPECREATORS_API_KEY:-}" ]; then
     case ",${DRNO_SC_PLATFORMS:-facebook,x,instagram}," in *,x,*) if [ -n "${X_SC_ACCOUNTS:-}${DRNO_SC_X_QUERIES:-}" ] && on x_sc; then crawl "x (scrapecreators)" x_sc --query "$Q" --from "$(date -d "-${DRNO_SC_X_DAYS:-1095} days" +%F)" --to "$TO" || log "x (scrapecreators) gagal"; fi;; esac

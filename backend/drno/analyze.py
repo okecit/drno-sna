@@ -137,14 +137,16 @@ def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_
         cc = Counter((p["platform"], p[field]) for p in posts)
         w(name, [{"platform": k[0], field: k[1], "posts": v} for k, v in sorted(cc.items())], ["platform", field, "posts"])
     rows = []
-    for plat in sorted({p["platform"] for p in posts}):
+    collected = Counter(p["platform"] for p in all_posts)  # termasuk di luar topik, agar platform yang tersaring tetap terlihat
+    for plat in sorted(set(collected) | {p["platform"] for p in posts}):
         ps = [p for p in posts if p["platform"] == plat]
         rows.append({"platform": plat, "posts": len(ps), "accounts": len({p["author_id_pseudonym"] for p in ps} & accounts),
                      "interactions": sum(1 for i in inter if i["platform"] == plat),
-                     "uncertain_share": round(sum(p["uncertain"] for p in ps) / len(ps), 4),
+                     "uncertain_share": round(sum(p["uncertain"] for p in ps) / len(ps), 4) if ps else 0,
                      "violence_flag_review": sum(1 for p in ps if p["context"] == "dukungan_kekerasan"),
-                     "note": PLATFORM_NOTES.get(plat, "")})
-    w("platform_summary.csv", rows, ["platform", "posts", "accounts", "interactions", "uncertain_share", "violence_flag_review", "note"])
+                     "note": PLATFORM_NOTES.get(plat, ""),
+                     "collected": collected.get(plat, 0), "off_topic": sum(1 for p in all_posts if p["platform"] == plat and not p["on_topic"])})
+    w("platform_summary.csv", rows, ["platform", "posts", "accounts", "interactions", "uncertain_share", "violence_flag_review", "note", "collected", "off_topic"])
 
     # --- Indikator anonimitas akun: agregat per kelas, dengan pembanding di luar topik (tanpa ID akun) ---
     traits = traits or {}

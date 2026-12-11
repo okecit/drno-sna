@@ -105,3 +105,17 @@ def test_page_review_php_exposes_only_rejected_counts():
     php = (pathlib.Path(__file__).resolve().parents[2] / "deploy/static-site/php/page_review.php").read_text(encoding="utf-8")
     body = php.split("function pr_rejected()")[1].split("function pr_out")[0]
     assert "'pid'" not in body and "$k" not in body  # hanya hitungan per jenis, tanpa pseudonim
+
+
+def test_platform_summary_keeps_filtered_platforms(tmp_path):
+    import csv
+    from drno.analyze import export_dashboard
+    from drno.synthetic import generate
+    d = generate(seed=7)
+    for p in d["posts"]:
+        if p["platform"] == "facebook":
+            p["text"], p["keyword_matched"], p["reply_to"] = "doa pagi dan kajian fiqih", [], None
+    export_dashboard(d["posts"], d["interactions"], str(tmp_path), mode="synthetic", relevance="topic")
+    rows = {r["platform"]: r for r in csv.DictReader(open(tmp_path / "platform_summary.csv", encoding="utf-8"))}
+    assert rows["facebook"]["posts"] == "0" and int(rows["facebook"]["off_topic"]) > 0
+    assert int(rows["facebook"]["collected"]) == int(rows["facebook"]["off_topic"])

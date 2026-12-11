@@ -11,7 +11,7 @@ case "${1:-help}" in
     ok=1
     for v in POSTGRES_PASSWORD DRNO_PSEUDONYM_KEY DRNO_DOMAIN; do [ -n "$(envget $v)" ] || { echo "✗ $v kosong"; ok=0; }; done
     k=$(envget DRNO_PSEUDONYM_KEY); [ "${#k}" -ge 32 ] || { echo "✗ DRNO_PSEUDONYM_KEY < 32 karakter"; ok=0; }
-    for p in YOUTUBE:YOUTUBE_API_KEY X:X_BEARER_TOKEN FACEBOOK:META_ACCESS_TOKEN INSTAGRAM:META_ACCESS_TOKEN; do
+    for p in YOUTUBE:YOUTUBE_API_KEY X:X_BEARER_TOKEN FACEBOOK:META_ACCESS_TOKEN INSTAGRAM:META_ACCESS_TOKEN FACEBOOK_APIFY:APIFY_TOKEN; do
       n=${p%%:*}; c=${p##*:}
       if [ -n "$(envget $c)" ] && [ -z "$(envget DRNO_LEGAL_BASIS_$n)" ]; then echo "✗ $c terisi tetapi DRNO_LEGAL_BASIS_$n kosong"; ok=0; fi
     done
