@@ -1765,7 +1765,7 @@
     const dec = new Map(PAGES.decisions.map((d) => [String(d.handle).toLowerCase(), d]));
     box.appendChild(line(`${fmt(PAGES.candidates.length)} kandidat · ambang pengikut ${fmt(num(PAGES.min_followers || 0))} · diperbarui ${PAGES.updated ? new Date(PAGES.updated).toLocaleString('id-ID') : 'belum pernah'}${PAGES.can_review ? '' : ' · hanya admin yang dapat meninjau'}`, 'drno-note'));
     if (!PAGES.candidates.length) { box.appendChild(line('Belum ada kandidat. Jalankan penemuan di VPS (lihat catatan di atas).', 'drno-note')); }
-    const REJ_ID = { profil_pribadi: 'Profil pribadi', grup: 'Grup', page_kecil: 'Page di bawah ambang' };
+    const REJ_ID = { profil_pribadi: 'Profil pribadi', grup: 'Grup', page_kecil: 'Page di bawah ambang', nada_lain: 'Page dinilai, nada tidak sesuai', tanpa_posting: 'Page tanpa posting terbaca' };
     const rj = (PAGES.rejected && PAGES.rejected.rows) || [];
     if (rj.length) {
       box.appendChild(line('Ditemukan tetapi tidak dipantau (tanpa identitas; hitungan kumulatif). “Bernada” = cuplikan hasil pencarian memuat penanda kamus DRNO; “berulang” = muncul di ≥ 2 putaran pencarian.', 'drno-note'));

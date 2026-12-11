@@ -189,11 +189,13 @@ class ApifyPageDiscovery(PageDiscovery):
         self.eval_posts = int(os.environ.get("DRNO_APIFY_DISCOVERY_POSTS", 3))
         self.eval_usd = float(os.environ.get("DRNO_APIFY_DISCOVERY_EVAL_USD", 0.30))
         self.reuse = os.environ.get("DRNO_APIFY_SEARCH_REUSE") == "1"  # pakai ulang hasil pencarian terakhir (tanpa biaya)
+        self.skip_pids: set[str] = set()  # pseudonim Page yang sudah dinilai/ditolak sebelumnya (diisi discover())
         self.calls = 0
 
     @staticmethod
     def _handle(url: str) -> str | None:
-        m = re.search(r"facebook\.com/profile\.php\?(?:.*&)?id=(\d+)", url)
+        """Page tanpa nama pengguna muncul sebagai profile.php?id=N atau /people/<nama>/N -> ID angka N."""
+        m = re.search(r"facebook\.com/profile\.php\?(?:.*&)?id=(\d+)", url) or re.search(r"facebook\.com/people/[^/]+/(\d+)", url)
         return m.group(1) if m else candidate_handle(url)
 
     def run(self, exclude: set[str]) -> list[dict]:
@@ -212,12 +214,12 @@ class ApifyPageDiscovery(PageDiscovery):
             if it.get("personalProfile"):
                 self._reject(f"profile:{it.get('id') or url}", "profil_pribadi", q, False)
                 continue
-            if rejected_key(url) and "profile.php" not in url:  # grup dsb.
+            if rejected_key(url) and "profile.php" not in url and "/people/" not in url:  # grup dsb.
                 rk = rejected_key(url)
                 self._reject(rk[0], rk[1], q, False)
                 continue
             h = self._handle(url) or (str(it.get("id")) if str(it.get("id") or "").isdigit() else None)
-            if not h or h.lower() in exclude or h.lower() in seen:
+            if not h or h.lower() in exclude or h.lower() in seen or pseudonymize("fbsearch", h.lower()) in self.skip_pids:
                 continue
             seen.add(h.lower())
             followers = it.get("followers") if it.get("followers") is not None else it.get("likes")
@@ -246,7 +248,11 @@ class ApifyPageDiscovery(PageDiscovery):
                     hits += 1
                     terms_hit |= m
             score = round(hits / len(tx), 2) if tx else 0.0
-            if score < self.min_tone or len(out) >= self.max_candidates:
+            if score < self.min_tone:
+                # dicatat tanpa identitas agar tidak dinilai (dan dibayar) ulang pada putaran berikutnya
+                self._reject(c["handle"].lower(), "nada_lain" if tx else "tanpa_posting", c["query"], False)
+                continue
+            if len(out) >= self.max_candidates:
                 continue
             cats = c["cats"]
             out.append({"handle": c["handle"], "url": page_url(c["handle"]), "name": c["name"],
@@ -301,6 +307,7 @@ def discover(candidates_path: str | None = None, review_path: str | None = None,
     decided = {d["handle"].lower() for d in load_json(review_path, {"decisions": []}).get("decisions", [])}
     seeds = {page_handle(p).lower() for p in os.environ.get("FB_SC_PAGES", "").split(",") if p.strip()}
     pd = make_discovery(**kw)
+    pd.skip_pids = set((load_json(rejected_path, {"items": {}}).get("items") or {}).keys())
     new = pd.run(exclude=set(have) | decided | seeds)
     for c in new:
         have[c["handle"].lower()] = c

@@ -90,7 +90,7 @@ def test_apify_discovery_pages_only_and_rejected_without_identity(tmp_path, monk
     assert got["PageTakfiri"]["followers_known"] is False  # pengikut tak diketahui: tidak ditolak, ditandai
     raw = rej.read_text(encoding="utf-8")
     assert "orang.biasa" not in raw and "Orang Biasa" not in raw and "PageKecil" not in raw
-    assert sorted(i["jenis"] for i in json.loads(raw)["items"].values()) == ["page_kecil", "profil_pribadi"]
+    assert sorted(i["jenis"] for i in json.loads(raw)["items"].values()) == ["nada_lain", "page_kecil", "profil_pribadi"]
     assert res["new_candidates"] == 2
     assert isinstance(ApifyPageDiscovery(token="t", transport=_transport([], {})), ApifyPageDiscovery)
 
@@ -99,3 +99,20 @@ def test_page_url_and_handle_roundtrip():
     from drno.collectors.scrapecreators_fb import page_handle, page_url
     assert page_url("1002") == "https://www.facebook.com/profile.php?id=1002" and page_handle(page_url("1002")) == "1002"
     assert page_url("bnptri") == "https://www.facebook.com/bnptri" and page_handle("https://www.facebook.com/bnptri/") == "bnptri"
+
+
+def test_people_urls_are_pages_and_evaluated_pages_skipped(tmp_path, monkeypatch):
+    S = "https://www.facebook.com/search/pages?q=hukum%20thaghut"
+    items = [{"facebookUrl": S, "id": "61550000000001", "name": "Page A", "url": "https://www.facebook.com/people/Page-A/61550000000001/"},
+             {"facebookUrl": S, "id": "61550000000002", "name": "Page B", "url": "https://www.facebook.com/people/Page-B/61550000000002/"}]
+    posts = [{"inputUrl": "https://www.facebook.com/profile.php?id=61550000000001", "text": "hukum thaghut"},
+             {"inputUrl": "https://www.facebook.com/profile.php?id=61550000000002", "text": "resep kue"}]
+    monkeypatch.setenv("FB_SC_PAGES", "")
+    cand, rev, rej = tmp_path / "c.json", tmp_path / "r.json", tmp_path / "x.json"
+    ds = {"apify~facebook-search-scraper": items, "apify~facebook-posts-scraper": posts}
+    discover(str(cand), str(rev), str(rej), token="t", queries=['"hukum thaghut"'], transport=_transport([], ds))
+    assert [c["handle"] for c in json.loads(cand.read_text(encoding="utf-8"))["candidates"]] == ["61550000000001"]
+    assert [i["jenis"] for i in json.loads(rej.read_text(encoding="utf-8"))["items"].values()] == ["nada_lain"]
+    seen = []
+    discover(str(cand), str(rev), str(rej), token="t", queries=['"hukum thaghut"'], transport=_transport(seen, ds))
+    assert not [s for s in seen if s[0] == "input" and s[1] == "apify~facebook-posts-scraper"]  # tidak dinilai ulang
