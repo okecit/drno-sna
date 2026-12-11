@@ -171,8 +171,15 @@ def search_terms() -> list[str]:
     groups = {g.strip() for g in os.environ.get("DRNO_APIFY_FB_SEARCH_GROUPS", "ideologis,jaringan_ekstrem").split(",") if g.strip()}
     skip = {t.strip().lower() for t in os.environ.get("DRNO_APIFY_FB_SEARCH_SKIP", "").split(",") if t.strip()}
     extra = {t.strip().lower() for t in os.environ.get("DRNO_APIFY_FB_SEARCH_EXTRA", "negara islam,khilafah,daulah").split(",") if t.strip()}
-    terms = KeywordDictionary.baseline().current.terms
-    return sorted(t for t, e in terms.items() if (groups & set(e["groups"]) or t in extra) and t not in skip)
+    # Hanya kamus terkunci v1.0-v1.1 + istilah tambahan dari menu Monitoring crawling. Istilah hasil tinjauan
+    # "kata kunci tersembunyi" (v1.2) TIDAK dipakai: sering berupa kata umum (mis. nama pejabat) dan tiap istilah berbayar.
+    from ..crawl_control import accepted_terms
+    kd = KeywordDictionary.baseline()
+    base = kd.versions[1] if len(kd.versions) > 1 else kd.versions[0]
+    pool = {t: set(e["groups"]) for t, e in base.terms.items()}
+    for t, g in accepted_terms().items():
+        pool.setdefault(t.strip().lower(), set()).add(g)
+    return sorted(t for t, gs in pool.items() if (groups & gs or t in extra) and t not in skip)
 
 
 class ApifyFacebookSearchCollector(ApifyFacebookCollector):
@@ -206,8 +213,10 @@ class ApifyFacebookSearchCollector(ApifyFacebookCollector):
 
     def fetch(self, job: JobConfig):
         # tiap run cukup untuk per_term hasil (~US$0,007/hasil); total pencarian + komentar tetap <= max_usd
-        per_run = round(max(self.max_usd * 0.5 / len(self.terms), self.per_term * 0.007 + 0.002), 3)
-        spent = lambda: sum(float(r.get("usd") or 0) for r in self.client.runs)  # noqa: E731
+        per_run = round(max(self.max_usd * 0.5 / len(self.terms), self.per_term * 0.006 + 0.002), 3)
+        est = self.per_term * 0.006 + 0.001  # US$0,006/hasil + US$0,001/start (tarif Free)
+        # usageTotalUsd sering belum terisi saat run selesai: pakai taksiran bila kosong agar batas tetap berlaku
+        spent = lambda: sum(float(r.get("usd") or 0) or (est if r.get("actor") == SEARCH_ACTOR else 0) for r in self.client.runs)  # noqa: E731
         by_url: dict[str, tuple[str, str]] = {}
         seen: set[str] = set()
         for term in self.terms:

@@ -169,3 +169,17 @@ def test_search_terms_default_groups(monkeypatch):
     assert {"thaghut", "takfir", "isis", "bom bunuh diri", "mujahidin indonesia timur"} <= set(t)
     assert {"negara islam", "khilafah", "daulah"} <= set(t)
     assert "negara islam indonesia" not in t and "jihad" not in t and "radikalisasi" not in t and "demokrasi" not in t
+
+
+def test_search_terms_ignore_reviewed_hidden_terms_and_budget_holds(tmp_path, monkeypatch):
+    from drno.collectors.apify_fb import ApifyFacebookSearchCollector, search_terms
+    rev = tmp_path / "kr.json"
+    rev.write_text(json.dumps({"decisions": [{"term": "kapolri", "group": "ideologis", "decision": "accept"}]}), encoding="utf-8")
+    monkeypatch.setenv("DRNO_KEYWORD_REVIEW", str(rev))
+    assert "kapolri" not in search_terms()
+    # usageTotalUsd kosong -> taksiran dipakai; 0,10 cukup untuk 3 run x 0,025, sisanya dilewati
+    found = [{"postId": "1", "url": "https://www.facebook.com/a/posts/1", "time": "2026-12-10T05:00:00.000Z", "user": {"id": "9"}, "text": "x"}]
+    col = ApifyFacebookSearchCollector(token="t", terms=[f"t{i}" for i in range(8)], per_term=4, max_usd=0.10,
+                                       transport=_transport([], {"apify~facebook-search-scraper": found, "apify~facebook-comments-scraper": []}))
+    col.run(_job(), lambda t: True, lambda t: [])
+    assert len([r for r in col.client.runs if r["actor"] == "apify/facebook-search-scraper"]) <= 4 and col.skipped_terms
