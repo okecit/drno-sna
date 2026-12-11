@@ -58,3 +58,24 @@ def test_discover_writes_candidates_and_accepted_pages(tmp_path, monkeypatch):
     assert res["new_candidates"] == 1 and [c["handle"] for c in data["candidates"]] == ["PageTakfiri"]  # yang ditolak tidak diusulkan ulang
     rev.write_text(json.dumps({"decisions": [{"handle": "PageTakfiri", "decision": "accept"}, {"handle": "bad/handle", "decision": "accept"}]}), encoding="utf-8")
     assert accepted_pages(str(rev)) == ["https://www.facebook.com/PageTakfiri"]
+
+
+def test_rejected_logged_without_identity(tmp_path, monkeypatch):
+    from drno.page_discovery import rejected_key
+    assert rejected_key("https://www.facebook.com/groups/abc/posts/1") == ("group:abc", "grup")
+    assert rejected_key("https://www.facebook.com/profile.php?id=9") == ("profile:9", "profil_pribadi")
+    assert rejected_key("https://www.facebook.com/PageTakfiri") is None
+    cand, rev, rej = tmp_path / "cand.json", tmp_path / "rev.json", tmp_path / "rej.json"
+    monkeypatch.setenv("FB_SC_PAGES", "")
+    monkeypatch.delenv("DRNO_PAGE_MIN_FOLLOWERS", raising=False)
+    res = discover(str(cand), str(rev), str(rej), api_key="k", transport=_transport([]), queries=['"pemerintah thogut"'])
+    raw = rej.read_text(encoding="utf-8")
+    for ident in ("OrangBiasa", "ProfilTanpaKategori", "PageKecil", "Page Kecil", "groups/123", "profile.php", "id=9"):
+        assert ident not in raw  # tidak ada nama, handle, atau URL
+    items = json.loads(raw)["items"]
+    kinds = sorted(it["jenis"] for it in items.values())
+    assert kinds == ["grup", "page_kecil", "profil_pribadi", "profil_pribadi", "profil_pribadi"]
+    assert all(k.startswith("fb_") for k in items) and res["rejected_logged"] == 5
+    assert "PageKecil" not in cand.read_text(encoding="utf-8")  # Page 900 pengikut < ambang 1.000: tidak diusulkan
+    discover(str(cand), str(rev), str(rej), api_key="k", transport=_transport([]), queries=['"pemerintah thogut"'])
+    assert all(it["seen"] == 2 for it in json.loads(rej.read_text(encoding="utf-8"))["items"].values())  # pseudonim stabil

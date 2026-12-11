@@ -12,6 +12,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+TRAIT_KEYS = ("anon_class", "anon_signals", "account_created_month", "akun_baru")
+# Kolom indikator anonimitas (database lama dibuat sebelum kolom ini ada; ALTER aman diulang)
+AUTHOR_TRAIT_DDL = """ALTER TABLE author ADD COLUMN IF NOT EXISTS anon_class TEXT,
+                      ADD COLUMN IF NOT EXISTS anon_signals TEXT[] NOT NULL DEFAULT '{}',
+                      ADD COLUMN IF NOT EXISTS account_created_month DATE,
+                      ADD COLUMN IF NOT EXISTS akun_baru BOOLEAN"""
+
+
 class JsonlStore:
     def __init__(self, root: str = "data"):
         self.root = Path(root)
@@ -42,7 +50,18 @@ class JsonlStore:
         self._append("audit.jsonl", [{"at": run["at"], "actor": os.environ.get("DRNO_ACTOR", "peneliti"), "action": "collect", "detail": run}])
         self._append("authors.jsonl", [{"author": r["author_id_pseudonym"], "type": r["author_type"], "name": r["public_entity_name"]}
                                        for r in records if r.get("public_entity_name") and r.get("author_type") != "individual"])
+        self._append("author_traits.jsonl", [{"author": r["author_id_pseudonym"], "at": r["timestamp"], **{k: r.get(k) for k in TRAIT_KEYS}}
+                                             for r in new if r.get("anon_class")])
         return run
+
+    def load_author_traits(self) -> dict:
+        """{pseudonim: indikator anonimitas terbaru}. Kelas 'tidak_diketahui' tidak menimpa kelas yang sudah terukur."""
+        p, out = self.root / "author_traits.jsonl", {}
+        if p.exists():
+            for r in sorted((json.loads(l) for l in p.open(encoding="utf-8") if l.strip()), key=lambda r: r.get("at") or ""):
+                if r["anon_class"] != "tidak_diketahui" or r["author"] not in out:
+                    out[r["author"]] = {k: r.get(k) for k in TRAIT_KEYS}
+        return out
 
     def load_public_names(self) -> dict:
         p = self.root / "authors.jsonl"
@@ -62,6 +81,8 @@ class PostgresStore:  # pragma: no cover - memerlukan server PostgreSQL
     def __init__(self, dsn: str | None = None):
         import psycopg
         self.conn = psycopg.connect(dsn or os.environ["DATABASE_URL"])
+        with self.conn.transaction(), self.conn.cursor() as cur:
+            cur.execute(AUTHOR_TRAIT_DDL)
 
     def save(self, records, interactions, report, job) -> dict:
         with self.conn.transaction(), self.conn.cursor() as cur:
@@ -86,6 +107,10 @@ class PostgresStore:  # pragma: no cover - memerlukan server PostgreSQL
                                    author_type = CASE WHEN EXCLUDED.author_type <> 'individual' THEN EXCLUDED.author_type ELSE author.author_type END,
                                    public_entity_name = COALESCE(EXCLUDED.public_entity_name, author.public_entity_name)""",
                             (a, r["platform"], atype, name, r["timestamp"], r["timestamp"]))
+                if r.get("anon_class"):  # pengamatan terukur menimpa; 'tidak_diketahui' tidak menghapus kelas yang ada
+                    cur.execute("""UPDATE author SET anon_class = %s, anon_signals = %s, account_created_month = COALESCE(%s, account_created_month),
+                                   akun_baru = COALESCE(%s, akun_baru) WHERE author_pseudonym = %s AND (%s <> 'tidak_diketahui' OR anon_class IS NULL)""",
+                                (r["anon_class"], r.get("anon_signals") or [], r.get("account_created_month"), r.get("akun_baru"), a, r["anon_class"]))
                 cur.execute("""INSERT INTO post(post_id, platform, timestamp, text, url, author_id_pseudonym, language, keyword_matched,
                                reply_to, mention, repost_of, engagement_count, source_method, is_synthetic, run_id, content_hash, retention_until)
                                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,false,%s,%s,%s) ON CONFLICT DO NOTHING""",
@@ -117,6 +142,11 @@ class PostgresStore:  # pragma: no cover - memerlukan server PostgreSQL
             cols = [d.name for d in cur.description]
             inter = [dict(zip(cols, r)) for r in cur.fetchall()]
         return posts, inter, []
+
+    def load_author_traits(self) -> dict:
+        with self.conn.cursor() as cur:
+            cur.execute("""SELECT author_pseudonym, anon_class, anon_signals, account_created_month::text, akun_baru FROM author WHERE anon_class IS NOT NULL""")
+            return {a: dict(zip(TRAIT_KEYS, rest)) for a, *rest in cur.fetchall()}
 
     def load_public_names(self) -> dict:
         with self.conn.cursor() as cur:

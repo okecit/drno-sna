@@ -1,0 +1,2219 @@
+informan,alter,relasi,periode,medium,platform,frekuensi,kedekatan,kepercayaan,sepaham,status
+I001,A01,Rekan kerja,T1,Luring,-,4,5,4,0,Terkonfirmasi
+I001,A02,Rekan kerja,T1,Luring,-,5,3,3,0,Belum pasti
+I001,A03,Keluarga inti,T1,Luring,-,4,2,4,1,Belum pasti
+I001,A04,Pendamping (lapas),T1,Daring,Instagram,5,3,3,1,Terkonfirmasi
+I001,A06,Admin grup daring,T1,Luring,-,2,5,2,0,Terkonfirmasi
+I001,A07,Teman grup daring,T1,Luring,-,2,2,3,1,Terkonfirmasi
+I001,A08,Teman sekolah,T1,Luring,-,2,3,3,1,Terkonfirmasi
+I001,A09,Teman grup daring,T1,Luring,-,3,5,3,1,Belum terkonfirmasi
+I001,A10,Teman grup daring,T1,Luring,-,3,4,2,1,Belum pasti
+I001,A11,Teman grup daring,T1,Luring,-,4,4,2,1,Belum terkonfirmasi
+I001,A12,Teman grup daring,T1,Luring,-,3,5,2,1,Terkonfirmasi
+I001,A01,Rekan kerja,T2,Daring + luring,Instagram,4,3,5,1,Belum terkonfirmasi
+I001,A02,Rekan kerja,T2,Daring,Twitter,2,2,2,0,Belum terkonfirmasi
+I001,A03,Keluarga inti,T2,Luring,-,5,4,5,1,Belum pasti
+I001,A05,Rekan kerja,T2,Daring + luring,Twitter,2,3,2,1,Terkonfirmasi
+I001,A06,Admin grup daring,T2,Luring,-,5,5,2,1,Terkonfirmasi
+I001,A09,Teman grup daring,T2,Luring,-,5,3,4,1,Terkonfirmasi
+I001,A10,Teman grup daring,T2,Daring,Facebook,5,4,2,1,Terkonfirmasi
+I001,A12,Teman grup daring,T2,Luring,-,4,2,2,0,Belum pasti
+I001,A01,Rekan kerja,T3,Luring,-,3,2,2,1,Belum terkonfirmasi
+I001,A03,Keluarga inti,T3,Luring,-,2,3,2,0,Terkonfirmasi
+I001,A04,Pendamping (lapas),T3,Luring,-,4,4,3,1,Terkonfirmasi
+I001,A05,Rekan kerja,T3,Luring,-,4,3,3,1,Belum pasti
+I001,A06,Admin grup daring,T3,Luring,-,3,3,4,0,Terkonfirmasi
+I001,A07,Teman grup daring,T3,Daring,Instagram,4,5,5,1,Terkonfirmasi
+I001,A08,Teman sekolah,T3,Luring,-,2,5,3,1,Belum terkonfirmasi
+I001,A09,Teman grup daring,T3,Daring,Facebook,3,5,4,1,Belum terkonfirmasi
+I001,A10,Teman grup daring,T3,Luring,-,4,4,5,1,Terkonfirmasi
+I001,A11,Teman grup daring,T3,Daring,Twitter,2,4,4,0,Terkonfirmasi
+I002,A01,Teman grup daring,T1,Luring,-,5,4,3,0,Terkonfirmasi
+I002,A02,Pendamping (lapas),T1,Daring,Facebook,5,3,3,1,Belum terkonfirmasi
+I002,A03,Teman sekolah,T1,Luring,-,3,5,3,1,Terkonfirmasi
+I002,A05,Guru kajian,T1,Luring,-,5,3,2,0,Belum terkonfirmasi
+I002,A06,Rekan kerja,T1,Luring,-,2,3,2,0,Terkonfirmasi
+I002,A07,Keluarga inti,T1,Luring,-,2,4,3,1,Belum terkonfirmasi
+I002,A08,Rekan kerja,T1,Luring,-,3,2,4,0,Terkonfirmasi
+I002,A09,Rekan kerja,T1,Luring,-,3,5,3,1,Belum terkonfirmasi
+I002,A10,Admin grup daring,T1,Luring,-,2,3,4,1,Belum terkonfirmasi
+I002,A11,Guru kajian,T1,Luring,-,3,5,2,0,Belum pasti
+I002,A12,Keluarga inti,T1,Luring,-,5,2,2,1,Terkonfirmasi
+I002,A13,Guru kajian,T1,Daring,Facebook,4,2,5,1,Belum pasti
+I002,A02,Pendamping (lapas),T2,Daring + luring,Instagram,2,2,2,1,Terkonfirmasi
+I002,A03,Teman sekolah,T2,Daring,Instagram,4,5,3,1,Belum pasti
+I002,A05,Guru kajian,T2,Daring,Twitter,5,2,4,0,Belum pasti
+I002,A06,Rekan kerja,T2,Luring,-,3,5,2,1,Terkonfirmasi
+I002,A07,Keluarga inti,T2,Daring + luring,Instagram,4,5,2,1,Belum pasti
+I002,A08,Rekan kerja,T2,Daring + luring,Instagram,3,5,2,0,Belum pasti
+I002,A09,Rekan kerja,T2,Daring,Facebook,3,2,2,0,Terkonfirmasi
+I002,A10,Admin grup daring,T2,Daring,Twitter,2,2,3,1,Terkonfirmasi
+I002,A11,Guru kajian,T2,Luring,-,3,2,4,1,Terkonfirmasi
+I002,A12,Keluarga inti,T2,Luring,-,3,3,5,1,Belum terkonfirmasi
+I002,A02,Pendamping (lapas),T3,Luring,-,2,5,3,1,Terkonfirmasi
+I002,A03,Teman sekolah,T3,Daring,Instagram,2,5,3,0,Terkonfirmasi
+I002,A04,Keluarga inti,T3,Daring,Instagram,4,4,3,0,Belum pasti
+I002,A05,Guru kajian,T3,Daring,Instagram,3,4,4,1,Terkonfirmasi
+I002,A06,Rekan kerja,T3,Daring + luring,Instagram,4,4,3,0,Belum pasti
+I002,A08,Rekan kerja,T3,Daring,Twitter,3,2,5,1,Terkonfirmasi
+I002,A10,Admin grup daring,T3,Daring,Facebook,2,2,4,1,Terkonfirmasi
+I002,A11,Guru kajian,T3,Daring,Facebook,3,5,3,1,Belum pasti
+I002,A12,Keluarga inti,T3,Luring,-,4,5,4,0,Belum terkonfirmasi
+I003,A01,Teman grup daring,T1,Daring,Instagram,5,5,4,0,Belum terkonfirmasi
+I003,A03,Teman sekolah,T1,Luring,-,4,4,4,0,Belum pasti
+I003,A04,Guru kajian,T1,Luring,-,5,2,5,1,Belum pasti
+I003,A05,Teman grup daring,T1,Luring,-,4,5,2,0,Terkonfirmasi
+I003,A08,Teman grup daring,T1,Luring,-,3,2,5,1,Belum pasti
+I003,A11,Rekan kerja,T1,Daring,Facebook,2,3,5,1,Terkonfirmasi
+I003,A02,Admin grup daring,T2,Luring,-,2,3,4,0,Terkonfirmasi
+I003,A03,Teman sekolah,T2,Luring,-,3,3,2,0,Belum pasti
+I003,A05,Teman grup daring,T2,Luring,-,2,3,3,0,Belum pasti
+I003,A06,Admin grup daring,T2,Daring,Twitter,2,4,5,0,Belum terkonfirmasi
+I003,A07,Guru kajian,T2,Daring + luring,Twitter,2,3,4,1,Belum pasti
+I003,A08,Teman grup daring,T2,Daring,Facebook,2,5,3,1,Terkonfirmasi
+I003,A09,Teman sekolah,T2,Luring,-,2,3,3,0,Terkonfirmasi
+I003,A01,Teman grup daring,T3,Luring,-,2,2,4,0,Terkonfirmasi
+I003,A02,Admin grup daring,T3,Luring,-,4,4,5,0,Terkonfirmasi
+I003,A03,Teman sekolah,T3,Daring,Facebook,2,4,3,0,Belum pasti
+I003,A04,Guru kajian,T3,Daring,Twitter,2,3,2,0,Terkonfirmasi
+I003,A05,Teman grup daring,T3,Luring,-,5,3,5,1,Belum terkonfirmasi
+I003,A06,Admin grup daring,T3,Daring,Twitter,5,5,2,1,Terkonfirmasi
+I003,A07,Guru kajian,T3,Luring,-,2,4,5,0,Belum terkonfirmasi
+I003,A10,Rekan kerja,T3,Luring,-,2,5,3,1,Terkonfirmasi
+I004,A01,Pendamping (lapas),T1,Luring,-,2,3,2,1,Terkonfirmasi
+I004,A02,Pendamping (lapas),T1,Luring,-,2,2,4,1,Terkonfirmasi
+I004,A03,Teman sekolah,T1,Luring,-,2,5,2,0,Terkonfirmasi
+I004,A04,Guru kajian,T1,Luring,-,2,3,3,1,Belum terkonfirmasi
+I004,A05,Keluarga inti,T1,Luring,-,5,2,4,0,Belum pasti
+I004,A06,Teman sekolah,T1,Luring,-,4,4,4,1,Belum pasti
+I004,A07,Guru kajian,T1,Luring,-,3,3,3,1,Belum pasti
+I004,A08,Guru kajian,T1,Luring,-,5,5,2,1,Terkonfirmasi
+I004,A01,Pendamping (lapas),T2,Daring,Instagram,4,4,5,0,Terkonfirmasi
+I004,A02,Pendamping (lapas),T2,Luring,-,2,4,4,1,Belum terkonfirmasi
+I004,A03,Teman sekolah,T2,Luring,-,2,4,4,0,Terkonfirmasi
+I004,A04,Guru kajian,T2,Luring,-,4,5,5,1,Belum terkonfirmasi
+I004,A06,Teman sekolah,T2,Luring,-,3,4,2,1,Belum pasti
+I004,A07,Guru kajian,T2,Daring,Instagram,2,4,3,0,Belum terkonfirmasi
+I004,A09,Teman sekolah,T2,Daring + luring,Facebook,3,2,4,0,Belum pasti
+I004,A10,Admin grup daring,T2,Daring,Twitter,4,3,5,0,Belum terkonfirmasi
+I004,A11,Guru kajian,T2,Luring,-,2,5,4,0,Terkonfirmasi
+I004,A01,Pendamping (lapas),T3,Luring,-,2,4,2,0,Terkonfirmasi
+I004,A02,Pendamping (lapas),T3,Daring + luring,Twitter,3,4,4,1,Terkonfirmasi
+I004,A03,Teman sekolah,T3,Luring,-,5,5,3,0,Terkonfirmasi
+I004,A04,Guru kajian,T3,Luring,-,3,3,2,1,Belum terkonfirmasi
+I004,A05,Keluarga inti,T3,Luring,-,5,5,5,1,Belum terkonfirmasi
+I004,A06,Teman sekolah,T3,Luring,-,5,5,3,1,Belum terkonfirmasi
+I004,A08,Guru kajian,T3,Luring,-,2,4,4,0,Terkonfirmasi
+I004,A09,Teman sekolah,T3,Luring,-,2,4,3,1,Terkonfirmasi
+I004,A11,Guru kajian,T3,Luring,-,2,5,4,1,Belum terkonfirmasi
+I005,A01,Teman sekolah,T1,Luring,-,2,4,3,1,Belum terkonfirmasi
+I005,A03,Rekan kerja,T1,Luring,-,3,2,5,0,Belum pasti
+I005,A04,Admin grup daring,T1,Luring,-,3,5,3,0,Belum pasti
+I005,A05,Pendamping (lapas),T1,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I005,A06,Teman sekolah,T1,Luring,-,4,4,5,1,Belum pasti
+I005,A07,Teman sekolah,T1,Daring,Instagram,3,3,5,1,Terkonfirmasi
+I005,A09,Teman grup daring,T1,Luring,-,5,5,5,1,Belum terkonfirmasi
+I005,A12,Guru kajian,T1,Luring,-,3,3,3,0,Terkonfirmasi
+I005,A01,Teman sekolah,T2,Daring + luring,Twitter,3,2,5,0,Belum terkonfirmasi
+I005,A02,Pendamping (lapas),T2,Daring + luring,Twitter,2,4,5,1,Terkonfirmasi
+I005,A03,Rekan kerja,T2,Daring,Instagram,3,3,5,1,Belum pasti
+I005,A04,Admin grup daring,T2,Daring + luring,Facebook,2,4,3,0,Belum pasti
+I005,A05,Pendamping (lapas),T2,Daring + luring,Twitter,5,3,3,0,Terkonfirmasi
+I005,A06,Teman sekolah,T2,Daring,Facebook,5,3,2,1,Terkonfirmasi
+I005,A07,Teman sekolah,T2,Daring + luring,Instagram,5,5,4,0,Terkonfirmasi
+I005,A08,Teman sekolah,T2,Daring,Facebook,3,3,3,1,Belum terkonfirmasi
+I005,A09,Teman grup daring,T2,Luring,-,3,3,5,0,Belum terkonfirmasi
+I005,A10,Pendamping (lapas),T2,Luring,-,3,4,3,1,Belum pasti
+I005,A11,Rekan kerja,T2,Daring,Facebook,4,3,5,0,Belum pasti
+I005,A12,Guru kajian,T2,Luring,-,2,3,2,0,Belum pasti
+I005,A03,Rekan kerja,T3,Luring,-,3,4,4,0,Terkonfirmasi
+I005,A04,Admin grup daring,T3,Luring,-,3,4,4,1,Terkonfirmasi
+I005,A05,Pendamping (lapas),T3,Luring,-,3,2,3,1,Belum terkonfirmasi
+I005,A06,Teman sekolah,T3,Daring,Facebook,5,5,2,1,Terkonfirmasi
+I005,A07,Teman sekolah,T3,Luring,-,5,3,5,1,Terkonfirmasi
+I005,A08,Teman sekolah,T3,Luring,-,4,5,5,1,Belum pasti
+I005,A09,Teman grup daring,T3,Luring,-,3,4,4,1,Terkonfirmasi
+I005,A10,Pendamping (lapas),T3,Luring,-,5,2,5,1,Terkonfirmasi
+I005,A11,Rekan kerja,T3,Luring,-,3,2,4,1,Belum pasti
+I005,A12,Guru kajian,T3,Daring,Facebook,2,4,2,1,Terkonfirmasi
+I006,A01,Teman sekolah,T1,Luring,-,3,2,2,0,Belum pasti
+I006,A02,Keluarga inti,T1,Luring,-,2,5,2,0,Terkonfirmasi
+I006,A03,Guru kajian,T1,Luring,-,4,4,3,0,Terkonfirmasi
+I006,A04,Pendamping (lapas),T1,Luring,-,5,3,4,0,Terkonfirmasi
+I006,A05,Teman grup daring,T1,Luring,-,5,5,3,0,Belum terkonfirmasi
+I006,A07,Rekan kerja,T1,Luring,-,4,5,4,0,Belum terkonfirmasi
+I006,A08,Teman grup daring,T1,Luring,-,5,2,5,1,Terkonfirmasi
+I006,A09,Guru kajian,T1,Luring,-,3,4,3,0,Belum pasti
+I006,A10,Rekan kerja,T1,Luring,-,4,3,5,1,Terkonfirmasi
+I006,A01,Teman sekolah,T2,Daring,Facebook,3,4,3,1,Belum terkonfirmasi
+I006,A02,Keluarga inti,T2,Daring,Facebook,3,5,3,1,Terkonfirmasi
+I006,A03,Guru kajian,T2,Daring + luring,Twitter,3,4,2,1,Terkonfirmasi
+I006,A04,Pendamping (lapas),T2,Daring,Facebook,2,3,2,0,Belum pasti
+I006,A05,Teman grup daring,T2,Daring + luring,Twitter,4,2,2,1,Belum pasti
+I006,A06,Teman grup daring,T2,Luring,-,2,2,2,0,Belum pasti
+I006,A07,Rekan kerja,T2,Daring + luring,Twitter,4,5,4,1,Terkonfirmasi
+I006,A08,Teman grup daring,T2,Daring + luring,Facebook,3,3,4,1,Belum terkonfirmasi
+I006,A09,Guru kajian,T2,Daring,Facebook,3,4,5,0,Belum pasti
+I006,A10,Rekan kerja,T2,Luring,-,3,4,5,1,Belum terkonfirmasi
+I006,A11,Admin grup daring,T2,Luring,-,5,2,2,1,Terkonfirmasi
+I006,A01,Teman sekolah,T3,Luring,-,3,5,4,0,Belum terkonfirmasi
+I006,A02,Keluarga inti,T3,Luring,-,4,5,3,1,Terkonfirmasi
+I006,A03,Guru kajian,T3,Luring,-,4,3,4,1,Terkonfirmasi
+I006,A04,Pendamping (lapas),T3,Luring,-,2,2,3,0,Belum terkonfirmasi
+I006,A05,Teman grup daring,T3,Daring,Instagram,2,3,4,1,Terkonfirmasi
+I006,A06,Teman grup daring,T3,Luring,-,5,5,5,1,Terkonfirmasi
+I006,A08,Teman grup daring,T3,Luring,-,2,2,3,1,Belum pasti
+I006,A09,Guru kajian,T3,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I006,A10,Rekan kerja,T3,Luring,-,5,3,5,0,Terkonfirmasi
+I006,A11,Admin grup daring,T3,Luring,-,4,5,5,0,Terkonfirmasi
+I007,A01,Teman sekolah,T1,Luring,-,3,3,4,1,Belum pasti
+I007,A02,Teman sekolah,T1,Luring,-,3,5,3,0,Belum terkonfirmasi
+I007,A03,Guru kajian,T1,Luring,-,2,4,3,0,Terkonfirmasi
+I007,A06,Teman sekolah,T1,Luring,-,2,3,2,1,Terkonfirmasi
+I007,A08,Pendamping (lapas),T1,Luring,-,2,4,5,0,Belum terkonfirmasi
+I007,A01,Teman sekolah,T2,Daring,Instagram,4,2,3,1,Terkonfirmasi
+I007,A02,Teman sekolah,T2,Luring,-,2,4,2,0,Terkonfirmasi
+I007,A03,Guru kajian,T2,Daring + luring,Instagram,5,4,5,0,Belum pasti
+I007,A05,Admin grup daring,T2,Daring + luring,Twitter,4,2,5,0,Belum pasti
+I007,A06,Teman sekolah,T2,Luring,-,3,2,4,0,Terkonfirmasi
+I007,A01,Teman sekolah,T3,Luring,-,3,2,2,1,Terkonfirmasi
+I007,A03,Guru kajian,T3,Luring,-,3,4,4,1,Belum terkonfirmasi
+I007,A05,Admin grup daring,T3,Daring,Facebook,3,3,4,1,Belum terkonfirmasi
+I007,A06,Teman sekolah,T3,Luring,-,4,3,4,0,Terkonfirmasi
+I007,A08,Pendamping (lapas),T3,Daring,Instagram,5,5,5,0,Terkonfirmasi
+I008,A01,Admin grup daring,T1,Luring,-,2,3,4,1,Terkonfirmasi
+I008,A02,Admin grup daring,T1,Luring,-,5,2,4,1,Terkonfirmasi
+I008,A03,Admin grup daring,T1,Luring,-,2,4,5,0,Terkonfirmasi
+I008,A04,Pendamping (lapas),T1,Luring,-,4,3,4,0,Terkonfirmasi
+I008,A05,Admin grup daring,T1,Luring,-,5,4,4,0,Belum terkonfirmasi
+I008,A08,Teman sekolah,T1,Luring,-,4,3,5,1,Terkonfirmasi
+I008,A09,Keluarga inti,T1,Luring,-,3,3,2,1,Belum pasti
+I008,A01,Admin grup daring,T2,Daring,Twitter,4,4,2,1,Belum terkonfirmasi
+I008,A03,Admin grup daring,T2,Luring,-,5,4,2,1,Terkonfirmasi
+I008,A04,Pendamping (lapas),T2,Daring,Twitter,3,4,2,1,Belum terkonfirmasi
+I008,A05,Admin grup daring,T2,Daring,Twitter,4,4,2,0,Belum pasti
+I008,A06,Teman grup daring,T2,Luring,-,2,5,2,1,Belum pasti
+I008,A08,Teman sekolah,T2,Luring,-,5,5,4,0,Belum pasti
+I008,A09,Keluarga inti,T2,Daring,Facebook,2,3,5,1,Belum pasti
+I008,A01,Admin grup daring,T3,Luring,-,5,3,2,1,Belum pasti
+I008,A02,Admin grup daring,T3,Luring,-,2,2,2,1,Terkonfirmasi
+I008,A03,Admin grup daring,T3,Luring,-,4,3,3,1,Terkonfirmasi
+I008,A04,Pendamping (lapas),T3,Luring,-,2,3,2,1,Terkonfirmasi
+I008,A05,Admin grup daring,T3,Luring,-,5,4,3,0,Terkonfirmasi
+I008,A06,Teman grup daring,T3,Luring,-,4,3,2,1,Terkonfirmasi
+I008,A07,Rekan kerja,T3,Daring + luring,Twitter,3,3,2,0,Terkonfirmasi
+I008,A08,Teman sekolah,T3,Daring,Facebook,3,3,3,0,Terkonfirmasi
+I008,A09,Keluarga inti,T3,Luring,-,4,4,2,1,Terkonfirmasi
+I009,A03,Pendamping (lapas),T1,Luring,-,5,5,4,0,Terkonfirmasi
+I009,A04,Pendamping (lapas),T1,Luring,-,5,2,3,1,Terkonfirmasi
+I009,A05,Pendamping (lapas),T1,Luring,-,4,3,5,1,Terkonfirmasi
+I009,A06,Teman sekolah,T1,Luring,-,5,3,2,0,Terkonfirmasi
+I009,A09,Teman grup daring,T1,Luring,-,3,5,4,1,Terkonfirmasi
+I009,A10,Teman sekolah,T1,Luring,-,5,5,5,1,Belum pasti
+I009,A01,Guru kajian,T2,Daring,Facebook,2,3,2,1,Terkonfirmasi
+I009,A02,Keluarga inti,T2,Luring,-,5,4,4,0,Terkonfirmasi
+I009,A03,Pendamping (lapas),T2,Daring,Twitter,2,3,2,1,Terkonfirmasi
+I009,A05,Pendamping (lapas),T2,Daring,Twitter,5,3,5,0,Terkonfirmasi
+I009,A06,Teman sekolah,T2,Daring,Twitter,4,4,3,0,Belum terkonfirmasi
+I009,A07,Teman grup daring,T2,Luring,-,2,3,5,0,Terkonfirmasi
+I009,A08,Rekan kerja,T2,Luring,-,3,5,5,0,Terkonfirmasi
+I009,A09,Teman grup daring,T2,Luring,-,4,4,5,0,Terkonfirmasi
+I009,A01,Guru kajian,T3,Daring,Facebook,4,2,4,1,Terkonfirmasi
+I009,A03,Pendamping (lapas),T3,Luring,-,5,5,3,0,Belum pasti
+I009,A04,Pendamping (lapas),T3,Luring,-,4,2,4,1,Belum pasti
+I009,A06,Teman sekolah,T3,Luring,-,2,2,4,1,Belum pasti
+I009,A07,Teman grup daring,T3,Daring,Facebook,4,4,3,1,Belum terkonfirmasi
+I009,A09,Teman grup daring,T3,Luring,-,4,3,4,0,Belum pasti
+I010,A01,Admin grup daring,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I010,A04,Keluarga inti,T1,Luring,-,4,3,3,1,Terkonfirmasi
+I010,A05,Admin grup daring,T1,Luring,-,5,2,3,1,Belum terkonfirmasi
+I010,A06,Keluarga inti,T1,Luring,-,5,5,3,1,Terkonfirmasi
+I010,A07,Teman grup daring,T1,Luring,-,2,4,3,0,Terkonfirmasi
+I010,A08,Teman grup daring,T1,Daring,Twitter,5,2,3,1,Terkonfirmasi
+I010,A01,Admin grup daring,T2,Daring,Instagram,4,5,5,0,Terkonfirmasi
+I010,A03,Keluarga inti,T2,Luring,-,2,5,4,0,Belum pasti
+I010,A04,Keluarga inti,T2,Luring,-,2,2,5,0,Belum pasti
+I010,A05,Admin grup daring,T2,Luring,-,2,3,2,1,Terkonfirmasi
+I010,A06,Keluarga inti,T2,Luring,-,2,3,5,1,Terkonfirmasi
+I010,A07,Teman grup daring,T2,Luring,-,4,3,5,1,Belum pasti
+I010,A08,Teman grup daring,T2,Luring,-,4,2,4,0,Terkonfirmasi
+I010,A09,Teman sekolah,T2,Luring,-,4,5,4,0,Belum pasti
+I010,A01,Admin grup daring,T3,Luring,-,5,2,4,1,Terkonfirmasi
+I010,A04,Keluarga inti,T3,Luring,-,4,3,3,0,Belum pasti
+I010,A06,Keluarga inti,T3,Luring,-,3,2,5,1,Belum pasti
+I010,A07,Teman grup daring,T3,Daring + luring,Facebook,3,2,5,1,Terkonfirmasi
+I010,A08,Teman grup daring,T3,Luring,-,5,4,3,1,Terkonfirmasi
+I010,A09,Teman sekolah,T3,Luring,-,4,5,3,1,Belum terkonfirmasi
+I011,A01,Teman grup daring,T1,Luring,-,2,3,2,1,Terkonfirmasi
+I011,A02,Teman grup daring,T1,Luring,-,2,5,5,1,Terkonfirmasi
+I011,A03,Rekan kerja,T1,Daring,Facebook,4,3,2,1,Terkonfirmasi
+I011,A05,Pendamping (lapas),T1,Daring,Twitter,5,3,3,1,Terkonfirmasi
+I011,A06,Pendamping (lapas),T1,Luring,-,2,3,4,1,Terkonfirmasi
+I011,A07,Pendamping (lapas),T1,Luring,-,3,5,4,1,Belum terkonfirmasi
+I011,A08,Teman grup daring,T1,Luring,-,3,4,2,1,Belum terkonfirmasi
+I011,A01,Teman grup daring,T2,Luring,-,2,3,3,1,Belum terkonfirmasi
+I011,A02,Teman grup daring,T2,Luring,-,5,3,2,0,Belum pasti
+I011,A03,Rekan kerja,T2,Luring,-,5,3,2,0,Belum terkonfirmasi
+I011,A04,Teman sekolah,T2,Luring,-,2,2,3,1,Terkonfirmasi
+I011,A05,Pendamping (lapas),T2,Luring,-,3,5,5,0,Terkonfirmasi
+I011,A06,Pendamping (lapas),T2,Daring,Twitter,4,2,5,1,Belum pasti
+I011,A07,Pendamping (lapas),T2,Luring,-,2,4,4,0,Belum pasti
+I011,A08,Teman grup daring,T2,Daring,Facebook,3,2,3,1,Belum pasti
+I011,A09,Guru kajian,T2,Daring,Twitter,3,4,2,1,Terkonfirmasi
+I011,A01,Teman grup daring,T3,Luring,-,3,4,3,1,Terkonfirmasi
+I011,A04,Teman sekolah,T3,Daring,Facebook,4,2,3,1,Terkonfirmasi
+I011,A05,Pendamping (lapas),T3,Luring,-,2,5,3,1,Terkonfirmasi
+I011,A06,Pendamping (lapas),T3,Daring + luring,Instagram,3,4,2,1,Terkonfirmasi
+I011,A07,Pendamping (lapas),T3,Daring,Instagram,3,3,2,0,Belum pasti
+I011,A08,Teman grup daring,T3,Luring,-,5,3,3,1,Belum pasti
+I011,A09,Guru kajian,T3,Daring + luring,Instagram,3,4,3,1,Terkonfirmasi
+I012,A02,Teman grup daring,T1,Luring,-,4,5,5,0,Terkonfirmasi
+I012,A03,Rekan kerja,T1,Luring,-,2,4,3,0,Terkonfirmasi
+I012,A04,Rekan kerja,T1,Luring,-,5,4,2,1,Belum terkonfirmasi
+I012,A05,Teman grup daring,T1,Luring,-,3,3,4,1,Belum pasti
+I012,A06,Rekan kerja,T1,Luring,-,3,4,4,1,Terkonfirmasi
+I012,A07,Rekan kerja,T1,Luring,-,4,2,4,1,Terkonfirmasi
+I012,A09,Admin grup daring,T1,Luring,-,4,2,5,0,Terkonfirmasi
+I012,A10,Keluarga inti,T1,Luring,-,3,3,3,0,Belum pasti
+I012,A11,Admin grup daring,T1,Luring,-,2,4,3,0,Terkonfirmasi
+I012,A12,Guru kajian,T1,Luring,-,5,5,5,1,Belum terkonfirmasi
+I012,A01,Rekan kerja,T2,Daring + luring,Twitter,2,4,5,1,Belum terkonfirmasi
+I012,A02,Teman grup daring,T2,Daring,Instagram,4,4,3,1,Belum terkonfirmasi
+I012,A03,Rekan kerja,T2,Luring,-,2,2,3,1,Terkonfirmasi
+I012,A04,Rekan kerja,T2,Daring + luring,Facebook,5,2,4,1,Terkonfirmasi
+I012,A06,Rekan kerja,T2,Daring,Instagram,2,3,2,1,Belum terkonfirmasi
+I012,A08,Admin grup daring,T2,Luring,-,3,4,5,1,Terkonfirmasi
+I012,A10,Keluarga inti,T2,Daring,Twitter,4,2,5,1,Terkonfirmasi
+I012,A11,Admin grup daring,T2,Luring,-,3,4,2,1,Belum pasti
+I012,A01,Rekan kerja,T3,Luring,-,2,3,2,1,Terkonfirmasi
+I012,A02,Teman grup daring,T3,Daring + luring,Facebook,5,3,2,0,Belum terkonfirmasi
+I012,A04,Rekan kerja,T3,Luring,-,4,5,4,1,Terkonfirmasi
+I012,A08,Admin grup daring,T3,Daring,Instagram,2,3,5,1,Terkonfirmasi
+I012,A10,Keluarga inti,T3,Daring,Instagram,5,5,4,1,Belum terkonfirmasi
+I012,A11,Admin grup daring,T3,Daring,Twitter,2,5,4,1,Belum pasti
+I012,A12,Guru kajian,T3,Luring,-,3,2,2,1,Belum pasti
+I013,A02,Teman sekolah,T1,Luring,-,4,2,3,1,Belum terkonfirmasi
+I013,A03,Admin grup daring,T1,Luring,-,4,2,3,1,Belum terkonfirmasi
+I013,A05,Guru kajian,T1,Daring,Instagram,2,2,4,1,Belum terkonfirmasi
+I013,A06,Guru kajian,T1,Luring,-,5,5,5,0,Terkonfirmasi
+I013,A07,Pendamping (lapas),T1,Luring,-,4,2,5,1,Belum pasti
+I013,A08,Teman grup daring,T1,Luring,-,4,2,5,1,Belum pasti
+I013,A11,Keluarga inti,T1,Luring,-,5,3,3,1,Terkonfirmasi
+I013,A12,Guru kajian,T1,Luring,-,5,4,5,0,Belum terkonfirmasi
+I013,A01,Guru kajian,T2,Daring,Facebook,2,5,3,0,Terkonfirmasi
+I013,A04,Teman grup daring,T2,Luring,-,4,5,2,0,Belum terkonfirmasi
+I013,A05,Guru kajian,T2,Daring,Instagram,5,3,4,0,Terkonfirmasi
+I013,A06,Guru kajian,T2,Daring,Facebook,5,2,5,0,Belum terkonfirmasi
+I013,A07,Pendamping (lapas),T2,Luring,-,3,4,3,0,Terkonfirmasi
+I013,A08,Teman grup daring,T2,Luring,-,4,2,2,0,Terkonfirmasi
+I013,A10,Admin grup daring,T2,Daring,Twitter,4,2,4,0,Terkonfirmasi
+I013,A11,Keluarga inti,T2,Luring,-,3,5,4,0,Belum terkonfirmasi
+I013,A12,Guru kajian,T2,Daring,Facebook,2,5,4,1,Terkonfirmasi
+I013,A02,Teman sekolah,T3,Luring,-,2,5,5,1,Terkonfirmasi
+I013,A03,Admin grup daring,T3,Luring,-,4,2,4,1,Terkonfirmasi
+I013,A04,Teman grup daring,T3,Luring,-,4,3,4,1,Terkonfirmasi
+I013,A05,Guru kajian,T3,Luring,-,3,2,4,1,Terkonfirmasi
+I013,A07,Pendamping (lapas),T3,Luring,-,2,4,4,1,Belum terkonfirmasi
+I013,A08,Teman grup daring,T3,Daring + luring,Twitter,2,2,2,1,Belum pasti
+I013,A09,Admin grup daring,T3,Luring,-,5,2,2,1,Belum terkonfirmasi
+I013,A10,Admin grup daring,T3,Luring,-,3,4,5,1,Belum terkonfirmasi
+I013,A12,Guru kajian,T3,Luring,-,3,4,2,1,Terkonfirmasi
+I014,A01,Admin grup daring,T1,Luring,-,2,5,5,1,Terkonfirmasi
+I014,A02,Teman grup daring,T1,Luring,-,4,2,5,0,Terkonfirmasi
+I014,A03,Pendamping (lapas),T1,Luring,-,2,5,2,1,Belum terkonfirmasi
+I014,A04,Keluarga inti,T1,Luring,-,3,2,3,1,Terkonfirmasi
+I014,A05,Rekan kerja,T1,Luring,-,5,2,3,1,Terkonfirmasi
+I014,A06,Rekan kerja,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I014,A07,Teman sekolah,T1,Luring,-,5,2,4,0,Terkonfirmasi
+I014,A11,Guru kajian,T1,Luring,-,2,3,3,0,Terkonfirmasi
+I014,A12,Rekan kerja,T1,Luring,-,3,3,4,1,Belum terkonfirmasi
+I014,A02,Teman grup daring,T2,Daring + luring,Twitter,2,5,3,0,Terkonfirmasi
+I014,A03,Pendamping (lapas),T2,Luring,-,3,2,3,0,Terkonfirmasi
+I014,A05,Rekan kerja,T2,Daring + luring,Facebook,5,2,4,1,Belum terkonfirmasi
+I014,A06,Rekan kerja,T2,Luring,-,3,2,4,1,Belum terkonfirmasi
+I014,A07,Teman sekolah,T2,Daring,Twitter,2,4,3,0,Terkonfirmasi
+I014,A08,Rekan kerja,T2,Daring,Twitter,4,2,3,1,Terkonfirmasi
+I014,A09,Guru kajian,T2,Luring,-,4,2,2,1,Belum terkonfirmasi
+I014,A10,Guru kajian,T2,Luring,-,3,4,5,1,Belum pasti
+I014,A12,Rekan kerja,T2,Daring + luring,Twitter,4,4,2,0,Belum pasti
+I014,A03,Pendamping (lapas),T3,Luring,-,4,5,4,1,Belum terkonfirmasi
+I014,A07,Teman sekolah,T3,Luring,-,4,4,5,1,Belum pasti
+I014,A08,Rekan kerja,T3,Daring + luring,Twitter,5,2,4,1,Belum pasti
+I014,A11,Guru kajian,T3,Daring + luring,Instagram,3,5,2,0,Terkonfirmasi
+I015,A01,Guru kajian,T1,Luring,-,2,4,5,1,Belum terkonfirmasi
+I015,A02,Admin grup daring,T1,Luring,-,5,5,5,1,Terkonfirmasi
+I015,A03,Guru kajian,T1,Luring,-,4,2,5,0,Terkonfirmasi
+I015,A08,Teman grup daring,T1,Luring,-,5,4,2,1,Terkonfirmasi
+I015,A09,Pendamping (lapas),T1,Luring,-,2,4,3,0,Belum terkonfirmasi
+I015,A13,Admin grup daring,T1,Luring,-,4,4,3,1,Terkonfirmasi
+I015,A14,Rekan kerja,T1,Luring,-,4,2,4,1,Terkonfirmasi
+I015,A01,Guru kajian,T2,Daring,Twitter,2,5,5,0,Terkonfirmasi
+I015,A02,Admin grup daring,T2,Daring,Twitter,4,4,3,0,Belum pasti
+I015,A03,Guru kajian,T2,Daring + luring,Instagram,5,4,2,1,Belum terkonfirmasi
+I015,A04,Pendamping (lapas),T2,Luring,-,4,5,4,1,Terkonfirmasi
+I015,A05,Guru kajian,T2,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I015,A06,Teman grup daring,T2,Daring + luring,Instagram,4,5,3,1,Belum terkonfirmasi
+I015,A07,Rekan kerja,T2,Daring + luring,Instagram,2,5,3,0,Terkonfirmasi
+I015,A09,Pendamping (lapas),T2,Daring + luring,Instagram,3,5,4,1,Belum terkonfirmasi
+I015,A10,Teman sekolah,T2,Daring + luring,Instagram,5,5,4,0,Belum terkonfirmasi
+I015,A11,Guru kajian,T2,Luring,-,2,2,3,0,Belum pasti
+I015,A12,Guru kajian,T2,Daring,Instagram,5,5,5,1,Belum terkonfirmasi
+I015,A13,Admin grup daring,T2,Daring,Facebook,4,5,3,0,Terkonfirmasi
+I015,A02,Admin grup daring,T3,Luring,-,5,5,2,1,Belum terkonfirmasi
+I015,A04,Pendamping (lapas),T3,Daring,Instagram,4,5,2,1,Terkonfirmasi
+I015,A05,Guru kajian,T3,Daring,Instagram,4,5,2,0,Belum terkonfirmasi
+I015,A06,Teman grup daring,T3,Luring,-,4,4,3,0,Belum pasti
+I015,A07,Rekan kerja,T3,Luring,-,3,4,2,0,Belum pasti
+I015,A08,Teman grup daring,T3,Luring,-,4,5,2,0,Belum terkonfirmasi
+I015,A09,Pendamping (lapas),T3,Luring,-,5,5,5,1,Terkonfirmasi
+I015,A10,Teman sekolah,T3,Daring,Facebook,3,2,4,1,Terkonfirmasi
+I015,A11,Guru kajian,T3,Luring,-,3,2,4,1,Belum pasti
+I015,A13,Admin grup daring,T3,Luring,-,3,3,3,1,Terkonfirmasi
+I015,A14,Rekan kerja,T3,Luring,-,5,5,5,0,Belum terkonfirmasi
+I016,A02,Pendamping (lapas),T1,Daring,Instagram,2,3,5,0,Terkonfirmasi
+I016,A03,Keluarga inti,T1,Luring,-,2,4,2,0,Terkonfirmasi
+I016,A04,Teman grup daring,T1,Daring + luring,Instagram,2,5,2,1,Terkonfirmasi
+I016,A05,Teman grup daring,T1,Luring,-,3,4,3,0,Terkonfirmasi
+I016,A07,Rekan kerja,T1,Luring,-,2,5,2,0,Belum terkonfirmasi
+I016,A08,Pendamping (lapas),T1,Daring + luring,Twitter,2,2,3,0,Terkonfirmasi
+I016,A09,Admin grup daring,T1,Luring,-,4,4,2,1,Belum pasti
+I016,A10,Guru kajian,T1,Luring,-,3,5,3,0,Belum terkonfirmasi
+I016,A11,Keluarga inti,T1,Daring,Twitter,4,3,3,1,Terkonfirmasi
+I016,A13,Teman sekolah,T1,Luring,-,2,2,3,1,Belum pasti
+I016,A02,Pendamping (lapas),T2,Daring,Twitter,4,2,4,1,Belum terkonfirmasi
+I016,A03,Keluarga inti,T2,Daring,Instagram,3,4,2,1,Belum pasti
+I016,A04,Teman grup daring,T2,Luring,-,5,3,4,1,Terkonfirmasi
+I016,A05,Teman grup daring,T2,Daring + luring,Instagram,3,5,4,1,Belum terkonfirmasi
+I016,A06,Guru kajian,T2,Daring,Facebook,2,4,2,1,Belum terkonfirmasi
+I016,A09,Admin grup daring,T2,Luring,-,2,5,3,1,Belum terkonfirmasi
+I016,A10,Guru kajian,T2,Daring,Facebook,3,2,4,1,Belum pasti
+I016,A11,Keluarga inti,T2,Daring,Facebook,4,3,5,1,Belum pasti
+I016,A12,Teman sekolah,T2,Daring,Instagram,4,5,4,1,Belum terkonfirmasi
+I016,A13,Teman sekolah,T2,Luring,-,3,5,2,1,Terkonfirmasi
+I016,A01,Rekan kerja,T3,Luring,-,5,5,4,1,Belum terkonfirmasi
+I016,A03,Keluarga inti,T3,Luring,-,2,5,3,1,Terkonfirmasi
+I016,A05,Teman grup daring,T3,Daring,Twitter,3,2,4,1,Belum pasti
+I016,A06,Guru kajian,T3,Daring,Twitter,5,4,4,0,Terkonfirmasi
+I016,A08,Pendamping (lapas),T3,Daring,Twitter,3,5,3,0,Terkonfirmasi
+I016,A09,Admin grup daring,T3,Luring,-,5,3,2,1,Belum pasti
+I016,A10,Guru kajian,T3,Daring,Instagram,4,5,2,1,Terkonfirmasi
+I016,A11,Keluarga inti,T3,Daring,Facebook,4,3,2,0,Belum terkonfirmasi
+I016,A12,Teman sekolah,T3,Daring + luring,Twitter,5,4,4,1,Belum pasti
+I016,A13,Teman sekolah,T3,Luring,-,5,2,2,0,Terkonfirmasi
+I017,A02,Guru kajian,T1,Luring,-,5,5,2,1,Terkonfirmasi
+I017,A04,Rekan kerja,T1,Luring,-,3,4,2,1,Terkonfirmasi
+I017,A06,Pendamping (lapas),T1,Luring,-,3,4,2,1,Terkonfirmasi
+I017,A07,Teman sekolah,T1,Luring,-,5,3,5,1,Belum pasti
+I017,A08,Keluarga inti,T1,Luring,-,3,5,4,0,Terkonfirmasi
+I017,A09,Teman grup daring,T1,Luring,-,4,3,4,1,Belum terkonfirmasi
+I017,A10,Keluarga inti,T1,Luring,-,4,4,3,1,Belum pasti
+I017,A01,Keluarga inti,T2,Luring,-,4,3,4,1,Terkonfirmasi
+I017,A02,Guru kajian,T2,Daring + luring,Twitter,2,5,4,1,Terkonfirmasi
+I017,A03,Guru kajian,T2,Luring,-,3,3,5,1,Terkonfirmasi
+I017,A04,Rekan kerja,T2,Luring,-,5,3,3,0,Belum terkonfirmasi
+I017,A05,Pendamping (lapas),T2,Luring,-,2,4,5,1,Terkonfirmasi
+I017,A06,Pendamping (lapas),T2,Luring,-,3,2,2,1,Terkonfirmasi
+I017,A07,Teman sekolah,T2,Luring,-,4,2,2,1,Belum terkonfirmasi
+I017,A08,Keluarga inti,T2,Daring,Facebook,2,3,4,0,Belum pasti
+I017,A09,Teman grup daring,T2,Luring,-,3,5,2,0,Belum pasti
+I017,A01,Keluarga inti,T3,Luring,-,2,2,2,1,Belum pasti
+I017,A03,Guru kajian,T3,Luring,-,2,2,4,0,Terkonfirmasi
+I017,A04,Rekan kerja,T3,Luring,-,3,5,4,1,Belum terkonfirmasi
+I017,A05,Pendamping (lapas),T3,Daring,Instagram,2,2,4,1,Terkonfirmasi
+I017,A06,Pendamping (lapas),T3,Luring,-,4,4,2,1,Terkonfirmasi
+I017,A08,Keluarga inti,T3,Daring,Instagram,2,3,2,0,Terkonfirmasi
+I017,A09,Teman grup daring,T3,Luring,-,2,3,2,0,Terkonfirmasi
+I017,A10,Keluarga inti,T3,Luring,-,5,4,4,0,Belum terkonfirmasi
+I018,A02,Pendamping (lapas),T1,Daring + luring,Twitter,4,2,3,0,Belum pasti
+I018,A03,Teman sekolah,T1,Luring,-,2,4,3,1,Belum terkonfirmasi
+I018,A04,Teman sekolah,T1,Daring,Instagram,3,3,4,1,Belum pasti
+I018,A05,Guru kajian,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I018,A07,Guru kajian,T1,Luring,-,3,5,5,1,Belum terkonfirmasi
+I018,A08,Pendamping (lapas),T1,Luring,-,2,5,4,0,Belum pasti
+I018,A09,Pendamping (lapas),T1,Daring + luring,Instagram,3,3,3,0,Belum terkonfirmasi
+I018,A10,Admin grup daring,T1,Luring,-,5,4,3,0,Terkonfirmasi
+I018,A11,Rekan kerja,T1,Luring,-,5,3,5,0,Terkonfirmasi
+I018,A02,Pendamping (lapas),T2,Luring,-,5,3,2,0,Belum pasti
+I018,A03,Teman sekolah,T2,Daring + luring,Facebook,3,5,5,1,Belum pasti
+I018,A04,Teman sekolah,T2,Luring,-,3,4,4,0,Belum terkonfirmasi
+I018,A06,Pendamping (lapas),T2,Luring,-,4,5,2,0,Belum terkonfirmasi
+I018,A08,Pendamping (lapas),T2,Daring + luring,Facebook,2,2,2,0,Terkonfirmasi
+I018,A10,Admin grup daring,T2,Luring,-,5,2,4,0,Terkonfirmasi
+I018,A11,Rekan kerja,T2,Daring,Twitter,5,3,3,1,Belum terkonfirmasi
+I018,A02,Pendamping (lapas),T3,Luring,-,3,4,2,0,Belum pasti
+I018,A05,Guru kajian,T3,Daring,Twitter,4,4,5,1,Belum terkonfirmasi
+I018,A06,Pendamping (lapas),T3,Daring + luring,Twitter,3,5,5,0,Belum pasti
+I018,A07,Guru kajian,T3,Luring,-,3,2,3,1,Belum terkonfirmasi
+I018,A08,Pendamping (lapas),T3,Luring,-,2,4,2,1,Terkonfirmasi
+I018,A09,Pendamping (lapas),T3,Daring,Instagram,2,2,5,1,Terkonfirmasi
+I018,A10,Admin grup daring,T3,Luring,-,5,4,5,0,Terkonfirmasi
+I018,A11,Rekan kerja,T3,Luring,-,2,3,2,1,Terkonfirmasi
+I019,A01,Teman sekolah,T1,Luring,-,2,2,4,1,Belum pasti
+I019,A03,Teman grup daring,T1,Luring,-,5,2,4,1,Terkonfirmasi
+I019,A04,Keluarga inti,T1,Luring,-,3,2,3,1,Belum terkonfirmasi
+I019,A05,Keluarga inti,T1,Luring,-,5,2,5,0,Belum pasti
+I019,A06,Guru kajian,T1,Luring,-,4,3,3,1,Belum pasti
+I019,A07,Admin grup daring,T1,Luring,-,2,3,3,0,Belum pasti
+I019,A08,Rekan kerja,T1,Luring,-,4,5,2,1,Belum pasti
+I019,A09,Keluarga inti,T1,Luring,-,5,5,4,0,Belum pasti
+I019,A10,Admin grup daring,T1,Luring,-,2,2,3,0,Belum terkonfirmasi
+I019,A11,Teman grup daring,T1,Luring,-,4,2,5,1,Belum terkonfirmasi
+I019,A12,Keluarga inti,T1,Luring,-,3,3,5,1,Terkonfirmasi
+I019,A01,Teman sekolah,T2,Daring,Instagram,2,5,2,0,Terkonfirmasi
+I019,A02,Rekan kerja,T2,Luring,-,4,2,2,1,Terkonfirmasi
+I019,A03,Teman grup daring,T2,Luring,-,5,4,3,1,Terkonfirmasi
+I019,A04,Keluarga inti,T2,Daring,Instagram,5,4,3,0,Belum pasti
+I019,A05,Keluarga inti,T2,Daring,Twitter,5,3,2,1,Terkonfirmasi
+I019,A06,Guru kajian,T2,Luring,-,5,5,4,1,Terkonfirmasi
+I019,A07,Admin grup daring,T2,Luring,-,2,4,4,1,Terkonfirmasi
+I019,A08,Rekan kerja,T2,Daring,Twitter,3,2,2,0,Terkonfirmasi
+I019,A11,Teman grup daring,T2,Daring,Twitter,3,5,3,1,Terkonfirmasi
+I019,A12,Keluarga inti,T2,Luring,-,3,3,3,1,Terkonfirmasi
+I019,A05,Keluarga inti,T3,Luring,-,5,4,3,1,Terkonfirmasi
+I019,A07,Admin grup daring,T3,Luring,-,5,2,2,1,Terkonfirmasi
+I019,A08,Rekan kerja,T3,Luring,-,2,4,4,0,Terkonfirmasi
+I019,A09,Keluarga inti,T3,Luring,-,4,5,3,0,Belum terkonfirmasi
+I019,A10,Admin grup daring,T3,Daring + luring,Instagram,3,4,4,1,Belum terkonfirmasi
+I019,A12,Keluarga inti,T3,Luring,-,5,5,5,0,Belum terkonfirmasi
+I019,A13,Teman sekolah,T3,Luring,-,5,5,5,0,Terkonfirmasi
+I020,A01,Teman grup daring,T1,Luring,-,2,5,3,1,Terkonfirmasi
+I020,A02,Teman sekolah,T1,Luring,-,5,4,3,1,Terkonfirmasi
+I020,A04,Pendamping (lapas),T1,Luring,-,5,4,2,0,Terkonfirmasi
+I020,A05,Guru kajian,T1,Luring,-,5,5,2,1,Terkonfirmasi
+I020,A06,Pendamping (lapas),T1,Luring,-,3,2,5,0,Belum terkonfirmasi
+I020,A08,Rekan kerja,T1,Luring,-,4,4,4,1,Terkonfirmasi
+I020,A09,Teman sekolah,T1,Daring,Instagram,2,4,2,0,Belum pasti
+I020,A10,Keluarga inti,T1,Luring,-,4,4,2,1,Terkonfirmasi
+I020,A11,Teman grup daring,T1,Luring,-,4,4,3,0,Terkonfirmasi
+I020,A12,Teman sekolah,T1,Luring,-,2,5,5,0,Terkonfirmasi
+I020,A01,Teman grup daring,T2,Luring,-,2,4,4,1,Terkonfirmasi
+I020,A02,Teman sekolah,T2,Daring,Twitter,4,3,2,1,Terkonfirmasi
+I020,A04,Pendamping (lapas),T2,Daring + luring,Facebook,3,2,5,1,Belum pasti
+I020,A05,Guru kajian,T2,Luring,-,3,4,2,1,Belum pasti
+I020,A06,Pendamping (lapas),T2,Daring,Instagram,5,2,5,1,Terkonfirmasi
+I020,A07,Teman sekolah,T2,Daring,Twitter,2,2,3,1,Terkonfirmasi
+I020,A08,Rekan kerja,T2,Daring,Facebook,3,2,5,1,Terkonfirmasi
+I020,A11,Teman grup daring,T2,Luring,-,3,2,5,1,Belum pasti
+I020,A12,Teman sekolah,T2,Luring,-,3,5,5,1,Belum pasti
+I020,A13,Teman sekolah,T2,Luring,-,3,5,3,1,Terkonfirmasi
+I020,A03,Guru kajian,T3,Daring + luring,Instagram,3,5,5,1,Terkonfirmasi
+I020,A04,Pendamping (lapas),T3,Daring + luring,Instagram,3,5,2,0,Terkonfirmasi
+I020,A05,Guru kajian,T3,Daring,Facebook,2,4,4,1,Terkonfirmasi
+I020,A07,Teman sekolah,T3,Daring,Twitter,5,3,2,1,Terkonfirmasi
+I020,A09,Teman sekolah,T3,Luring,-,2,4,2,1,Terkonfirmasi
+I020,A10,Keluarga inti,T3,Daring,Twitter,2,3,4,1,Belum terkonfirmasi
+I020,A11,Teman grup daring,T3,Luring,-,4,4,5,0,Terkonfirmasi
+I020,A12,Teman sekolah,T3,Luring,-,5,5,2,0,Terkonfirmasi
+I020,A13,Teman sekolah,T3,Luring,-,2,2,4,0,Belum terkonfirmasi
+I021,A01,Teman sekolah,T1,Daring,Instagram,4,2,2,0,Belum terkonfirmasi
+I021,A02,Teman grup daring,T1,Daring + luring,Instagram,5,5,4,0,Terkonfirmasi
+I021,A04,Keluarga inti,T1,Luring,-,3,4,3,1,Belum terkonfirmasi
+I021,A05,Admin grup daring,T1,Luring,-,2,2,2,0,Terkonfirmasi
+I021,A06,Guru kajian,T1,Luring,-,4,2,4,0,Terkonfirmasi
+I021,A07,Teman sekolah,T1,Luring,-,4,2,5,1,Belum pasti
+I021,A08,Guru kajian,T1,Luring,-,2,5,3,1,Terkonfirmasi
+I021,A09,Teman grup daring,T1,Luring,-,5,4,2,0,Terkonfirmasi
+I021,A10,Pendamping (lapas),T1,Luring,-,3,5,2,0,Belum pasti
+I021,A11,Keluarga inti,T1,Luring,-,3,5,5,1,Terkonfirmasi
+I021,A01,Teman sekolah,T2,Daring,Facebook,4,2,2,1,Terkonfirmasi
+I021,A02,Teman grup daring,T2,Daring,Twitter,2,5,4,1,Belum pasti
+I021,A03,Rekan kerja,T2,Luring,-,5,4,4,1,Belum terkonfirmasi
+I021,A04,Keluarga inti,T2,Daring,Twitter,2,2,3,0,Belum pasti
+I021,A05,Admin grup daring,T2,Luring,-,2,5,4,0,Terkonfirmasi
+I021,A06,Guru kajian,T2,Luring,-,3,2,2,0,Terkonfirmasi
+I021,A07,Teman sekolah,T2,Daring,Instagram,2,3,5,0,Belum terkonfirmasi
+I021,A08,Guru kajian,T2,Daring,Twitter,2,2,4,0,Belum pasti
+I021,A09,Teman grup daring,T2,Luring,-,2,2,3,0,Belum terkonfirmasi
+I021,A10,Pendamping (lapas),T2,Daring,Facebook,5,5,5,0,Belum pasti
+I021,A11,Keluarga inti,T2,Daring,Facebook,4,3,3,0,Belum pasti
+I021,A01,Teman sekolah,T3,Daring,Instagram,2,5,2,1,Belum pasti
+I021,A02,Teman grup daring,T3,Luring,-,3,2,4,1,Belum pasti
+I021,A03,Rekan kerja,T3,Luring,-,5,3,2,1,Belum terkonfirmasi
+I021,A04,Keluarga inti,T3,Daring + luring,Twitter,2,5,3,0,Terkonfirmasi
+I021,A06,Guru kajian,T3,Luring,-,4,5,3,1,Terkonfirmasi
+I021,A07,Teman sekolah,T3,Luring,-,5,2,2,0,Terkonfirmasi
+I021,A09,Teman grup daring,T3,Luring,-,5,5,5,0,Terkonfirmasi
+I021,A10,Pendamping (lapas),T3,Luring,-,2,4,4,1,Belum pasti
+I021,A11,Keluarga inti,T3,Daring,Instagram,4,3,4,0,Belum terkonfirmasi
+I021,A12,Guru kajian,T3,Daring,Facebook,5,5,3,0,Terkonfirmasi
+I022,A01,Rekan kerja,T1,Luring,-,2,2,4,0,Terkonfirmasi
+I022,A02,Keluarga inti,T1,Luring,-,4,5,2,1,Terkonfirmasi
+I022,A03,Keluarga inti,T1,Luring,-,2,4,2,0,Belum pasti
+I022,A04,Guru kajian,T1,Luring,-,2,5,4,1,Terkonfirmasi
+I022,A05,Rekan kerja,T1,Luring,-,3,4,5,0,Terkonfirmasi
+I022,A06,Keluarga inti,T1,Luring,-,3,2,5,1,Belum terkonfirmasi
+I022,A07,Keluarga inti,T1,Luring,-,3,5,2,0,Belum pasti
+I022,A08,Guru kajian,T1,Daring,Twitter,2,5,3,1,Belum pasti
+I022,A09,Pendamping (lapas),T1,Luring,-,2,5,4,1,Belum pasti
+I022,A01,Rekan kerja,T2,Daring + luring,Instagram,2,5,3,1,Terkonfirmasi
+I022,A02,Keluarga inti,T2,Daring,Facebook,5,5,5,0,Terkonfirmasi
+I022,A03,Keluarga inti,T2,Luring,-,5,3,2,1,Terkonfirmasi
+I022,A04,Guru kajian,T2,Daring + luring,Instagram,4,4,4,0,Belum terkonfirmasi
+I022,A08,Guru kajian,T2,Daring,Facebook,2,2,2,0,Belum terkonfirmasi
+I022,A02,Keluarga inti,T3,Daring + luring,Instagram,2,2,3,1,Belum pasti
+I022,A03,Keluarga inti,T3,Luring,-,3,4,5,0,Terkonfirmasi
+I022,A04,Guru kajian,T3,Luring,-,3,2,4,1,Belum pasti
+I022,A05,Rekan kerja,T3,Luring,-,5,5,5,0,Terkonfirmasi
+I022,A06,Keluarga inti,T3,Luring,-,3,5,4,0,Belum terkonfirmasi
+I022,A07,Keluarga inti,T3,Daring,Instagram,4,3,2,0,Belum pasti
+I022,A09,Pendamping (lapas),T3,Luring,-,5,5,3,1,Belum pasti
+I023,A01,Teman sekolah,T1,Luring,-,2,3,3,1,Belum terkonfirmasi
+I023,A02,Teman sekolah,T1,Luring,-,4,2,4,1,Belum pasti
+I023,A03,Teman sekolah,T1,Luring,-,3,4,2,1,Terkonfirmasi
+I023,A06,Teman sekolah,T1,Luring,-,5,4,5,1,Terkonfirmasi
+I023,A07,Admin grup daring,T1,Luring,-,3,4,2,0,Belum terkonfirmasi
+I023,A08,Admin grup daring,T1,Daring + luring,Facebook,5,4,3,0,Terkonfirmasi
+I023,A09,Admin grup daring,T1,Daring + luring,Twitter,2,5,2,1,Belum terkonfirmasi
+I023,A10,Rekan kerja,T1,Luring,-,3,2,2,0,Belum pasti
+I023,A11,Admin grup daring,T1,Luring,-,3,2,5,1,Belum terkonfirmasi
+I023,A12,Keluarga inti,T1,Luring,-,2,5,3,0,Belum terkonfirmasi
+I023,A02,Teman sekolah,T2,Daring,Facebook,2,3,4,0,Terkonfirmasi
+I023,A03,Teman sekolah,T2,Luring,-,5,2,5,0,Belum pasti
+I023,A05,Admin grup daring,T2,Luring,-,3,4,2,0,Belum terkonfirmasi
+I023,A06,Teman sekolah,T2,Luring,-,5,3,3,1,Belum pasti
+I023,A07,Admin grup daring,T2,Daring,Twitter,5,4,4,0,Terkonfirmasi
+I023,A08,Admin grup daring,T2,Luring,-,4,4,5,1,Belum pasti
+I023,A10,Rekan kerja,T2,Luring,-,2,2,2,1,Belum terkonfirmasi
+I023,A12,Keluarga inti,T2,Luring,-,4,2,4,0,Terkonfirmasi
+I023,A01,Teman sekolah,T3,Daring,Facebook,5,4,3,0,Belum pasti
+I023,A02,Teman sekolah,T3,Luring,-,5,2,5,1,Terkonfirmasi
+I023,A03,Teman sekolah,T3,Luring,-,3,2,5,1,Terkonfirmasi
+I023,A04,Teman grup daring,T3,Luring,-,3,4,2,0,Terkonfirmasi
+I023,A05,Admin grup daring,T3,Luring,-,3,3,3,0,Belum pasti
+I023,A06,Teman sekolah,T3,Luring,-,5,5,3,0,Belum terkonfirmasi
+I023,A08,Admin grup daring,T3,Luring,-,5,5,5,1,Belum pasti
+I023,A10,Rekan kerja,T3,Luring,-,5,5,3,0,Terkonfirmasi
+I023,A11,Admin grup daring,T3,Luring,-,3,2,3,1,Terkonfirmasi
+I023,A12,Keluarga inti,T3,Luring,-,4,3,5,1,Terkonfirmasi
+I024,A01,Guru kajian,T1,Luring,-,5,2,5,1,Terkonfirmasi
+I024,A02,Admin grup daring,T1,Daring + luring,Facebook,2,4,3,1,Belum terkonfirmasi
+I024,A04,Pendamping (lapas),T1,Daring + luring,Instagram,2,4,4,0,Belum terkonfirmasi
+I024,A05,Pendamping (lapas),T1,Luring,-,4,5,3,0,Belum terkonfirmasi
+I024,A07,Keluarga inti,T1,Daring,Facebook,5,3,3,0,Terkonfirmasi
+I024,A09,Teman sekolah,T1,Luring,-,3,3,3,1,Terkonfirmasi
+I024,A10,Keluarga inti,T1,Luring,-,4,2,5,1,Terkonfirmasi
+I024,A11,Admin grup daring,T1,Luring,-,5,5,4,0,Belum terkonfirmasi
+I024,A01,Guru kajian,T2,Daring,Instagram,4,5,3,1,Terkonfirmasi
+I024,A02,Admin grup daring,T2,Luring,-,5,2,2,1,Terkonfirmasi
+I024,A03,Teman grup daring,T2,Luring,-,4,4,2,1,Belum terkonfirmasi
+I024,A04,Pendamping (lapas),T2,Daring,Instagram,3,2,2,1,Belum terkonfirmasi
+I024,A05,Pendamping (lapas),T2,Daring,Facebook,5,5,4,1,Belum terkonfirmasi
+I024,A06,Rekan kerja,T2,Daring + luring,Instagram,3,5,3,1,Belum terkonfirmasi
+I024,A09,Teman sekolah,T2,Daring,Instagram,3,3,5,1,Terkonfirmasi
+I024,A10,Keluarga inti,T2,Daring,Facebook,2,4,3,1,Terkonfirmasi
+I024,A11,Admin grup daring,T2,Daring,Instagram,2,5,2,1,Terkonfirmasi
+I024,A03,Teman grup daring,T3,Luring,-,5,5,4,0,Terkonfirmasi
+I024,A04,Pendamping (lapas),T3,Luring,-,4,3,5,0,Terkonfirmasi
+I024,A08,Admin grup daring,T3,Luring,-,2,3,5,0,Terkonfirmasi
+I024,A09,Teman sekolah,T3,Luring,-,4,2,2,1,Belum pasti
+I024,A10,Keluarga inti,T3,Luring,-,4,5,5,0,Belum terkonfirmasi
+I024,A11,Admin grup daring,T3,Daring,Facebook,4,2,4,1,Terkonfirmasi
+I025,A02,Pendamping (lapas),T1,Luring,-,5,2,5,1,Terkonfirmasi
+I025,A03,Teman grup daring,T1,Luring,-,4,3,4,0,Terkonfirmasi
+I025,A04,Admin grup daring,T1,Luring,-,2,4,3,0,Belum terkonfirmasi
+I025,A06,Keluarga inti,T1,Luring,-,5,2,2,1,Terkonfirmasi
+I025,A08,Guru kajian,T1,Luring,-,5,3,5,0,Belum pasti
+I025,A09,Teman grup daring,T1,Luring,-,2,5,4,1,Belum pasti
+I025,A11,Rekan kerja,T1,Luring,-,5,4,4,1,Terkonfirmasi
+I025,A01,Rekan kerja,T2,Daring,Instagram,2,2,2,1,Terkonfirmasi
+I025,A03,Teman grup daring,T2,Daring,Instagram,2,2,3,0,Belum terkonfirmasi
+I025,A06,Keluarga inti,T2,Luring,-,5,5,2,1,Belum terkonfirmasi
+I025,A07,Admin grup daring,T2,Daring,Instagram,5,2,4,0,Belum pasti
+I025,A08,Guru kajian,T2,Luring,-,2,5,2,0,Terkonfirmasi
+I025,A09,Teman grup daring,T2,Luring,-,4,3,3,1,Belum terkonfirmasi
+I025,A10,Rekan kerja,T2,Daring,Twitter,2,2,2,0,Terkonfirmasi
+I025,A12,Rekan kerja,T2,Luring,-,3,5,5,1,Terkonfirmasi
+I025,A14,Teman grup daring,T2,Luring,-,4,3,5,0,Terkonfirmasi
+I025,A15,Pendamping (lapas),T2,Daring,Facebook,4,2,3,0,Belum terkonfirmasi
+I025,A01,Rekan kerja,T3,Daring,Instagram,3,4,4,1,Belum pasti
+I025,A03,Teman grup daring,T3,Luring,-,5,5,2,0,Terkonfirmasi
+I025,A04,Admin grup daring,T3,Luring,-,3,4,4,0,Terkonfirmasi
+I025,A05,Guru kajian,T3,Daring,Facebook,5,2,3,0,Belum terkonfirmasi
+I025,A06,Keluarga inti,T3,Daring,Instagram,2,5,5,1,Belum terkonfirmasi
+I025,A07,Admin grup daring,T3,Luring,-,5,3,3,1,Belum terkonfirmasi
+I025,A08,Guru kajian,T3,Luring,-,4,2,3,0,Belum terkonfirmasi
+I025,A10,Rekan kerja,T3,Luring,-,4,5,4,0,Belum pasti
+I025,A11,Rekan kerja,T3,Luring,-,5,3,5,0,Belum pasti
+I025,A12,Rekan kerja,T3,Luring,-,4,2,3,0,Terkonfirmasi
+I025,A13,Rekan kerja,T3,Luring,-,3,5,2,1,Belum pasti
+I025,A14,Teman grup daring,T3,Luring,-,4,4,3,0,Belum pasti
+I025,A15,Pendamping (lapas),T3,Luring,-,2,2,4,0,Belum pasti
+I026,A02,Keluarga inti,T1,Luring,-,3,3,2,1,Belum pasti
+I026,A03,Teman sekolah,T1,Luring,-,5,5,2,0,Terkonfirmasi
+I026,A05,Teman grup daring,T1,Luring,-,2,4,2,0,Belum pasti
+I026,A06,Admin grup daring,T1,Daring,Facebook,3,5,5,1,Belum terkonfirmasi
+I026,A07,Pendamping (lapas),T1,Luring,-,4,3,3,0,Terkonfirmasi
+I026,A08,Admin grup daring,T1,Luring,-,3,5,4,1,Terkonfirmasi
+I026,A09,Keluarga inti,T1,Daring,Facebook,5,5,4,0,Terkonfirmasi
+I026,A01,Rekan kerja,T2,Luring,-,4,5,2,0,Terkonfirmasi
+I026,A02,Keluarga inti,T2,Daring + luring,Instagram,5,3,3,1,Terkonfirmasi
+I026,A03,Teman sekolah,T2,Daring + luring,Facebook,4,5,5,1,Terkonfirmasi
+I026,A04,Keluarga inti,T2,Luring,-,5,3,4,0,Belum terkonfirmasi
+I026,A05,Teman grup daring,T2,Daring,Facebook,2,5,2,1,Belum terkonfirmasi
+I026,A07,Pendamping (lapas),T2,Luring,-,2,4,2,0,Terkonfirmasi
+I026,A08,Admin grup daring,T2,Daring + luring,Twitter,5,4,2,1,Terkonfirmasi
+I026,A09,Keluarga inti,T2,Luring,-,3,3,4,1,Terkonfirmasi
+I026,A01,Rekan kerja,T3,Luring,-,5,4,2,0,Belum terkonfirmasi
+I026,A03,Teman sekolah,T3,Luring,-,3,4,4,0,Belum pasti
+I026,A05,Teman grup daring,T3,Luring,-,5,4,5,1,Terkonfirmasi
+I026,A06,Admin grup daring,T3,Luring,-,4,2,4,0,Belum terkonfirmasi
+I026,A07,Pendamping (lapas),T3,Luring,-,5,3,4,0,Terkonfirmasi
+I026,A10,Admin grup daring,T3,Daring,Facebook,3,5,5,0,Belum terkonfirmasi
+I027,A02,Guru kajian,T1,Luring,-,5,5,2,1,Belum terkonfirmasi
+I027,A03,Pendamping (lapas),T1,Luring,-,3,3,5,0,Belum pasti
+I027,A04,Teman sekolah,T1,Luring,-,4,4,5,0,Terkonfirmasi
+I027,A05,Teman grup daring,T1,Luring,-,5,5,2,0,Belum pasti
+I027,A08,Teman grup daring,T1,Luring,-,2,4,2,1,Terkonfirmasi
+I027,A09,Admin grup daring,T1,Luring,-,4,4,3,0,Terkonfirmasi
+I027,A10,Teman sekolah,T1,Luring,-,3,4,3,0,Belum terkonfirmasi
+I027,A11,Guru kajian,T1,Luring,-,2,2,2,0,Belum pasti
+I027,A02,Guru kajian,T2,Daring,Facebook,2,2,3,1,Belum pasti
+I027,A04,Teman sekolah,T2,Luring,-,5,2,4,0,Belum terkonfirmasi
+I027,A05,Teman grup daring,T2,Daring + luring,Facebook,2,3,5,0,Belum terkonfirmasi
+I027,A07,Admin grup daring,T2,Daring,Facebook,4,3,4,0,Belum terkonfirmasi
+I027,A08,Teman grup daring,T2,Luring,-,2,3,2,0,Terkonfirmasi
+I027,A10,Teman sekolah,T2,Luring,-,2,5,4,1,Belum terkonfirmasi
+I027,A11,Guru kajian,T2,Luring,-,5,4,3,0,Terkonfirmasi
+I027,A01,Teman sekolah,T3,Daring,Twitter,5,4,3,1,Terkonfirmasi
+I027,A02,Guru kajian,T3,Luring,-,2,5,5,0,Belum terkonfirmasi
+I027,A03,Pendamping (lapas),T3,Luring,-,2,3,2,0,Belum terkonfirmasi
+I027,A04,Teman sekolah,T3,Luring,-,3,2,5,0,Terkonfirmasi
+I027,A05,Teman grup daring,T3,Luring,-,3,4,5,0,Terkonfirmasi
+I027,A07,Admin grup daring,T3,Luring,-,4,4,2,1,Terkonfirmasi
+I027,A10,Teman sekolah,T3,Luring,-,2,5,4,1,Terkonfirmasi
+I027,A11,Guru kajian,T3,Luring,-,5,5,2,0,Belum pasti
+I028,A01,Guru kajian,T1,Luring,-,4,4,4,1,Terkonfirmasi
+I028,A02,Teman sekolah,T1,Luring,-,2,4,2,1,Terkonfirmasi
+I028,A04,Admin grup daring,T1,Luring,-,2,2,3,0,Terkonfirmasi
+I028,A05,Admin grup daring,T1,Daring,Instagram,2,4,2,1,Terkonfirmasi
+I028,A10,Keluarga inti,T1,Luring,-,4,5,4,1,Belum pasti
+I028,A12,Teman sekolah,T1,Daring,Twitter,5,2,4,1,Terkonfirmasi
+I028,A14,Teman sekolah,T1,Luring,-,2,2,4,1,Belum pasti
+I028,A04,Admin grup daring,T2,Luring,-,5,5,4,0,Terkonfirmasi
+I028,A06,Rekan kerja,T2,Daring + luring,Twitter,3,3,4,0,Belum terkonfirmasi
+I028,A07,Guru kajian,T2,Luring,-,2,2,2,1,Belum pasti
+I028,A11,Pendamping (lapas),T2,Luring,-,4,4,5,1,Belum terkonfirmasi
+I028,A12,Teman sekolah,T2,Daring + luring,Twitter,3,2,3,1,Belum terkonfirmasi
+I028,A13,Rekan kerja,T2,Luring,-,2,4,2,0,Belum terkonfirmasi
+I028,A14,Teman sekolah,T2,Luring,-,3,4,3,0,Belum pasti
+I028,A01,Guru kajian,T3,Luring,-,2,2,5,1,Belum pasti
+I028,A03,Rekan kerja,T3,Daring,Instagram,4,2,5,0,Belum pasti
+I028,A04,Admin grup daring,T3,Daring + luring,Twitter,2,2,4,1,Terkonfirmasi
+I028,A05,Admin grup daring,T3,Luring,-,3,5,5,1,Terkonfirmasi
+I028,A06,Rekan kerja,T3,Daring,Twitter,5,5,5,0,Belum pasti
+I028,A07,Guru kajian,T3,Daring,Facebook,4,5,4,0,Terkonfirmasi
+I028,A08,Rekan kerja,T3,Luring,-,2,2,4,1,Belum terkonfirmasi
+I028,A09,Rekan kerja,T3,Luring,-,3,4,3,0,Belum pasti
+I028,A10,Keluarga inti,T3,Luring,-,5,2,4,0,Belum pasti
+I028,A11,Pendamping (lapas),T3,Luring,-,3,4,4,0,Terkonfirmasi
+I028,A12,Teman sekolah,T3,Daring + luring,Twitter,5,2,4,0,Belum terkonfirmasi
+I028,A13,Rekan kerja,T3,Luring,-,2,5,4,1,Terkonfirmasi
+I028,A14,Teman sekolah,T3,Luring,-,4,2,5,0,Terkonfirmasi
+I029,A01,Admin grup daring,T1,Luring,-,5,3,4,0,Terkonfirmasi
+I029,A03,Admin grup daring,T1,Luring,-,3,3,2,0,Terkonfirmasi
+I029,A04,Guru kajian,T1,Luring,-,5,4,3,0,Terkonfirmasi
+I029,A06,Teman sekolah,T1,Luring,-,3,5,5,1,Belum pasti
+I029,A07,Guru kajian,T1,Daring,Facebook,4,5,2,0,Belum terkonfirmasi
+I029,A08,Guru kajian,T1,Luring,-,4,4,4,0,Terkonfirmasi
+I029,A09,Teman sekolah,T1,Luring,-,4,2,3,0,Terkonfirmasi
+I029,A10,Keluarga inti,T1,Luring,-,3,5,3,1,Belum terkonfirmasi
+I029,A12,Guru kajian,T1,Luring,-,2,4,2,1,Belum terkonfirmasi
+I029,A02,Guru kajian,T2,Luring,-,3,2,3,0,Terkonfirmasi
+I029,A03,Admin grup daring,T2,Daring + luring,Twitter,4,5,4,1,Terkonfirmasi
+I029,A04,Guru kajian,T2,Daring,Instagram,3,4,2,0,Terkonfirmasi
+I029,A05,Teman sekolah,T2,Daring,Instagram,3,4,2,0,Terkonfirmasi
+I029,A06,Teman sekolah,T2,Daring + luring,Instagram,5,2,5,0,Belum terkonfirmasi
+I029,A07,Guru kajian,T2,Daring,Twitter,4,4,5,0,Belum terkonfirmasi
+I029,A10,Keluarga inti,T2,Luring,-,4,2,4,0,Belum pasti
+I029,A11,Teman sekolah,T2,Daring,Twitter,3,4,2,0,Belum pasti
+I029,A12,Guru kajian,T2,Luring,-,3,5,2,0,Belum pasti
+I029,A01,Admin grup daring,T3,Luring,-,3,3,2,0,Belum terkonfirmasi
+I029,A02,Guru kajian,T3,Daring + luring,Twitter,5,4,2,1,Terkonfirmasi
+I029,A03,Admin grup daring,T3,Luring,-,3,2,3,0,Terkonfirmasi
+I029,A05,Teman sekolah,T3,Daring,Twitter,4,2,3,1,Belum pasti
+I029,A06,Teman sekolah,T3,Luring,-,5,4,5,1,Belum pasti
+I029,A07,Guru kajian,T3,Luring,-,4,5,4,1,Belum pasti
+I029,A08,Guru kajian,T3,Luring,-,2,3,4,0,Terkonfirmasi
+I029,A09,Teman sekolah,T3,Luring,-,4,4,4,1,Terkonfirmasi
+I029,A11,Teman sekolah,T3,Daring + luring,Facebook,3,5,2,1,Terkonfirmasi
+I030,A01,Pendamping (lapas),T1,Luring,-,4,3,5,1,Belum terkonfirmasi
+I030,A03,Keluarga inti,T1,Luring,-,4,5,2,0,Terkonfirmasi
+I030,A04,Keluarga inti,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I030,A05,Guru kajian,T1,Luring,-,5,2,4,0,Belum pasti
+I030,A06,Admin grup daring,T1,Luring,-,4,3,3,1,Belum pasti
+I030,A08,Keluarga inti,T1,Daring,Twitter,5,2,4,1,Belum terkonfirmasi
+I030,A09,Admin grup daring,T1,Daring + luring,Instagram,5,2,4,1,Terkonfirmasi
+I030,A10,Teman grup daring,T1,Luring,-,3,4,4,0,Terkonfirmasi
+I030,A12,Teman sekolah,T1,Luring,-,4,2,4,0,Belum pasti
+I030,A13,Teman grup daring,T1,Luring,-,5,4,5,1,Terkonfirmasi
+I030,A01,Pendamping (lapas),T2,Luring,-,4,5,5,1,Terkonfirmasi
+I030,A02,Keluarga inti,T2,Daring,Facebook,4,2,3,1,Belum terkonfirmasi
+I030,A03,Keluarga inti,T2,Daring,Instagram,2,4,5,0,Terkonfirmasi
+I030,A05,Guru kajian,T2,Luring,-,2,2,5,1,Belum pasti
+I030,A06,Admin grup daring,T2,Luring,-,4,4,4,1,Belum terkonfirmasi
+I030,A08,Keluarga inti,T2,Daring + luring,Facebook,3,2,3,0,Terkonfirmasi
+I030,A09,Admin grup daring,T2,Daring + luring,Facebook,3,3,4,0,Terkonfirmasi
+I030,A10,Teman grup daring,T2,Luring,-,3,4,3,0,Terkonfirmasi
+I030,A11,Keluarga inti,T2,Luring,-,4,5,2,0,Terkonfirmasi
+I030,A12,Teman sekolah,T2,Daring + luring,Twitter,4,3,4,1,Belum terkonfirmasi
+I030,A13,Teman grup daring,T2,Luring,-,3,3,4,0,Belum pasti
+I030,A01,Pendamping (lapas),T3,Luring,-,5,5,3,1,Terkonfirmasi
+I030,A07,Keluarga inti,T3,Daring + luring,Facebook,2,3,4,1,Belum terkonfirmasi
+I030,A09,Admin grup daring,T3,Luring,-,3,5,3,0,Belum pasti
+I030,A10,Teman grup daring,T3,Luring,-,5,4,2,1,Terkonfirmasi
+I030,A11,Keluarga inti,T3,Luring,-,5,4,4,1,Terkonfirmasi
+I030,A12,Teman sekolah,T3,Luring,-,3,4,3,0,Belum pasti
+I030,A13,Teman grup daring,T3,Luring,-,3,3,4,1,Terkonfirmasi
+I031,A01,Keluarga inti,T1,Luring,-,4,4,4,0,Terkonfirmasi
+I031,A02,Teman sekolah,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I031,A04,Pendamping (lapas),T1,Daring + luring,Facebook,3,4,3,1,Belum terkonfirmasi
+I031,A09,Pendamping (lapas),T1,Luring,-,2,4,4,0,Belum pasti
+I031,A11,Pendamping (lapas),T1,Luring,-,4,5,5,0,Belum terkonfirmasi
+I031,A12,Rekan kerja,T1,Luring,-,3,4,2,0,Belum terkonfirmasi
+I031,A13,Admin grup daring,T1,Daring,Instagram,2,5,2,1,Belum terkonfirmasi
+I031,A14,Teman sekolah,T1,Daring,Facebook,3,2,5,0,Belum pasti
+I031,A15,Pendamping (lapas),T1,Luring,-,2,4,2,1,Terkonfirmasi
+I031,A03,Teman grup daring,T2,Daring + luring,Instagram,5,5,5,1,Belum pasti
+I031,A04,Pendamping (lapas),T2,Luring,-,3,3,2,1,Terkonfirmasi
+I031,A07,Teman sekolah,T2,Daring,Instagram,5,4,4,1,Terkonfirmasi
+I031,A08,Guru kajian,T2,Luring,-,3,4,2,1,Terkonfirmasi
+I031,A09,Pendamping (lapas),T2,Luring,-,4,2,4,0,Terkonfirmasi
+I031,A10,Keluarga inti,T2,Daring,Twitter,3,4,4,1,Belum terkonfirmasi
+I031,A11,Pendamping (lapas),T2,Daring,Twitter,3,5,3,1,Terkonfirmasi
+I031,A13,Admin grup daring,T2,Daring + luring,Instagram,2,2,5,0,Terkonfirmasi
+I031,A15,Pendamping (lapas),T2,Daring,Facebook,2,2,2,1,Belum terkonfirmasi
+I031,A01,Keluarga inti,T3,Daring + luring,Facebook,5,2,3,0,Belum terkonfirmasi
+I031,A02,Teman sekolah,T3,Daring,Instagram,5,4,3,1,Terkonfirmasi
+I031,A04,Pendamping (lapas),T3,Luring,-,2,4,5,0,Belum pasti
+I031,A05,Teman sekolah,T3,Luring,-,4,2,4,1,Terkonfirmasi
+I031,A07,Teman sekolah,T3,Luring,-,3,2,3,0,Terkonfirmasi
+I031,A09,Pendamping (lapas),T3,Daring,Instagram,2,5,2,0,Terkonfirmasi
+I031,A10,Keluarga inti,T3,Daring,Instagram,5,5,2,1,Terkonfirmasi
+I031,A11,Pendamping (lapas),T3,Daring,Twitter,2,3,3,1,Belum pasti
+I031,A12,Rekan kerja,T3,Daring,Facebook,2,2,3,1,Terkonfirmasi
+I031,A14,Teman sekolah,T3,Luring,-,4,2,2,0,Terkonfirmasi
+I031,A15,Pendamping (lapas),T3,Luring,-,4,3,2,1,Terkonfirmasi
+I032,A01,Admin grup daring,T1,Luring,-,2,2,2,0,Terkonfirmasi
+I032,A04,Keluarga inti,T1,Luring,-,5,5,5,0,Belum terkonfirmasi
+I032,A06,Admin grup daring,T1,Luring,-,3,4,2,0,Belum terkonfirmasi
+I032,A07,Teman grup daring,T1,Luring,-,2,4,4,0,Belum pasti
+I032,A08,Admin grup daring,T1,Luring,-,2,4,5,0,Belum terkonfirmasi
+I032,A09,Admin grup daring,T1,Luring,-,5,3,3,0,Terkonfirmasi
+I032,A10,Teman grup daring,T1,Luring,-,2,3,4,1,Terkonfirmasi
+I032,A11,Rekan kerja,T1,Luring,-,3,3,2,1,Belum terkonfirmasi
+I032,A12,Teman grup daring,T1,Luring,-,4,3,5,1,Belum terkonfirmasi
+I032,A13,Pendamping (lapas),T1,Luring,-,3,2,3,0,Terkonfirmasi
+I032,A14,Rekan kerja,T1,Luring,-,5,5,4,1,Terkonfirmasi
+I032,A01,Admin grup daring,T2,Daring,Facebook,4,5,2,1,Belum terkonfirmasi
+I032,A02,Keluarga inti,T2,Daring + luring,Facebook,5,3,2,1,Terkonfirmasi
+I032,A03,Teman grup daring,T2,Daring,Twitter,3,2,4,1,Belum terkonfirmasi
+I032,A04,Keluarga inti,T2,Daring + luring,Twitter,2,2,2,1,Terkonfirmasi
+I032,A06,Admin grup daring,T2,Daring,Instagram,3,3,3,1,Belum pasti
+I032,A08,Admin grup daring,T2,Daring + luring,Instagram,3,3,2,1,Terkonfirmasi
+I032,A12,Teman grup daring,T2,Luring,-,3,3,5,1,Belum pasti
+I032,A13,Pendamping (lapas),T2,Luring,-,5,2,4,0,Belum pasti
+I032,A14,Rekan kerja,T2,Luring,-,5,2,2,1,Belum terkonfirmasi
+I032,A15,Rekan kerja,T2,Daring,Twitter,5,3,3,1,Terkonfirmasi
+I032,A01,Admin grup daring,T3,Luring,-,3,5,2,0,Terkonfirmasi
+I032,A02,Keluarga inti,T3,Daring + luring,Twitter,2,3,3,1,Belum terkonfirmasi
+I032,A03,Teman grup daring,T3,Luring,-,3,5,3,1,Belum pasti
+I032,A04,Keluarga inti,T3,Luring,-,3,2,5,0,Terkonfirmasi
+I032,A06,Admin grup daring,T3,Daring + luring,Facebook,2,5,4,1,Belum terkonfirmasi
+I032,A09,Admin grup daring,T3,Luring,-,5,2,4,0,Belum pasti
+I032,A10,Teman grup daring,T3,Daring + luring,Facebook,2,5,3,0,Terkonfirmasi
+I032,A12,Teman grup daring,T3,Daring,Instagram,3,3,4,0,Belum terkonfirmasi
+I032,A14,Rekan kerja,T3,Luring,-,4,4,5,0,Terkonfirmasi
+I032,A15,Rekan kerja,T3,Luring,-,4,3,2,0,Belum terkonfirmasi
+I033,A01,Rekan kerja,T1,Luring,-,2,3,3,0,Belum pasti
+I033,A03,Teman sekolah,T1,Daring,Facebook,4,2,3,0,Terkonfirmasi
+I033,A05,Guru kajian,T1,Daring,Facebook,4,2,2,1,Belum pasti
+I033,A08,Teman grup daring,T1,Luring,-,3,4,4,0,Belum terkonfirmasi
+I033,A09,Rekan kerja,T1,Luring,-,2,3,4,1,Terkonfirmasi
+I033,A10,Teman sekolah,T1,Daring,Facebook,2,4,5,0,Terkonfirmasi
+I033,A12,Guru kajian,T1,Daring,Facebook,5,2,4,1,Terkonfirmasi
+I033,A01,Rekan kerja,T2,Luring,-,2,5,2,0,Terkonfirmasi
+I033,A02,Teman grup daring,T2,Daring,Instagram,4,5,5,1,Belum terkonfirmasi
+I033,A03,Teman sekolah,T2,Daring,Twitter,2,3,5,1,Terkonfirmasi
+I033,A04,Admin grup daring,T2,Daring,Twitter,4,2,5,1,Terkonfirmasi
+I033,A07,Guru kajian,T2,Daring + luring,Twitter,3,2,4,1,Terkonfirmasi
+I033,A08,Teman grup daring,T2,Daring,Facebook,4,2,2,1,Terkonfirmasi
+I033,A10,Teman sekolah,T2,Daring,Twitter,2,5,4,1,Belum pasti
+I033,A11,Keluarga inti,T2,Daring,Instagram,2,5,2,1,Belum pasti
+I033,A12,Guru kajian,T2,Luring,-,5,3,3,1,Belum terkonfirmasi
+I033,A01,Rekan kerja,T3,Luring,-,5,4,3,0,Terkonfirmasi
+I033,A02,Teman grup daring,T3,Luring,-,4,5,5,0,Terkonfirmasi
+I033,A03,Teman sekolah,T3,Daring + luring,Twitter,3,4,3,0,Terkonfirmasi
+I033,A06,Admin grup daring,T3,Luring,-,3,3,5,1,Belum terkonfirmasi
+I033,A07,Guru kajian,T3,Daring,Facebook,3,5,5,1,Terkonfirmasi
+I033,A08,Teman grup daring,T3,Luring,-,4,2,3,1,Belum terkonfirmasi
+I033,A09,Rekan kerja,T3,Luring,-,2,5,3,0,Belum terkonfirmasi
+I033,A10,Teman sekolah,T3,Daring,Facebook,5,2,3,0,Belum terkonfirmasi
+I033,A11,Keluarga inti,T3,Daring,Facebook,3,2,4,1,Terkonfirmasi
+I033,A12,Guru kajian,T3,Luring,-,5,3,2,0,Belum terkonfirmasi
+I034,A03,Teman grup daring,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I034,A06,Teman sekolah,T1,Luring,-,2,3,5,0,Terkonfirmasi
+I034,A08,Admin grup daring,T1,Luring,-,2,4,4,1,Belum terkonfirmasi
+I034,A11,Pendamping (lapas),T1,Luring,-,5,2,5,0,Belum pasti
+I034,A01,Pendamping (lapas),T2,Daring,Facebook,3,2,5,0,Belum terkonfirmasi
+I034,A02,Pendamping (lapas),T2,Daring + luring,Facebook,3,5,3,0,Terkonfirmasi
+I034,A04,Pendamping (lapas),T2,Daring,Twitter,2,3,3,1,Belum pasti
+I034,A05,Pendamping (lapas),T2,Luring,-,3,3,4,0,Terkonfirmasi
+I034,A06,Teman sekolah,T2,Daring,Twitter,5,3,3,1,Terkonfirmasi
+I034,A08,Admin grup daring,T2,Luring,-,4,5,5,0,Belum terkonfirmasi
+I034,A09,Rekan kerja,T2,Luring,-,3,4,5,0,Belum terkonfirmasi
+I034,A10,Guru kajian,T2,Luring,-,4,2,4,1,Terkonfirmasi
+I034,A11,Pendamping (lapas),T2,Luring,-,5,4,3,1,Belum pasti
+I034,A01,Pendamping (lapas),T3,Luring,-,5,3,3,1,Terkonfirmasi
+I034,A02,Pendamping (lapas),T3,Daring,Twitter,3,4,4,0,Terkonfirmasi
+I034,A03,Teman grup daring,T3,Luring,-,4,5,2,1,Terkonfirmasi
+I034,A05,Pendamping (lapas),T3,Luring,-,4,4,3,0,Belum terkonfirmasi
+I034,A08,Admin grup daring,T3,Luring,-,2,2,2,0,Belum terkonfirmasi
+I034,A09,Rekan kerja,T3,Luring,-,2,3,3,1,Terkonfirmasi
+I034,A10,Guru kajian,T3,Luring,-,3,2,3,0,Belum terkonfirmasi
+I035,A02,Admin grup daring,T1,Luring,-,2,3,5,0,Terkonfirmasi
+I035,A03,Rekan kerja,T1,Daring,Facebook,4,5,4,1,Belum pasti
+I035,A04,Rekan kerja,T1,Luring,-,4,2,5,1,Terkonfirmasi
+I035,A05,Admin grup daring,T1,Luring,-,5,3,4,0,Terkonfirmasi
+I035,A06,Keluarga inti,T1,Daring + luring,Instagram,3,3,2,0,Belum terkonfirmasi
+I035,A07,Rekan kerja,T1,Luring,-,4,3,5,1,Belum pasti
+I035,A08,Pendamping (lapas),T1,Luring,-,3,3,4,1,Belum terkonfirmasi
+I035,A09,Keluarga inti,T1,Daring + luring,Twitter,3,2,5,0,Terkonfirmasi
+I035,A10,Pendamping (lapas),T1,Luring,-,2,5,2,1,Belum pasti
+I035,A12,Keluarga inti,T1,Luring,-,2,2,2,1,Terkonfirmasi
+I035,A13,Rekan kerja,T1,Luring,-,4,3,5,1,Terkonfirmasi
+I035,A14,Teman grup daring,T1,Luring,-,4,2,3,1,Belum terkonfirmasi
+I035,A15,Pendamping (lapas),T1,Luring,-,4,5,5,0,Belum pasti
+I035,A01,Teman grup daring,T2,Daring,Twitter,4,4,3,0,Belum terkonfirmasi
+I035,A02,Admin grup daring,T2,Luring,-,2,2,4,1,Belum terkonfirmasi
+I035,A04,Rekan kerja,T2,Daring,Instagram,4,3,4,1,Belum pasti
+I035,A06,Keluarga inti,T2,Daring,Twitter,2,5,4,1,Belum pasti
+I035,A08,Pendamping (lapas),T2,Luring,-,4,2,4,1,Terkonfirmasi
+I035,A09,Keluarga inti,T2,Daring + luring,Twitter,4,4,2,0,Belum terkonfirmasi
+I035,A11,Teman sekolah,T2,Daring,Instagram,4,5,3,0,Terkonfirmasi
+I035,A12,Keluarga inti,T2,Daring,Twitter,2,2,5,1,Terkonfirmasi
+I035,A14,Teman grup daring,T2,Daring,Facebook,5,2,2,1,Belum pasti
+I035,A15,Pendamping (lapas),T2,Daring,Facebook,2,5,5,0,Belum pasti
+I035,A01,Teman grup daring,T3,Daring,Twitter,2,4,3,0,Belum terkonfirmasi
+I035,A02,Admin grup daring,T3,Luring,-,2,2,4,0,Belum pasti
+I035,A03,Rekan kerja,T3,Daring,Facebook,2,3,3,1,Belum pasti
+I035,A04,Rekan kerja,T3,Luring,-,2,3,3,0,Terkonfirmasi
+I035,A05,Admin grup daring,T3,Luring,-,5,4,4,0,Terkonfirmasi
+I035,A07,Rekan kerja,T3,Luring,-,3,5,4,0,Belum pasti
+I035,A08,Pendamping (lapas),T3,Luring,-,2,2,4,0,Belum terkonfirmasi
+I035,A09,Keluarga inti,T3,Daring,Twitter,2,4,5,0,Belum terkonfirmasi
+I035,A11,Teman sekolah,T3,Luring,-,2,3,4,1,Belum terkonfirmasi
+I035,A13,Rekan kerja,T3,Luring,-,5,4,4,0,Belum pasti
+I035,A14,Teman grup daring,T3,Luring,-,3,4,3,1,Belum pasti
+I036,A01,Teman grup daring,T1,Luring,-,3,4,5,0,Terkonfirmasi
+I036,A02,Rekan kerja,T1,Luring,-,4,3,4,1,Terkonfirmasi
+I036,A03,Rekan kerja,T1,Luring,-,5,5,4,1,Terkonfirmasi
+I036,A04,Guru kajian,T1,Luring,-,2,3,5,1,Belum pasti
+I036,A05,Rekan kerja,T1,Luring,-,3,2,5,0,Terkonfirmasi
+I036,A07,Guru kajian,T1,Luring,-,4,5,2,1,Belum pasti
+I036,A12,Teman grup daring,T1,Luring,-,3,5,5,1,Terkonfirmasi
+I036,A01,Teman grup daring,T2,Daring,Instagram,2,4,3,1,Terkonfirmasi
+I036,A02,Rekan kerja,T2,Luring,-,2,5,5,1,Terkonfirmasi
+I036,A03,Rekan kerja,T2,Luring,-,4,3,2,0,Terkonfirmasi
+I036,A04,Guru kajian,T2,Daring + luring,Twitter,2,4,3,1,Belum terkonfirmasi
+I036,A06,Teman grup daring,T2,Daring + luring,Instagram,5,5,3,1,Belum terkonfirmasi
+I036,A07,Guru kajian,T2,Daring + luring,Twitter,3,2,5,0,Belum pasti
+I036,A08,Teman grup daring,T2,Luring,-,5,5,5,0,Belum terkonfirmasi
+I036,A09,Keluarga inti,T2,Daring,Instagram,5,4,5,0,Terkonfirmasi
+I036,A10,Teman sekolah,T2,Daring,Instagram,4,5,5,0,Terkonfirmasi
+I036,A11,Teman sekolah,T2,Daring + luring,Facebook,4,5,2,0,Terkonfirmasi
+I036,A12,Teman grup daring,T2,Luring,-,3,2,4,0,Belum terkonfirmasi
+I036,A01,Teman grup daring,T3,Luring,-,5,2,5,0,Terkonfirmasi
+I036,A03,Rekan kerja,T3,Luring,-,2,4,5,0,Terkonfirmasi
+I036,A04,Guru kajian,T3,Daring,Twitter,2,2,5,1,Belum pasti
+I036,A05,Rekan kerja,T3,Daring,Facebook,5,5,2,0,Terkonfirmasi
+I036,A06,Teman grup daring,T3,Luring,-,4,4,5,0,Terkonfirmasi
+I036,A07,Guru kajian,T3,Luring,-,5,4,5,1,Belum terkonfirmasi
+I036,A08,Teman grup daring,T3,Luring,-,4,2,3,1,Belum terkonfirmasi
+I036,A09,Keluarga inti,T3,Luring,-,3,3,2,1,Belum pasti
+I036,A10,Teman sekolah,T3,Luring,-,2,4,3,0,Terkonfirmasi
+I036,A11,Teman sekolah,T3,Daring,Twitter,3,2,2,0,Belum terkonfirmasi
+I036,A12,Teman grup daring,T3,Luring,-,5,4,5,1,Belum pasti
+I037,A01,Keluarga inti,T1,Luring,-,4,3,5,0,Belum pasti
+I037,A03,Guru kajian,T1,Luring,-,3,2,2,1,Belum terkonfirmasi
+I037,A04,Keluarga inti,T1,Luring,-,4,2,5,1,Belum pasti
+I037,A05,Teman sekolah,T1,Daring,Instagram,2,4,5,1,Terkonfirmasi
+I037,A06,Pendamping (lapas),T1,Luring,-,4,3,4,0,Terkonfirmasi
+I037,A07,Guru kajian,T1,Luring,-,3,4,5,1,Terkonfirmasi
+I037,A08,Rekan kerja,T1,Luring,-,2,3,4,1,Terkonfirmasi
+I037,A11,Rekan kerja,T1,Luring,-,5,4,4,1,Belum terkonfirmasi
+I037,A13,Rekan kerja,T1,Luring,-,3,5,4,1,Terkonfirmasi
+I037,A14,Guru kajian,T1,Luring,-,5,4,2,1,Terkonfirmasi
+I037,A01,Keluarga inti,T2,Daring,Facebook,2,4,2,1,Belum pasti
+I037,A02,Rekan kerja,T2,Daring,Instagram,3,3,3,1,Terkonfirmasi
+I037,A03,Guru kajian,T2,Luring,-,3,4,5,1,Belum terkonfirmasi
+I037,A04,Keluarga inti,T2,Daring,Twitter,2,5,5,1,Terkonfirmasi
+I037,A05,Teman sekolah,T2,Luring,-,5,5,2,0,Belum pasti
+I037,A06,Pendamping (lapas),T2,Daring,Twitter,3,4,3,0,Belum terkonfirmasi
+I037,A07,Guru kajian,T2,Daring + luring,Twitter,3,4,3,0,Terkonfirmasi
+I037,A08,Rekan kerja,T2,Luring,-,3,4,4,1,Terkonfirmasi
+I037,A09,Teman sekolah,T2,Luring,-,2,5,2,1,Terkonfirmasi
+I037,A10,Guru kajian,T2,Luring,-,4,2,4,1,Belum terkonfirmasi
+I037,A11,Rekan kerja,T2,Luring,-,5,2,2,1,Belum terkonfirmasi
+I037,A12,Teman grup daring,T2,Luring,-,3,5,2,0,Terkonfirmasi
+I037,A13,Rekan kerja,T2,Luring,-,3,5,3,1,Terkonfirmasi
+I037,A14,Guru kajian,T2,Daring,Twitter,3,5,5,0,Terkonfirmasi
+I037,A01,Keluarga inti,T3,Luring,-,5,5,5,0,Terkonfirmasi
+I037,A02,Rekan kerja,T3,Luring,-,5,3,4,1,Belum terkonfirmasi
+I037,A05,Teman sekolah,T3,Daring + luring,Instagram,3,2,4,1,Terkonfirmasi
+I037,A07,Guru kajian,T3,Luring,-,2,4,5,0,Belum terkonfirmasi
+I037,A08,Rekan kerja,T3,Luring,-,3,4,3,0,Terkonfirmasi
+I037,A10,Guru kajian,T3,Luring,-,3,2,2,1,Belum terkonfirmasi
+I037,A11,Rekan kerja,T3,Luring,-,2,3,2,1,Belum pasti
+I037,A12,Teman grup daring,T3,Luring,-,3,4,4,1,Terkonfirmasi
+I037,A14,Guru kajian,T3,Luring,-,5,2,3,1,Terkonfirmasi
+I038,A01,Guru kajian,T1,Luring,-,3,5,3,0,Belum terkonfirmasi
+I038,A02,Teman grup daring,T1,Luring,-,2,2,3,1,Terkonfirmasi
+I038,A03,Teman grup daring,T1,Luring,-,5,2,5,1,Terkonfirmasi
+I038,A05,Rekan kerja,T1,Luring,-,3,2,2,0,Belum pasti
+I038,A06,Rekan kerja,T1,Luring,-,2,2,3,1,Terkonfirmasi
+I038,A07,Teman sekolah,T1,Daring + luring,Instagram,2,4,5,1,Terkonfirmasi
+I038,A08,Teman sekolah,T1,Luring,-,2,3,5,0,Belum terkonfirmasi
+I038,A09,Pendamping (lapas),T1,Luring,-,3,3,4,1,Belum terkonfirmasi
+I038,A10,Teman grup daring,T1,Luring,-,3,3,3,0,Terkonfirmasi
+I038,A11,Teman grup daring,T1,Luring,-,3,5,4,1,Belum terkonfirmasi
+I038,A12,Pendamping (lapas),T1,Luring,-,5,2,5,0,Belum pasti
+I038,A01,Guru kajian,T2,Daring,Facebook,4,3,5,1,Belum terkonfirmasi
+I038,A03,Teman grup daring,T2,Luring,-,5,3,5,0,Belum pasti
+I038,A04,Guru kajian,T2,Daring + luring,Instagram,3,2,2,1,Terkonfirmasi
+I038,A05,Rekan kerja,T2,Luring,-,5,4,5,0,Belum pasti
+I038,A06,Rekan kerja,T2,Daring,Twitter,3,2,3,1,Terkonfirmasi
+I038,A07,Teman sekolah,T2,Luring,-,4,3,4,1,Belum terkonfirmasi
+I038,A08,Teman sekolah,T2,Daring,Instagram,3,4,2,1,Terkonfirmasi
+I038,A09,Pendamping (lapas),T2,Daring + luring,Instagram,2,3,3,1,Belum pasti
+I038,A10,Teman grup daring,T2,Daring,Instagram,2,3,3,1,Terkonfirmasi
+I038,A11,Teman grup daring,T2,Daring + luring,Twitter,2,5,2,0,Belum pasti
+I038,A12,Pendamping (lapas),T2,Luring,-,3,3,4,1,Terkonfirmasi
+I038,A01,Guru kajian,T3,Luring,-,2,3,5,1,Belum pasti
+I038,A02,Teman grup daring,T3,Luring,-,3,4,2,1,Terkonfirmasi
+I038,A03,Teman grup daring,T3,Luring,-,4,3,3,1,Terkonfirmasi
+I038,A04,Guru kajian,T3,Luring,-,2,4,5,0,Belum terkonfirmasi
+I038,A06,Rekan kerja,T3,Daring,Facebook,5,3,2,0,Terkonfirmasi
+I038,A10,Teman grup daring,T3,Daring,Twitter,3,5,5,1,Terkonfirmasi
+I038,A11,Teman grup daring,T3,Luring,-,5,3,5,1,Belum terkonfirmasi
+I038,A12,Pendamping (lapas),T3,Daring,Twitter,3,4,4,1,Belum pasti
+I039,A01,Keluarga inti,T1,Luring,-,4,2,5,1,Belum pasti
+I039,A02,Teman grup daring,T1,Daring,Instagram,3,2,5,1,Terkonfirmasi
+I039,A03,Guru kajian,T1,Luring,-,3,4,4,1,Terkonfirmasi
+I039,A05,Keluarga inti,T1,Luring,-,5,5,3,1,Belum pasti
+I039,A07,Rekan kerja,T1,Luring,-,3,2,5,1,Belum pasti
+I039,A08,Guru kajian,T1,Daring,Twitter,2,3,4,1,Belum pasti
+I039,A10,Teman sekolah,T1,Luring,-,5,2,3,1,Terkonfirmasi
+I039,A11,Teman grup daring,T1,Luring,-,2,3,2,1,Belum terkonfirmasi
+I039,A01,Keluarga inti,T2,Daring + luring,Twitter,4,5,3,0,Terkonfirmasi
+I039,A02,Teman grup daring,T2,Daring,Twitter,2,5,4,0,Terkonfirmasi
+I039,A03,Guru kajian,T2,Daring,Instagram,5,2,4,0,Belum terkonfirmasi
+I039,A04,Admin grup daring,T2,Daring + luring,Twitter,5,2,2,0,Belum terkonfirmasi
+I039,A05,Keluarga inti,T2,Luring,-,4,3,2,1,Belum terkonfirmasi
+I039,A06,Guru kajian,T2,Luring,-,5,2,5,0,Belum pasti
+I039,A10,Teman sekolah,T2,Luring,-,2,5,5,0,Terkonfirmasi
+I039,A03,Guru kajian,T3,Luring,-,4,2,2,0,Belum terkonfirmasi
+I039,A04,Admin grup daring,T3,Luring,-,2,3,2,0,Belum pasti
+I039,A05,Keluarga inti,T3,Daring,Instagram,5,2,5,1,Terkonfirmasi
+I039,A06,Guru kajian,T3,Luring,-,5,4,3,1,Belum terkonfirmasi
+I039,A07,Rekan kerja,T3,Luring,-,4,2,2,0,Belum terkonfirmasi
+I039,A09,Teman sekolah,T3,Luring,-,5,4,4,0,Belum terkonfirmasi
+I040,A01,Teman sekolah,T1,Daring + luring,Twitter,2,2,5,0,Terkonfirmasi
+I040,A02,Pendamping (lapas),T1,Luring,-,2,4,3,0,Belum terkonfirmasi
+I040,A04,Guru kajian,T1,Luring,-,4,4,4,0,Belum terkonfirmasi
+I040,A05,Teman grup daring,T1,Luring,-,4,2,4,1,Belum terkonfirmasi
+I040,A07,Admin grup daring,T1,Luring,-,3,4,5,1,Belum pasti
+I040,A08,Guru kajian,T1,Luring,-,3,4,3,1,Belum pasti
+I040,A10,Teman sekolah,T1,Luring,-,2,3,4,1,Belum pasti
+I040,A11,Teman sekolah,T1,Luring,-,5,4,2,0,Belum pasti
+I040,A13,Teman grup daring,T1,Luring,-,3,5,5,1,Terkonfirmasi
+I040,A01,Teman sekolah,T2,Luring,-,5,5,2,1,Belum terkonfirmasi
+I040,A04,Guru kajian,T2,Luring,-,5,5,2,1,Terkonfirmasi
+I040,A05,Teman grup daring,T2,Luring,-,2,3,5,0,Terkonfirmasi
+I040,A06,Guru kajian,T2,Luring,-,4,2,4,1,Terkonfirmasi
+I040,A07,Admin grup daring,T2,Daring,Instagram,5,2,4,1,Terkonfirmasi
+I040,A08,Guru kajian,T2,Daring + luring,Twitter,5,3,3,0,Terkonfirmasi
+I040,A10,Teman sekolah,T2,Luring,-,2,3,3,1,Terkonfirmasi
+I040,A11,Teman sekolah,T2,Luring,-,5,4,5,0,Terkonfirmasi
+I040,A12,Teman grup daring,T2,Luring,-,4,3,4,1,Terkonfirmasi
+I040,A13,Teman grup daring,T2,Daring,Facebook,5,2,2,0,Terkonfirmasi
+I040,A01,Teman sekolah,T3,Luring,-,2,4,2,1,Belum pasti
+I040,A02,Pendamping (lapas),T3,Luring,-,4,4,2,1,Belum pasti
+I040,A03,Pendamping (lapas),T3,Luring,-,5,5,3,0,Belum terkonfirmasi
+I040,A04,Guru kajian,T3,Daring + luring,Facebook,3,3,4,1,Belum terkonfirmasi
+I040,A05,Teman grup daring,T3,Luring,-,5,2,4,1,Belum terkonfirmasi
+I040,A06,Guru kajian,T3,Luring,-,4,2,2,1,Belum pasti
+I040,A07,Admin grup daring,T3,Luring,-,3,4,5,0,Belum pasti
+I040,A09,Admin grup daring,T3,Daring,Twitter,3,2,4,0,Terkonfirmasi
+I040,A10,Teman sekolah,T3,Luring,-,4,3,3,1,Terkonfirmasi
+I040,A11,Teman sekolah,T3,Luring,-,4,3,4,0,Belum terkonfirmasi
+I041,A01,Keluarga inti,T1,Luring,-,3,3,3,1,Belum pasti
+I041,A02,Teman sekolah,T1,Luring,-,5,2,3,0,Belum pasti
+I041,A03,Admin grup daring,T1,Luring,-,4,2,2,1,Terkonfirmasi
+I041,A04,Pendamping (lapas),T1,Luring,-,2,3,4,1,Terkonfirmasi
+I041,A06,Rekan kerja,T1,Luring,-,2,2,4,1,Terkonfirmasi
+I041,A10,Pendamping (lapas),T1,Luring,-,2,2,2,0,Belum terkonfirmasi
+I041,A11,Teman sekolah,T1,Luring,-,3,2,3,0,Terkonfirmasi
+I041,A01,Keluarga inti,T2,Daring,Instagram,4,3,4,1,Belum pasti
+I041,A02,Teman sekolah,T2,Luring,-,5,2,3,1,Terkonfirmasi
+I041,A04,Pendamping (lapas),T2,Luring,-,5,5,2,1,Belum terkonfirmasi
+I041,A05,Teman grup daring,T2,Luring,-,2,4,4,1,Terkonfirmasi
+I041,A07,Admin grup daring,T2,Luring,-,4,3,4,1,Terkonfirmasi
+I041,A08,Keluarga inti,T2,Luring,-,4,2,5,0,Terkonfirmasi
+I041,A09,Keluarga inti,T2,Luring,-,5,4,4,1,Terkonfirmasi
+I041,A10,Pendamping (lapas),T2,Luring,-,4,2,2,1,Belum terkonfirmasi
+I041,A11,Teman sekolah,T2,Daring + luring,Twitter,4,5,3,1,Terkonfirmasi
+I041,A01,Keluarga inti,T3,Luring,-,2,3,4,0,Belum terkonfirmasi
+I041,A02,Teman sekolah,T3,Luring,-,3,2,4,1,Terkonfirmasi
+I041,A05,Teman grup daring,T3,Luring,-,5,3,5,0,Terkonfirmasi
+I041,A06,Rekan kerja,T3,Daring + luring,Instagram,3,4,5,0,Terkonfirmasi
+I041,A07,Admin grup daring,T3,Luring,-,3,2,2,0,Belum terkonfirmasi
+I041,A08,Keluarga inti,T3,Luring,-,5,3,3,1,Terkonfirmasi
+I041,A09,Keluarga inti,T3,Luring,-,4,3,5,0,Terkonfirmasi
+I041,A10,Pendamping (lapas),T3,Luring,-,3,3,4,0,Belum terkonfirmasi
+I041,A11,Teman sekolah,T3,Luring,-,4,4,4,1,Belum pasti
+I041,A12,Pendamping (lapas),T3,Luring,-,3,4,4,0,Terkonfirmasi
+I042,A02,Keluarga inti,T1,Luring,-,5,2,3,0,Belum terkonfirmasi
+I042,A03,Teman grup daring,T1,Luring,-,3,5,4,1,Terkonfirmasi
+I042,A05,Pendamping (lapas),T1,Luring,-,5,3,2,1,Belum pasti
+I042,A07,Guru kajian,T1,Luring,-,4,2,4,1,Belum terkonfirmasi
+I042,A08,Guru kajian,T1,Luring,-,5,5,3,1,Belum terkonfirmasi
+I042,A09,Teman sekolah,T1,Luring,-,2,4,3,1,Belum pasti
+I042,A11,Keluarga inti,T1,Luring,-,2,2,3,0,Terkonfirmasi
+I042,A02,Keluarga inti,T2,Luring,-,3,3,4,0,Belum pasti
+I042,A03,Teman grup daring,T2,Daring + luring,Twitter,5,5,3,1,Terkonfirmasi
+I042,A04,Teman grup daring,T2,Daring,Facebook,5,4,2,1,Belum pasti
+I042,A05,Pendamping (lapas),T2,Daring + luring,Facebook,4,5,4,1,Belum terkonfirmasi
+I042,A06,Admin grup daring,T2,Daring,Twitter,3,5,5,1,Terkonfirmasi
+I042,A07,Guru kajian,T2,Luring,-,2,3,2,1,Belum terkonfirmasi
+I042,A08,Guru kajian,T2,Daring + luring,Facebook,4,5,4,1,Terkonfirmasi
+I042,A10,Pendamping (lapas),T2,Daring,Facebook,2,4,3,1,Terkonfirmasi
+I042,A01,Admin grup daring,T3,Daring,Instagram,5,2,2,0,Belum pasti
+I042,A02,Keluarga inti,T3,Luring,-,2,3,5,1,Terkonfirmasi
+I042,A03,Teman grup daring,T3,Daring,Instagram,5,4,2,0,Belum pasti
+I042,A04,Teman grup daring,T3,Daring,Twitter,3,3,2,0,Belum terkonfirmasi
+I042,A05,Pendamping (lapas),T3,Luring,-,4,4,5,1,Belum pasti
+I042,A06,Admin grup daring,T3,Luring,-,2,3,3,0,Belum terkonfirmasi
+I042,A07,Guru kajian,T3,Luring,-,2,4,3,1,Belum terkonfirmasi
+I042,A08,Guru kajian,T3,Luring,-,5,3,5,0,Terkonfirmasi
+I042,A09,Teman sekolah,T3,Luring,-,2,4,2,1,Terkonfirmasi
+I042,A10,Pendamping (lapas),T3,Daring,Instagram,4,2,5,1,Terkonfirmasi
+I042,A11,Keluarga inti,T3,Daring,Facebook,3,2,2,1,Belum pasti
+I043,A01,Rekan kerja,T1,Luring,-,4,5,5,1,Belum terkonfirmasi
+I043,A02,Teman grup daring,T1,Luring,-,4,3,4,1,Belum terkonfirmasi
+I043,A03,Pendamping (lapas),T1,Luring,-,5,4,5,0,Belum pasti
+I043,A05,Pendamping (lapas),T1,Luring,-,2,5,5,0,Belum pasti
+I043,A06,Admin grup daring,T1,Luring,-,3,5,5,0,Belum pasti
+I043,A07,Rekan kerja,T1,Daring + luring,Facebook,2,3,2,1,Belum terkonfirmasi
+I043,A08,Rekan kerja,T1,Luring,-,3,4,2,1,Terkonfirmasi
+I043,A09,Teman sekolah,T1,Luring,-,4,5,5,0,Terkonfirmasi
+I043,A10,Keluarga inti,T1,Luring,-,4,2,5,0,Belum terkonfirmasi
+I043,A11,Pendamping (lapas),T1,Luring,-,3,5,3,1,Belum terkonfirmasi
+I043,A12,Teman sekolah,T1,Luring,-,5,5,4,1,Belum terkonfirmasi
+I043,A01,Rekan kerja,T2,Luring,-,4,3,3,0,Belum terkonfirmasi
+I043,A03,Pendamping (lapas),T2,Luring,-,3,2,2,1,Belum terkonfirmasi
+I043,A04,Teman sekolah,T2,Luring,-,2,4,5,1,Belum pasti
+I043,A05,Pendamping (lapas),T2,Daring,Facebook,3,3,2,1,Belum terkonfirmasi
+I043,A06,Admin grup daring,T2,Daring,Facebook,2,5,3,1,Terkonfirmasi
+I043,A08,Rekan kerja,T2,Luring,-,4,2,5,0,Terkonfirmasi
+I043,A10,Keluarga inti,T2,Luring,-,2,3,2,1,Terkonfirmasi
+I043,A12,Teman sekolah,T2,Luring,-,3,5,3,1,Terkonfirmasi
+I043,A01,Rekan kerja,T3,Luring,-,5,4,4,0,Terkonfirmasi
+I043,A02,Teman grup daring,T3,Luring,-,5,2,3,0,Terkonfirmasi
+I043,A03,Pendamping (lapas),T3,Daring,Twitter,5,2,2,1,Belum pasti
+I043,A04,Teman sekolah,T3,Luring,-,5,2,5,0,Belum pasti
+I043,A05,Pendamping (lapas),T3,Luring,-,3,3,4,1,Terkonfirmasi
+I043,A09,Teman sekolah,T3,Luring,-,4,3,3,0,Belum pasti
+I043,A10,Keluarga inti,T3,Daring,Facebook,3,5,4,1,Belum pasti
+I043,A11,Pendamping (lapas),T3,Luring,-,5,3,4,0,Terkonfirmasi
+I043,A12,Teman sekolah,T3,Luring,-,4,3,4,1,Belum terkonfirmasi
+I043,A13,Teman grup daring,T3,Luring,-,5,3,2,1,Terkonfirmasi
+I044,A01,Pendamping (lapas),T1,Luring,-,3,3,3,1,Terkonfirmasi
+I044,A02,Teman grup daring,T1,Luring,-,2,3,4,1,Terkonfirmasi
+I044,A04,Pendamping (lapas),T1,Luring,-,4,3,4,1,Belum terkonfirmasi
+I044,A05,Teman grup daring,T1,Luring,-,4,2,3,0,Belum pasti
+I044,A06,Admin grup daring,T1,Luring,-,2,4,4,1,Terkonfirmasi
+I044,A07,Teman sekolah,T1,Luring,-,3,5,4,0,Terkonfirmasi
+I044,A08,Pendamping (lapas),T1,Luring,-,2,3,4,1,Terkonfirmasi
+I044,A09,Keluarga inti,T1,Luring,-,4,4,5,0,Terkonfirmasi
+I044,A10,Teman grup daring,T1,Luring,-,2,4,2,0,Terkonfirmasi
+I044,A11,Teman grup daring,T1,Daring,Instagram,3,3,4,1,Belum pasti
+I044,A13,Pendamping (lapas),T1,Luring,-,3,2,2,1,Terkonfirmasi
+I044,A14,Pendamping (lapas),T1,Luring,-,4,4,2,0,Terkonfirmasi
+I044,A15,Teman sekolah,T1,Daring,Instagram,5,4,4,0,Terkonfirmasi
+I044,A01,Pendamping (lapas),T2,Luring,-,5,5,2,1,Belum pasti
+I044,A03,Pendamping (lapas),T2,Daring + luring,Twitter,4,2,3,1,Terkonfirmasi
+I044,A07,Teman sekolah,T2,Luring,-,4,2,5,1,Belum pasti
+I044,A10,Teman grup daring,T2,Daring + luring,Twitter,4,2,4,1,Belum terkonfirmasi
+I044,A11,Teman grup daring,T2,Luring,-,4,4,4,1,Terkonfirmasi
+I044,A12,Keluarga inti,T2,Daring,Instagram,3,2,2,0,Terkonfirmasi
+I044,A13,Pendamping (lapas),T2,Daring,Facebook,3,2,5,1,Belum pasti
+I044,A14,Pendamping (lapas),T2,Luring,-,2,5,4,1,Belum pasti
+I044,A15,Teman sekolah,T2,Daring + luring,Twitter,2,2,3,0,Belum pasti
+I044,A02,Teman grup daring,T3,Luring,-,5,5,2,0,Terkonfirmasi
+I044,A03,Pendamping (lapas),T3,Luring,-,3,5,3,1,Belum pasti
+I044,A04,Pendamping (lapas),T3,Luring,-,4,4,3,1,Belum terkonfirmasi
+I044,A05,Teman grup daring,T3,Luring,-,5,4,2,1,Belum terkonfirmasi
+I044,A09,Keluarga inti,T3,Luring,-,5,5,4,0,Terkonfirmasi
+I044,A10,Teman grup daring,T3,Luring,-,2,3,2,1,Terkonfirmasi
+I044,A11,Teman grup daring,T3,Luring,-,2,2,5,0,Belum pasti
+I044,A13,Pendamping (lapas),T3,Luring,-,5,2,2,0,Belum terkonfirmasi
+I044,A14,Pendamping (lapas),T3,Luring,-,2,3,2,0,Terkonfirmasi
+I044,A15,Teman sekolah,T3,Luring,-,5,5,2,1,Terkonfirmasi
+I045,A01,Guru kajian,T1,Luring,-,4,3,3,1,Belum terkonfirmasi
+I045,A02,Pendamping (lapas),T1,Luring,-,2,5,2,1,Terkonfirmasi
+I045,A03,Guru kajian,T1,Daring,Instagram,5,4,2,1,Terkonfirmasi
+I045,A04,Teman sekolah,T1,Luring,-,3,4,4,0,Belum pasti
+I045,A05,Teman grup daring,T1,Luring,-,5,3,4,0,Terkonfirmasi
+I045,A07,Pendamping (lapas),T1,Luring,-,4,5,4,0,Belum pasti
+I045,A08,Teman sekolah,T1,Luring,-,3,3,5,1,Belum terkonfirmasi
+I045,A01,Guru kajian,T2,Luring,-,5,4,3,1,Terkonfirmasi
+I045,A03,Guru kajian,T2,Luring,-,4,5,4,0,Belum terkonfirmasi
+I045,A05,Teman grup daring,T2,Luring,-,5,2,2,1,Terkonfirmasi
+I045,A06,Pendamping (lapas),T2,Daring + luring,Facebook,5,4,2,0,Belum terkonfirmasi
+I045,A08,Teman sekolah,T2,Luring,-,2,2,4,1,Belum pasti
+I045,A10,Guru kajian,T2,Daring,Instagram,4,3,2,1,Terkonfirmasi
+I045,A02,Pendamping (lapas),T3,Luring,-,2,3,2,1,Terkonfirmasi
+I045,A03,Guru kajian,T3,Luring,-,4,5,4,1,Belum pasti
+I045,A04,Teman sekolah,T3,Daring + luring,Twitter,3,2,3,1,Terkonfirmasi
+I045,A05,Teman grup daring,T3,Daring,Twitter,3,5,4,1,Terkonfirmasi
+I045,A06,Pendamping (lapas),T3,Luring,-,2,2,4,1,Belum terkonfirmasi
+I045,A07,Pendamping (lapas),T3,Luring,-,2,3,5,0,Belum terkonfirmasi
+I045,A08,Teman sekolah,T3,Daring,Instagram,4,4,4,1,Belum pasti
+I045,A10,Guru kajian,T3,Daring + luring,Facebook,5,5,5,0,Belum terkonfirmasi
+I046,A02,Rekan kerja,T1,Luring,-,2,5,2,1,Belum pasti
+I046,A03,Pendamping (lapas),T1,Luring,-,3,4,3,1,Terkonfirmasi
+I046,A04,Rekan kerja,T1,Daring,Facebook,4,5,5,0,Terkonfirmasi
+I046,A05,Teman sekolah,T1,Luring,-,4,3,4,0,Terkonfirmasi
+I046,A06,Keluarga inti,T1,Luring,-,4,3,3,1,Belum terkonfirmasi
+I046,A07,Pendamping (lapas),T1,Luring,-,5,4,2,1,Terkonfirmasi
+I046,A08,Admin grup daring,T1,Luring,-,3,3,5,0,Terkonfirmasi
+I046,A09,Teman grup daring,T1,Daring + luring,Instagram,3,5,4,0,Terkonfirmasi
+I046,A04,Rekan kerja,T2,Daring,Instagram,5,5,3,1,Terkonfirmasi
+I046,A06,Keluarga inti,T2,Daring,Instagram,4,5,3,1,Terkonfirmasi
+I046,A07,Pendamping (lapas),T2,Daring,Twitter,3,3,2,1,Terkonfirmasi
+I046,A08,Admin grup daring,T2,Luring,-,2,2,4,1,Belum terkonfirmasi
+I046,A01,Pendamping (lapas),T3,Luring,-,5,2,4,0,Belum pasti
+I046,A02,Rekan kerja,T3,Luring,-,4,2,5,1,Belum pasti
+I046,A03,Pendamping (lapas),T3,Daring,Instagram,5,2,2,0,Terkonfirmasi
+I046,A04,Rekan kerja,T3,Luring,-,3,4,2,1,Terkonfirmasi
+I046,A05,Teman sekolah,T3,Luring,-,5,3,3,1,Terkonfirmasi
+I046,A06,Keluarga inti,T3,Luring,-,4,3,2,1,Terkonfirmasi
+I046,A07,Pendamping (lapas),T3,Luring,-,4,4,2,1,Belum pasti
+I046,A08,Admin grup daring,T3,Daring + luring,Facebook,2,4,5,1,Terkonfirmasi
+I046,A09,Teman grup daring,T3,Luring,-,4,5,2,1,Belum terkonfirmasi
+I047,A01,Keluarga inti,T1,Luring,-,2,5,4,0,Belum terkonfirmasi
+I047,A03,Keluarga inti,T1,Luring,-,2,2,3,1,Terkonfirmasi
+I047,A04,Teman grup daring,T1,Luring,-,4,5,5,1,Belum pasti
+I047,A06,Keluarga inti,T1,Luring,-,2,4,4,1,Belum pasti
+I047,A09,Teman sekolah,T1,Luring,-,5,3,4,0,Terkonfirmasi
+I047,A10,Rekan kerja,T1,Luring,-,3,4,2,1,Belum terkonfirmasi
+I047,A11,Rekan kerja,T1,Luring,-,5,2,4,1,Belum terkonfirmasi
+I047,A12,Pendamping (lapas),T1,Daring + luring,Twitter,4,5,2,1,Belum pasti
+I047,A13,Rekan kerja,T1,Daring,Instagram,3,3,4,0,Belum terkonfirmasi
+I047,A14,Teman grup daring,T1,Luring,-,4,2,3,0,Belum terkonfirmasi
+I047,A01,Keluarga inti,T2,Luring,-,2,4,2,0,Terkonfirmasi
+I047,A02,Teman grup daring,T2,Luring,-,5,5,5,0,Belum terkonfirmasi
+I047,A03,Keluarga inti,T2,Luring,-,3,5,4,1,Terkonfirmasi
+I047,A04,Teman grup daring,T2,Luring,-,5,2,5,1,Belum terkonfirmasi
+I047,A05,Rekan kerja,T2,Daring,Twitter,2,2,2,0,Belum pasti
+I047,A07,Admin grup daring,T2,Luring,-,4,5,4,1,Terkonfirmasi
+I047,A08,Pendamping (lapas),T2,Luring,-,5,5,5,0,Belum terkonfirmasi
+I047,A10,Rekan kerja,T2,Daring,Instagram,4,2,3,1,Terkonfirmasi
+I047,A13,Rekan kerja,T2,Luring,-,4,4,4,0,Belum pasti
+I047,A14,Teman grup daring,T2,Luring,-,4,4,3,1,Terkonfirmasi
+I047,A04,Teman grup daring,T3,Luring,-,2,2,3,1,Belum pasti
+I047,A05,Rekan kerja,T3,Daring + luring,Instagram,3,2,3,1,Terkonfirmasi
+I047,A06,Keluarga inti,T3,Daring + luring,Facebook,4,2,5,1,Belum terkonfirmasi
+I047,A07,Admin grup daring,T3,Luring,-,4,5,2,1,Terkonfirmasi
+I047,A09,Teman sekolah,T3,Luring,-,5,4,3,0,Terkonfirmasi
+I047,A13,Rekan kerja,T3,Luring,-,4,3,3,1,Belum pasti
+I047,A14,Teman grup daring,T3,Luring,-,2,3,3,0,Terkonfirmasi
+I048,A02,Keluarga inti,T1,Daring,Twitter,2,4,3,1,Terkonfirmasi
+I048,A03,Teman grup daring,T1,Luring,-,5,5,4,0,Belum terkonfirmasi
+I048,A04,Guru kajian,T1,Luring,-,5,4,3,0,Belum pasti
+I048,A06,Teman sekolah,T1,Daring,Facebook,4,5,3,0,Terkonfirmasi
+I048,A08,Admin grup daring,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I048,A01,Teman grup daring,T2,Luring,-,4,3,5,1,Terkonfirmasi
+I048,A02,Keluarga inti,T2,Daring,Facebook,2,2,5,0,Terkonfirmasi
+I048,A03,Teman grup daring,T2,Luring,-,2,2,4,1,Terkonfirmasi
+I048,A04,Guru kajian,T2,Daring + luring,Instagram,5,5,2,0,Terkonfirmasi
+I048,A05,Keluarga inti,T2,Daring + luring,Instagram,4,3,3,0,Terkonfirmasi
+I048,A06,Teman sekolah,T2,Daring + luring,Instagram,2,2,5,0,Terkonfirmasi
+I048,A07,Guru kajian,T2,Luring,-,2,4,3,1,Terkonfirmasi
+I048,A08,Admin grup daring,T2,Daring,Twitter,5,3,2,1,Belum pasti
+I048,A09,Pendamping (lapas),T2,Daring + luring,Instagram,5,3,3,1,Terkonfirmasi
+I048,A01,Teman grup daring,T3,Luring,-,5,2,3,0,Belum pasti
+I048,A04,Guru kajian,T3,Luring,-,4,4,4,0,Belum terkonfirmasi
+I048,A05,Keluarga inti,T3,Luring,-,2,4,3,0,Terkonfirmasi
+I048,A06,Teman sekolah,T3,Luring,-,3,2,5,0,Belum terkonfirmasi
+I048,A07,Guru kajian,T3,Daring,Instagram,2,2,4,0,Terkonfirmasi
+I048,A09,Pendamping (lapas),T3,Luring,-,4,3,2,0,Belum pasti
+I049,A01,Keluarga inti,T1,Luring,-,5,3,3,1,Terkonfirmasi
+I049,A02,Keluarga inti,T1,Luring,-,2,3,5,0,Terkonfirmasi
+I049,A03,Pendamping (lapas),T1,Luring,-,2,3,2,1,Terkonfirmasi
+I049,A04,Admin grup daring,T1,Daring,Twitter,2,2,5,0,Belum pasti
+I049,A05,Admin grup daring,T1,Luring,-,5,4,4,1,Terkonfirmasi
+I049,A07,Keluarga inti,T1,Luring,-,4,2,5,1,Belum terkonfirmasi
+I049,A09,Pendamping (lapas),T1,Luring,-,4,4,4,1,Terkonfirmasi
+I049,A10,Pendamping (lapas),T1,Luring,-,3,5,4,0,Terkonfirmasi
+I049,A11,Teman sekolah,T1,Luring,-,4,3,3,1,Terkonfirmasi
+I049,A12,Admin grup daring,T1,Luring,-,3,3,3,0,Belum pasti
+I049,A13,Rekan kerja,T1,Luring,-,5,5,2,0,Belum terkonfirmasi
+I049,A14,Rekan kerja,T1,Luring,-,5,5,5,1,Terkonfirmasi
+I049,A15,Teman grup daring,T1,Luring,-,5,3,4,1,Belum pasti
+I049,A01,Keluarga inti,T2,Daring,Facebook,4,4,5,0,Belum pasti
+I049,A02,Keluarga inti,T2,Daring + luring,Facebook,3,5,4,1,Terkonfirmasi
+I049,A03,Pendamping (lapas),T2,Daring,Instagram,3,2,5,0,Belum terkonfirmasi
+I049,A04,Admin grup daring,T2,Luring,-,5,4,5,0,Belum pasti
+I049,A05,Admin grup daring,T2,Luring,-,4,5,5,0,Terkonfirmasi
+I049,A06,Pendamping (lapas),T2,Luring,-,3,4,2,0,Belum terkonfirmasi
+I049,A09,Pendamping (lapas),T2,Luring,-,2,5,5,1,Belum pasti
+I049,A10,Pendamping (lapas),T2,Daring + luring,Instagram,2,3,4,1,Belum terkonfirmasi
+I049,A11,Teman sekolah,T2,Luring,-,3,2,5,1,Belum terkonfirmasi
+I049,A12,Admin grup daring,T2,Daring,Facebook,5,3,2,0,Terkonfirmasi
+I049,A15,Teman grup daring,T2,Luring,-,3,4,2,0,Belum terkonfirmasi
+I049,A01,Keluarga inti,T3,Luring,-,5,3,2,0,Terkonfirmasi
+I049,A02,Keluarga inti,T3,Luring,-,4,5,4,0,Belum pasti
+I049,A03,Pendamping (lapas),T3,Daring + luring,Instagram,3,2,5,0,Belum pasti
+I049,A05,Admin grup daring,T3,Daring,Facebook,5,5,4,0,Belum terkonfirmasi
+I049,A06,Pendamping (lapas),T3,Luring,-,2,3,3,0,Terkonfirmasi
+I049,A07,Keluarga inti,T3,Luring,-,5,5,2,0,Belum terkonfirmasi
+I049,A08,Teman grup daring,T3,Luring,-,2,4,5,1,Belum pasti
+I049,A11,Teman sekolah,T3,Daring,Facebook,4,2,4,0,Belum terkonfirmasi
+I049,A13,Rekan kerja,T3,Luring,-,2,5,2,1,Belum terkonfirmasi
+I049,A14,Rekan kerja,T3,Luring,-,2,5,4,0,Belum pasti
+I049,A15,Teman grup daring,T3,Luring,-,5,5,2,1,Terkonfirmasi
+I050,A01,Guru kajian,T1,Luring,-,3,4,3,1,Belum pasti
+I050,A02,Rekan kerja,T1,Luring,-,4,3,2,0,Terkonfirmasi
+I050,A03,Teman sekolah,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I050,A04,Guru kajian,T1,Luring,-,5,5,5,1,Terkonfirmasi
+I050,A05,Teman sekolah,T1,Luring,-,2,2,4,1,Belum terkonfirmasi
+I050,A06,Guru kajian,T1,Luring,-,2,3,4,0,Terkonfirmasi
+I050,A08,Guru kajian,T1,Luring,-,5,5,2,1,Belum pasti
+I050,A10,Guru kajian,T1,Luring,-,4,4,3,1,Belum pasti
+I050,A11,Guru kajian,T1,Luring,-,3,5,2,1,Belum terkonfirmasi
+I050,A12,Admin grup daring,T1,Luring,-,4,5,5,0,Belum pasti
+I050,A14,Teman sekolah,T1,Luring,-,4,2,4,1,Terkonfirmasi
+I050,A15,Pendamping (lapas),T1,Luring,-,3,3,3,1,Terkonfirmasi
+I050,A01,Guru kajian,T2,Daring,Instagram,3,5,2,1,Terkonfirmasi
+I050,A02,Rekan kerja,T2,Daring,Instagram,4,2,2,1,Terkonfirmasi
+I050,A04,Guru kajian,T2,Daring,Facebook,3,2,5,0,Belum pasti
+I050,A05,Teman sekolah,T2,Daring + luring,Twitter,3,5,3,1,Terkonfirmasi
+I050,A06,Guru kajian,T2,Daring + luring,Facebook,2,2,5,1,Terkonfirmasi
+I050,A07,Admin grup daring,T2,Luring,-,5,4,4,1,Terkonfirmasi
+I050,A08,Guru kajian,T2,Daring,Instagram,3,3,3,1,Terkonfirmasi
+I050,A09,Admin grup daring,T2,Daring,Instagram,5,3,5,1,Belum pasti
+I050,A12,Admin grup daring,T2,Luring,-,3,2,3,1,Terkonfirmasi
+I050,A13,Teman grup daring,T2,Daring,Facebook,3,4,2,0,Belum terkonfirmasi
+I050,A14,Teman sekolah,T2,Luring,-,2,5,3,0,Belum terkonfirmasi
+I050,A15,Pendamping (lapas),T2,Daring,Instagram,2,5,5,1,Terkonfirmasi
+I050,A02,Rekan kerja,T3,Luring,-,2,5,4,1,Belum pasti
+I050,A03,Teman sekolah,T3,Luring,-,3,2,3,1,Terkonfirmasi
+I050,A07,Admin grup daring,T3,Luring,-,2,5,2,0,Terkonfirmasi
+I050,A08,Guru kajian,T3,Luring,-,5,3,2,1,Belum pasti
+I050,A09,Admin grup daring,T3,Daring,Twitter,3,2,3,1,Belum terkonfirmasi
+I050,A10,Guru kajian,T3,Daring,Twitter,5,3,2,1,Terkonfirmasi
+I050,A11,Guru kajian,T3,Luring,-,5,3,3,0,Belum terkonfirmasi
+I050,A12,Admin grup daring,T3,Daring,Instagram,2,4,3,0,Belum pasti
+I050,A13,Teman grup daring,T3,Daring + luring,Facebook,3,3,3,0,Terkonfirmasi
+I050,A14,Teman sekolah,T3,Daring,Facebook,3,3,5,0,Belum pasti
+I051,A01,Keluarga inti,T1,Luring,-,4,3,2,1,Belum terkonfirmasi
+I051,A02,Admin grup daring,T1,Luring,-,4,3,2,1,Belum terkonfirmasi
+I051,A03,Teman sekolah,T1,Luring,-,3,3,3,0,Terkonfirmasi
+I051,A04,Teman grup daring,T1,Luring,-,4,3,3,1,Belum pasti
+I051,A05,Teman grup daring,T1,Daring,Facebook,5,5,5,0,Terkonfirmasi
+I051,A07,Teman grup daring,T1,Luring,-,3,5,3,0,Belum pasti
+I051,A08,Keluarga inti,T1,Luring,-,2,5,4,1,Belum terkonfirmasi
+I051,A10,Admin grup daring,T1,Luring,-,5,5,3,0,Terkonfirmasi
+I051,A11,Keluarga inti,T1,Luring,-,4,2,5,0,Terkonfirmasi
+I051,A04,Teman grup daring,T2,Daring,Facebook,4,2,4,1,Terkonfirmasi
+I051,A05,Teman grup daring,T2,Daring,Facebook,2,2,3,1,Belum terkonfirmasi
+I051,A06,Rekan kerja,T2,Daring,Twitter,3,4,3,1,Terkonfirmasi
+I051,A08,Keluarga inti,T2,Daring,Facebook,4,5,3,0,Belum terkonfirmasi
+I051,A09,Guru kajian,T2,Daring,Instagram,4,2,2,1,Terkonfirmasi
+I051,A12,Admin grup daring,T2,Luring,-,5,5,3,1,Belum terkonfirmasi
+I051,A01,Keluarga inti,T3,Daring,Instagram,3,2,4,1,Terkonfirmasi
+I051,A02,Admin grup daring,T3,Luring,-,3,2,3,1,Terkonfirmasi
+I051,A04,Teman grup daring,T3,Luring,-,5,2,4,0,Terkonfirmasi
+I051,A05,Teman grup daring,T3,Luring,-,2,4,2,0,Terkonfirmasi
+I051,A06,Rekan kerja,T3,Luring,-,3,5,2,1,Belum terkonfirmasi
+I051,A07,Teman grup daring,T3,Luring,-,5,2,4,1,Belum terkonfirmasi
+I051,A08,Keluarga inti,T3,Daring,Facebook,3,5,5,1,Belum pasti
+I051,A10,Admin grup daring,T3,Daring,Instagram,2,4,3,1,Belum pasti
+I051,A11,Keluarga inti,T3,Daring,Twitter,2,5,3,1,Belum pasti
+I051,A12,Admin grup daring,T3,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I052,A02,Teman sekolah,T1,Luring,-,2,2,2,0,Belum terkonfirmasi
+I052,A03,Teman sekolah,T1,Luring,-,5,5,3,1,Belum terkonfirmasi
+I052,A04,Pendamping (lapas),T1,Luring,-,2,4,5,1,Terkonfirmasi
+I052,A06,Admin grup daring,T1,Daring,Facebook,2,4,2,0,Terkonfirmasi
+I052,A07,Pendamping (lapas),T1,Daring,Twitter,4,2,2,0,Belum pasti
+I052,A08,Keluarga inti,T1,Luring,-,3,5,2,1,Terkonfirmasi
+I052,A09,Pendamping (lapas),T1,Luring,-,5,3,5,0,Terkonfirmasi
+I052,A10,Teman sekolah,T1,Luring,-,3,4,4,1,Terkonfirmasi
+I052,A11,Teman sekolah,T1,Luring,-,4,5,5,0,Belum pasti
+I052,A13,Teman grup daring,T1,Luring,-,3,3,4,1,Terkonfirmasi
+I052,A14,Rekan kerja,T1,Luring,-,3,2,5,1,Terkonfirmasi
+I052,A01,Admin grup daring,T2,Daring + luring,Twitter,2,2,2,0,Belum terkonfirmasi
+I052,A02,Teman sekolah,T2,Luring,-,3,4,4,0,Terkonfirmasi
+I052,A03,Teman sekolah,T2,Daring,Facebook,2,2,4,1,Terkonfirmasi
+I052,A04,Pendamping (lapas),T2,Daring,Twitter,2,2,2,0,Terkonfirmasi
+I052,A05,Guru kajian,T2,Luring,-,2,2,5,0,Belum terkonfirmasi
+I052,A06,Admin grup daring,T2,Daring + luring,Twitter,3,5,5,1,Terkonfirmasi
+I052,A07,Pendamping (lapas),T2,Daring,Twitter,4,3,2,0,Terkonfirmasi
+I052,A10,Teman sekolah,T2,Luring,-,2,5,4,0,Terkonfirmasi
+I052,A11,Teman sekolah,T2,Daring,Twitter,5,2,3,0,Belum terkonfirmasi
+I052,A12,Teman sekolah,T2,Daring,Twitter,2,5,2,0,Terkonfirmasi
+I052,A13,Teman grup daring,T2,Daring + luring,Twitter,5,3,5,0,Belum terkonfirmasi
+I052,A14,Rekan kerja,T2,Luring,-,4,2,5,0,Terkonfirmasi
+I052,A15,Teman sekolah,T2,Daring,Instagram,5,4,5,1,Belum pasti
+I052,A01,Admin grup daring,T3,Luring,-,2,2,4,1,Terkonfirmasi
+I052,A03,Teman sekolah,T3,Luring,-,2,5,3,1,Terkonfirmasi
+I052,A05,Guru kajian,T3,Daring,Facebook,3,5,2,1,Belum pasti
+I052,A07,Pendamping (lapas),T3,Daring,Twitter,2,4,3,1,Terkonfirmasi
+I052,A08,Keluarga inti,T3,Luring,-,5,2,2,0,Terkonfirmasi
+I052,A09,Pendamping (lapas),T3,Luring,-,5,5,2,0,Belum terkonfirmasi
+I052,A10,Teman sekolah,T3,Luring,-,5,3,3,1,Terkonfirmasi
+I052,A13,Teman grup daring,T3,Luring,-,3,3,4,0,Terkonfirmasi
+I053,A01,Teman sekolah,T1,Luring,-,4,3,5,0,Belum pasti
+I053,A02,Teman sekolah,T1,Luring,-,3,2,2,1,Belum pasti
+I053,A03,Rekan kerja,T1,Luring,-,3,4,2,0,Terkonfirmasi
+I053,A04,Guru kajian,T1,Daring + luring,Instagram,2,2,4,1,Terkonfirmasi
+I053,A05,Admin grup daring,T1,Daring,Facebook,2,3,5,0,Belum terkonfirmasi
+I053,A07,Admin grup daring,T1,Luring,-,2,3,2,1,Belum terkonfirmasi
+I053,A08,Keluarga inti,T1,Daring,Twitter,2,3,4,0,Belum pasti
+I053,A09,Keluarga inti,T1,Luring,-,3,3,3,1,Belum terkonfirmasi
+I053,A10,Pendamping (lapas),T1,Daring + luring,Twitter,2,5,5,1,Terkonfirmasi
+I053,A11,Pendamping (lapas),T1,Luring,-,3,5,4,1,Belum terkonfirmasi
+I053,A12,Rekan kerja,T1,Luring,-,5,3,2,1,Terkonfirmasi
+I053,A13,Rekan kerja,T1,Luring,-,5,3,5,1,Belum pasti
+I053,A01,Teman sekolah,T2,Daring + luring,Facebook,4,3,5,1,Belum pasti
+I053,A02,Teman sekolah,T2,Daring,Instagram,5,4,4,0,Belum pasti
+I053,A04,Guru kajian,T2,Daring,Twitter,2,2,4,0,Terkonfirmasi
+I053,A05,Admin grup daring,T2,Luring,-,3,2,4,0,Terkonfirmasi
+I053,A07,Admin grup daring,T2,Daring,Facebook,4,3,4,0,Terkonfirmasi
+I053,A09,Keluarga inti,T2,Daring,Instagram,5,3,4,1,Belum pasti
+I053,A12,Rekan kerja,T2,Daring,Twitter,2,3,5,0,Terkonfirmasi
+I053,A13,Rekan kerja,T2,Luring,-,2,4,3,1,Belum terkonfirmasi
+I053,A02,Teman sekolah,T3,Daring,Twitter,3,2,5,0,Terkonfirmasi
+I053,A03,Rekan kerja,T3,Luring,-,3,3,2,1,Belum pasti
+I053,A05,Admin grup daring,T3,Luring,-,3,4,3,0,Terkonfirmasi
+I053,A06,Teman grup daring,T3,Daring,Instagram,4,4,5,1,Terkonfirmasi
+I053,A07,Admin grup daring,T3,Daring + luring,Facebook,3,4,2,1,Terkonfirmasi
+I053,A08,Keluarga inti,T3,Luring,-,2,2,2,0,Belum pasti
+I053,A11,Pendamping (lapas),T3,Luring,-,2,2,3,0,Belum terkonfirmasi
+I053,A12,Rekan kerja,T3,Luring,-,5,5,3,1,Belum terkonfirmasi
+I054,A01,Keluarga inti,T1,Luring,-,2,5,5,1,Belum terkonfirmasi
+I054,A02,Teman sekolah,T1,Luring,-,4,4,2,1,Terkonfirmasi
+I054,A03,Admin grup daring,T1,Luring,-,4,5,5,1,Terkonfirmasi
+I054,A04,Guru kajian,T1,Luring,-,5,3,3,1,Terkonfirmasi
+I054,A06,Guru kajian,T1,Luring,-,2,2,3,1,Terkonfirmasi
+I054,A07,Keluarga inti,T1,Luring,-,3,4,5,1,Terkonfirmasi
+I054,A08,Pendamping (lapas),T1,Luring,-,3,3,5,1,Belum pasti
+I054,A09,Teman grup daring,T1,Luring,-,5,5,5,0,Belum pasti
+I054,A10,Keluarga inti,T1,Luring,-,5,5,4,1,Terkonfirmasi
+I054,A11,Teman grup daring,T1,Daring,Instagram,4,3,3,1,Belum terkonfirmasi
+I054,A12,Pendamping (lapas),T1,Luring,-,3,4,3,1,Belum terkonfirmasi
+I054,A13,Teman grup daring,T1,Luring,-,5,3,3,0,Terkonfirmasi
+I054,A14,Guru kajian,T1,Luring,-,5,2,4,1,Belum pasti
+I054,A01,Keluarga inti,T2,Daring,Instagram,4,5,4,1,Belum pasti
+I054,A02,Teman sekolah,T2,Daring,Facebook,4,3,5,0,Belum terkonfirmasi
+I054,A03,Admin grup daring,T2,Luring,-,4,3,5,0,Belum terkonfirmasi
+I054,A05,Keluarga inti,T2,Daring,Twitter,4,4,3,0,Belum pasti
+I054,A06,Guru kajian,T2,Daring,Instagram,3,3,5,0,Terkonfirmasi
+I054,A07,Keluarga inti,T2,Daring,Twitter,2,5,2,1,Terkonfirmasi
+I054,A10,Keluarga inti,T2,Luring,-,4,3,4,0,Belum terkonfirmasi
+I054,A12,Pendamping (lapas),T2,Daring + luring,Instagram,3,5,2,1,Terkonfirmasi
+I054,A13,Teman grup daring,T2,Daring,Instagram,4,4,3,0,Belum pasti
+I054,A14,Guru kajian,T2,Daring + luring,Facebook,2,2,5,0,Terkonfirmasi
+I054,A01,Keluarga inti,T3,Luring,-,4,4,5,0,Terkonfirmasi
+I054,A02,Teman sekolah,T3,Luring,-,3,5,4,0,Terkonfirmasi
+I054,A03,Admin grup daring,T3,Daring,Facebook,3,5,2,0,Belum terkonfirmasi
+I054,A07,Keluarga inti,T3,Daring,Instagram,3,3,3,1,Terkonfirmasi
+I054,A08,Pendamping (lapas),T3,Luring,-,5,5,3,0,Terkonfirmasi
+I054,A09,Teman grup daring,T3,Daring + luring,Instagram,5,4,4,1,Terkonfirmasi
+I054,A10,Keluarga inti,T3,Luring,-,3,5,5,1,Belum pasti
+I054,A12,Pendamping (lapas),T3,Luring,-,3,3,2,1,Belum terkonfirmasi
+I054,A13,Teman grup daring,T3,Luring,-,4,2,4,1,Terkonfirmasi
+I055,A01,Rekan kerja,T1,Luring,-,2,5,2,0,Terkonfirmasi
+I055,A02,Teman sekolah,T1,Daring,Facebook,4,5,4,0,Belum terkonfirmasi
+I055,A03,Rekan kerja,T1,Luring,-,3,3,2,0,Terkonfirmasi
+I055,A04,Teman grup daring,T1,Luring,-,4,3,2,1,Terkonfirmasi
+I055,A06,Teman grup daring,T1,Luring,-,2,3,4,0,Terkonfirmasi
+I055,A07,Teman grup daring,T1,Luring,-,5,4,2,1,Terkonfirmasi
+I055,A08,Teman sekolah,T1,Luring,-,4,2,2,1,Belum terkonfirmasi
+I055,A01,Rekan kerja,T2,Luring,-,5,5,3,1,Belum pasti
+I055,A02,Teman sekolah,T2,Luring,-,3,4,5,0,Belum pasti
+I055,A03,Rekan kerja,T2,Daring + luring,Twitter,5,3,4,1,Terkonfirmasi
+I055,A04,Teman grup daring,T2,Daring,Instagram,3,4,4,1,Belum pasti
+I055,A05,Admin grup daring,T2,Luring,-,2,4,4,0,Belum pasti
+I055,A06,Teman grup daring,T2,Daring + luring,Facebook,4,4,5,1,Terkonfirmasi
+I055,A07,Teman grup daring,T2,Daring,Instagram,4,2,5,0,Belum pasti
+I055,A08,Teman sekolah,T2,Luring,-,5,5,4,0,Terkonfirmasi
+I055,A09,Admin grup daring,T2,Daring,Instagram,3,4,5,0,Belum terkonfirmasi
+I055,A01,Rekan kerja,T3,Daring,Facebook,3,3,4,0,Terkonfirmasi
+I055,A02,Teman sekolah,T3,Luring,-,4,4,3,1,Terkonfirmasi
+I055,A04,Teman grup daring,T3,Luring,-,2,4,4,1,Belum terkonfirmasi
+I055,A06,Teman grup daring,T3,Luring,-,2,2,5,0,Belum pasti
+I055,A07,Teman grup daring,T3,Luring,-,3,2,4,0,Terkonfirmasi
+I055,A08,Teman sekolah,T3,Daring,Twitter,3,4,3,1,Belum pasti
+I055,A09,Admin grup daring,T3,Luring,-,3,5,2,1,Belum terkonfirmasi
+I056,A01,Admin grup daring,T1,Luring,-,5,3,5,1,Belum pasti
+I056,A02,Admin grup daring,T1,Luring,-,5,4,2,0,Belum pasti
+I056,A04,Guru kajian,T1,Luring,-,3,4,2,0,Belum terkonfirmasi
+I056,A05,Teman grup daring,T1,Daring,Instagram,3,5,3,0,Terkonfirmasi
+I056,A06,Teman grup daring,T1,Luring,-,4,4,4,1,Terkonfirmasi
+I056,A07,Guru kajian,T1,Luring,-,2,5,5,1,Belum terkonfirmasi
+I056,A09,Teman sekolah,T1,Daring,Instagram,4,5,4,1,Belum pasti
+I056,A10,Admin grup daring,T1,Luring,-,2,2,3,1,Belum terkonfirmasi
+I056,A11,Teman grup daring,T1,Luring,-,4,2,2,1,Terkonfirmasi
+I056,A12,Keluarga inti,T1,Luring,-,2,2,3,0,Belum terkonfirmasi
+I056,A14,Rekan kerja,T1,Daring + luring,Instagram,4,4,4,1,Terkonfirmasi
+I056,A01,Admin grup daring,T2,Luring,-,2,5,4,1,Belum pasti
+I056,A02,Admin grup daring,T2,Luring,-,5,5,4,1,Belum pasti
+I056,A04,Guru kajian,T2,Luring,-,4,4,5,0,Terkonfirmasi
+I056,A05,Teman grup daring,T2,Luring,-,2,3,2,0,Terkonfirmasi
+I056,A06,Teman grup daring,T2,Luring,-,2,2,4,1,Belum pasti
+I056,A07,Guru kajian,T2,Luring,-,5,3,4,0,Belum pasti
+I056,A10,Admin grup daring,T2,Luring,-,3,3,5,1,Belum terkonfirmasi
+I056,A12,Keluarga inti,T2,Luring,-,5,5,4,1,Belum terkonfirmasi
+I056,A13,Pendamping (lapas),T2,Daring,Facebook,5,5,5,1,Belum terkonfirmasi
+I056,A14,Rekan kerja,T2,Daring,Facebook,5,4,3,1,Belum terkonfirmasi
+I056,A01,Admin grup daring,T3,Luring,-,4,2,2,0,Terkonfirmasi
+I056,A02,Admin grup daring,T3,Luring,-,3,4,2,1,Terkonfirmasi
+I056,A06,Teman grup daring,T3,Luring,-,3,3,3,0,Belum pasti
+I056,A08,Keluarga inti,T3,Luring,-,3,5,4,1,Belum pasti
+I056,A10,Admin grup daring,T3,Luring,-,3,2,3,1,Belum pasti
+I056,A11,Teman grup daring,T3,Luring,-,3,4,2,1,Belum pasti
+I056,A14,Rekan kerja,T3,Luring,-,3,4,5,1,Terkonfirmasi
+I057,A01,Pendamping (lapas),T1,Luring,-,5,4,2,0,Belum terkonfirmasi
+I057,A02,Keluarga inti,T1,Luring,-,4,3,4,1,Terkonfirmasi
+I057,A04,Pendamping (lapas),T1,Luring,-,5,3,2,1,Terkonfirmasi
+I057,A05,Keluarga inti,T1,Luring,-,4,3,5,0,Terkonfirmasi
+I057,A07,Rekan kerja,T1,Luring,-,5,4,2,1,Terkonfirmasi
+I057,A08,Pendamping (lapas),T1,Daring,Twitter,2,3,3,1,Belum terkonfirmasi
+I057,A09,Guru kajian,T1,Luring,-,5,4,4,0,Terkonfirmasi
+I057,A11,Keluarga inti,T1,Luring,-,5,2,5,0,Belum pasti
+I057,A12,Rekan kerja,T1,Luring,-,4,2,3,0,Terkonfirmasi
+I057,A04,Pendamping (lapas),T2,Luring,-,2,5,2,1,Belum terkonfirmasi
+I057,A05,Keluarga inti,T2,Luring,-,4,3,5,1,Terkonfirmasi
+I057,A06,Admin grup daring,T2,Luring,-,5,4,4,0,Belum terkonfirmasi
+I057,A09,Guru kajian,T2,Luring,-,3,3,5,1,Belum pasti
+I057,A10,Admin grup daring,T2,Daring + luring,Twitter,4,2,3,1,Belum pasti
+I057,A12,Rekan kerja,T2,Luring,-,3,2,2,0,Terkonfirmasi
+I057,A04,Pendamping (lapas),T3,Daring,Facebook,3,3,2,0,Terkonfirmasi
+I057,A06,Admin grup daring,T3,Daring,Facebook,5,2,2,1,Terkonfirmasi
+I057,A07,Rekan kerja,T3,Luring,-,2,5,4,0,Belum pasti
+I057,A08,Pendamping (lapas),T3,Luring,-,2,4,4,1,Belum terkonfirmasi
+I057,A09,Guru kajian,T3,Luring,-,5,2,5,0,Terkonfirmasi
+I057,A11,Keluarga inti,T3,Luring,-,2,2,4,0,Belum pasti
+I057,A12,Rekan kerja,T3,Luring,-,4,3,5,1,Terkonfirmasi
+I058,A01,Guru kajian,T1,Luring,-,5,4,3,0,Belum pasti
+I058,A02,Pendamping (lapas),T1,Luring,-,3,5,2,0,Terkonfirmasi
+I058,A03,Teman sekolah,T1,Luring,-,2,3,2,1,Belum terkonfirmasi
+I058,A04,Pendamping (lapas),T1,Daring,Instagram,4,3,3,1,Belum terkonfirmasi
+I058,A05,Teman sekolah,T1,Luring,-,5,4,2,1,Terkonfirmasi
+I058,A08,Rekan kerja,T1,Luring,-,5,3,2,1,Terkonfirmasi
+I058,A12,Guru kajian,T1,Luring,-,2,2,4,1,Terkonfirmasi
+I058,A13,Keluarga inti,T1,Luring,-,5,5,2,0,Terkonfirmasi
+I058,A14,Admin grup daring,T1,Luring,-,4,4,2,1,Belum terkonfirmasi
+I058,A15,Guru kajian,T1,Luring,-,3,4,3,0,Terkonfirmasi
+I058,A01,Guru kajian,T2,Luring,-,2,5,3,0,Terkonfirmasi
+I058,A03,Teman sekolah,T2,Daring + luring,Facebook,2,2,3,1,Belum pasti
+I058,A04,Pendamping (lapas),T2,Luring,-,3,4,4,0,Belum pasti
+I058,A06,Teman sekolah,T2,Daring + luring,Instagram,2,3,3,1,Belum pasti
+I058,A07,Guru kajian,T2,Daring,Facebook,4,3,3,0,Belum terkonfirmasi
+I058,A08,Rekan kerja,T2,Daring,Twitter,4,3,5,0,Belum pasti
+I058,A09,Rekan kerja,T2,Daring,Twitter,4,4,4,0,Belum pasti
+I058,A10,Keluarga inti,T2,Luring,-,2,4,2,1,Belum pasti
+I058,A12,Guru kajian,T2,Daring,Twitter,4,5,4,1,Belum terkonfirmasi
+I058,A13,Keluarga inti,T2,Luring,-,4,2,2,1,Terkonfirmasi
+I058,A14,Admin grup daring,T2,Luring,-,2,2,5,1,Belum pasti
+I058,A15,Guru kajian,T2,Daring,Twitter,3,3,5,1,Belum terkonfirmasi
+I058,A02,Pendamping (lapas),T3,Luring,-,3,5,4,0,Belum pasti
+I058,A03,Teman sekolah,T3,Luring,-,2,2,5,0,Terkonfirmasi
+I058,A04,Pendamping (lapas),T3,Luring,-,3,2,3,1,Terkonfirmasi
+I058,A07,Guru kajian,T3,Daring,Facebook,2,3,3,0,Terkonfirmasi
+I058,A08,Rekan kerja,T3,Luring,-,5,5,3,0,Belum terkonfirmasi
+I058,A09,Rekan kerja,T3,Daring,Facebook,5,2,4,1,Terkonfirmasi
+I058,A10,Keluarga inti,T3,Daring + luring,Instagram,2,2,5,1,Belum pasti
+I058,A11,Keluarga inti,T3,Daring,Facebook,3,3,4,1,Belum terkonfirmasi
+I058,A12,Guru kajian,T3,Luring,-,5,5,2,0,Belum terkonfirmasi
+I058,A13,Keluarga inti,T3,Luring,-,2,3,4,0,Terkonfirmasi
+I058,A15,Guru kajian,T3,Daring + luring,Instagram,3,2,3,0,Terkonfirmasi
+I059,A01,Pendamping (lapas),T1,Luring,-,4,4,2,1,Terkonfirmasi
+I059,A02,Guru kajian,T1,Luring,-,2,3,4,1,Terkonfirmasi
+I059,A03,Pendamping (lapas),T1,Luring,-,5,4,3,1,Terkonfirmasi
+I059,A04,Guru kajian,T1,Luring,-,2,3,3,0,Belum pasti
+I059,A05,Guru kajian,T1,Luring,-,4,3,3,1,Terkonfirmasi
+I059,A06,Keluarga inti,T1,Luring,-,3,3,4,1,Terkonfirmasi
+I059,A07,Pendamping (lapas),T1,Luring,-,4,5,3,0,Belum terkonfirmasi
+I059,A08,Teman sekolah,T1,Luring,-,5,2,5,1,Terkonfirmasi
+I059,A09,Teman sekolah,T1,Luring,-,3,3,5,1,Terkonfirmasi
+I059,A01,Pendamping (lapas),T2,Luring,-,2,3,3,0,Terkonfirmasi
+I059,A02,Guru kajian,T2,Daring,Instagram,3,4,2,0,Belum terkonfirmasi
+I059,A03,Pendamping (lapas),T2,Daring,Facebook,2,4,5,0,Terkonfirmasi
+I059,A04,Guru kajian,T2,Daring + luring,Facebook,5,3,3,0,Belum pasti
+I059,A01,Pendamping (lapas),T3,Daring,Instagram,2,3,5,0,Belum terkonfirmasi
+I059,A02,Guru kajian,T3,Luring,-,2,5,4,1,Terkonfirmasi
+I059,A03,Pendamping (lapas),T3,Daring,Instagram,3,4,4,0,Belum terkonfirmasi
+I059,A05,Guru kajian,T3,Daring,Twitter,2,4,5,0,Belum pasti
+I059,A06,Keluarga inti,T3,Daring,Twitter,3,5,5,1,Terkonfirmasi
+I059,A07,Pendamping (lapas),T3,Daring,Twitter,3,3,2,0,Terkonfirmasi
+I059,A08,Teman sekolah,T3,Luring,-,3,5,2,0,Belum terkonfirmasi
+I059,A09,Teman sekolah,T3,Daring + luring,Instagram,3,2,5,1,Terkonfirmasi
+I060,A01,Pendamping (lapas),T1,Luring,-,5,4,3,0,Terkonfirmasi
+I060,A03,Teman grup daring,T1,Luring,-,3,2,5,1,Belum terkonfirmasi
+I060,A04,Pendamping (lapas),T1,Luring,-,3,2,3,1,Belum pasti
+I060,A06,Teman sekolah,T1,Daring + luring,Facebook,2,5,3,0,Belum pasti
+I060,A08,Keluarga inti,T1,Luring,-,2,3,4,0,Terkonfirmasi
+I060,A09,Pendamping (lapas),T1,Luring,-,5,4,3,1,Belum pasti
+I060,A10,Keluarga inti,T1,Luring,-,2,5,5,0,Terkonfirmasi
+I060,A11,Teman grup daring,T1,Luring,-,3,3,5,1,Terkonfirmasi
+I060,A12,Guru kajian,T1,Luring,-,5,5,4,1,Belum pasti
+I060,A15,Admin grup daring,T1,Daring,Twitter,3,4,2,1,Terkonfirmasi
+I060,A01,Pendamping (lapas),T2,Daring,Instagram,3,5,2,1,Belum terkonfirmasi
+I060,A02,Keluarga inti,T2,Daring + luring,Instagram,2,4,2,1,Terkonfirmasi
+I060,A05,Pendamping (lapas),T2,Daring,Instagram,4,2,2,1,Belum terkonfirmasi
+I060,A06,Teman sekolah,T2,Luring,-,5,2,2,1,Belum terkonfirmasi
+I060,A07,Rekan kerja,T2,Luring,-,4,5,5,1,Terkonfirmasi
+I060,A08,Keluarga inti,T2,Daring,Instagram,4,5,4,1,Belum pasti
+I060,A09,Pendamping (lapas),T2,Daring + luring,Instagram,2,4,5,1,Terkonfirmasi
+I060,A10,Keluarga inti,T2,Daring,Instagram,5,3,2,1,Belum terkonfirmasi
+I060,A11,Teman grup daring,T2,Daring,Twitter,5,2,3,1,Terkonfirmasi
+I060,A12,Guru kajian,T2,Daring,Twitter,3,4,5,1,Terkonfirmasi
+I060,A13,Guru kajian,T2,Daring,Twitter,4,2,5,1,Belum pasti
+I060,A15,Admin grup daring,T2,Luring,-,4,5,3,1,Belum pasti
+I060,A01,Pendamping (lapas),T3,Luring,-,3,3,5,1,Terkonfirmasi
+I060,A02,Keluarga inti,T3,Daring,Twitter,3,2,3,0,Terkonfirmasi
+I060,A04,Pendamping (lapas),T3,Daring + luring,Instagram,2,4,2,0,Belum pasti
+I060,A05,Pendamping (lapas),T3,Daring + luring,Facebook,3,4,2,1,Belum terkonfirmasi
+I060,A07,Rekan kerja,T3,Luring,-,4,5,5,1,Terkonfirmasi
+I060,A08,Keluarga inti,T3,Daring,Facebook,5,4,5,1,Belum pasti
+I060,A10,Keluarga inti,T3,Daring,Instagram,5,2,2,0,Belum pasti
+I060,A12,Guru kajian,T3,Daring,Instagram,3,5,4,1,Terkonfirmasi
+I060,A14,Teman grup daring,T3,Luring,-,5,4,2,1,Terkonfirmasi
+I060,A15,Admin grup daring,T3,Luring,-,5,4,5,0,Belum pasti
+I061,A02,Admin grup daring,T1,Luring,-,2,2,4,0,Terkonfirmasi
+I061,A03,Pendamping (lapas),T1,Luring,-,4,5,4,0,Terkonfirmasi
+I061,A05,Teman grup daring,T1,Luring,-,5,2,5,1,Terkonfirmasi
+I061,A06,Admin grup daring,T1,Luring,-,3,3,4,1,Belum terkonfirmasi
+I061,A07,Teman sekolah,T1,Luring,-,2,5,3,0,Belum pasti
+I061,A09,Rekan kerja,T1,Luring,-,3,2,4,0,Terkonfirmasi
+I061,A01,Guru kajian,T2,Luring,-,3,2,4,0,Terkonfirmasi
+I061,A02,Admin grup daring,T2,Luring,-,4,3,5,1,Belum terkonfirmasi
+I061,A03,Pendamping (lapas),T2,Luring,-,3,5,2,0,Terkonfirmasi
+I061,A04,Admin grup daring,T2,Luring,-,5,2,4,0,Terkonfirmasi
+I061,A08,Teman grup daring,T2,Luring,-,5,4,4,1,Belum pasti
+I061,A09,Rekan kerja,T2,Daring,Twitter,2,5,3,0,Terkonfirmasi
+I061,A01,Guru kajian,T3,Daring,Twitter,2,2,2,0,Belum pasti
+I061,A02,Admin grup daring,T3,Luring,-,2,2,5,0,Belum pasti
+I061,A03,Pendamping (lapas),T3,Luring,-,2,3,2,1,Terkonfirmasi
+I061,A04,Admin grup daring,T3,Luring,-,2,2,5,0,Terkonfirmasi
+I061,A07,Teman sekolah,T3,Daring + luring,Facebook,5,2,2,1,Terkonfirmasi
+I062,A01,Rekan kerja,T1,Daring + luring,Facebook,5,2,5,1,Terkonfirmasi
+I062,A02,Guru kajian,T1,Daring + luring,Instagram,5,3,2,1,Belum pasti
+I062,A04,Teman grup daring,T1,Luring,-,2,2,4,1,Terkonfirmasi
+I062,A06,Pendamping (lapas),T1,Luring,-,4,5,2,0,Terkonfirmasi
+I062,A07,Rekan kerja,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I062,A09,Pendamping (lapas),T1,Luring,-,2,2,4,1,Terkonfirmasi
+I062,A02,Guru kajian,T2,Daring + luring,Twitter,2,5,2,1,Belum pasti
+I062,A04,Teman grup daring,T2,Daring,Facebook,4,3,4,1,Belum terkonfirmasi
+I062,A07,Rekan kerja,T2,Luring,-,3,2,2,1,Belum terkonfirmasi
+I062,A08,Teman grup daring,T2,Luring,-,4,3,5,1,Belum terkonfirmasi
+I062,A01,Rekan kerja,T3,Luring,-,5,3,3,1,Terkonfirmasi
+I062,A02,Guru kajian,T3,Daring,Facebook,4,3,2,1,Terkonfirmasi
+I062,A03,Admin grup daring,T3,Luring,-,3,2,3,0,Belum pasti
+I062,A05,Teman sekolah,T3,Daring,Facebook,2,3,2,0,Belum terkonfirmasi
+I062,A06,Pendamping (lapas),T3,Luring,-,3,2,5,0,Belum terkonfirmasi
+I062,A07,Rekan kerja,T3,Luring,-,3,2,5,1,Belum terkonfirmasi
+I062,A08,Teman grup daring,T3,Luring,-,5,2,3,1,Belum terkonfirmasi
+I062,A09,Pendamping (lapas),T3,Luring,-,2,5,5,1,Belum pasti
+I063,A02,Rekan kerja,T1,Luring,-,5,5,2,0,Terkonfirmasi
+I063,A03,Teman sekolah,T1,Luring,-,2,2,3,1,Terkonfirmasi
+I063,A05,Teman grup daring,T1,Luring,-,2,3,3,1,Terkonfirmasi
+I063,A08,Keluarga inti,T1,Luring,-,5,5,2,1,Belum pasti
+I063,A09,Guru kajian,T1,Luring,-,4,2,5,1,Belum pasti
+I063,A01,Pendamping (lapas),T2,Luring,-,5,3,5,1,Belum terkonfirmasi
+I063,A02,Rekan kerja,T2,Luring,-,2,3,3,1,Terkonfirmasi
+I063,A03,Teman sekolah,T2,Daring,Twitter,2,4,2,0,Terkonfirmasi
+I063,A04,Pendamping (lapas),T2,Luring,-,4,4,2,0,Belum pasti
+I063,A05,Teman grup daring,T2,Daring + luring,Twitter,2,3,4,0,Belum pasti
+I063,A06,Guru kajian,T2,Luring,-,3,2,4,0,Belum terkonfirmasi
+I063,A07,Admin grup daring,T2,Daring,Twitter,2,2,4,1,Belum pasti
+I063,A08,Keluarga inti,T2,Luring,-,5,5,5,1,Belum pasti
+I063,A09,Guru kajian,T2,Luring,-,2,2,2,1,Belum terkonfirmasi
+I063,A01,Pendamping (lapas),T3,Luring,-,2,5,4,0,Terkonfirmasi
+I063,A03,Teman sekolah,T3,Daring,Twitter,5,5,3,0,Belum terkonfirmasi
+I063,A04,Pendamping (lapas),T3,Daring,Twitter,4,2,2,0,Terkonfirmasi
+I063,A05,Teman grup daring,T3,Luring,-,5,4,3,1,Belum pasti
+I063,A06,Guru kajian,T3,Luring,-,5,3,2,0,Belum pasti
+I063,A07,Admin grup daring,T3,Luring,-,2,4,4,1,Terkonfirmasi
+I063,A08,Keluarga inti,T3,Daring + luring,Twitter,3,2,2,1,Terkonfirmasi
+I063,A09,Guru kajian,T3,Luring,-,5,5,5,0,Belum pasti
+I064,A02,Teman sekolah,T1,Luring,-,3,3,2,1,Terkonfirmasi
+I064,A04,Teman grup daring,T1,Luring,-,5,4,2,0,Belum terkonfirmasi
+I064,A05,Rekan kerja,T1,Daring,Facebook,2,4,5,0,Belum pasti
+I064,A06,Teman grup daring,T1,Luring,-,3,5,2,1,Terkonfirmasi
+I064,A07,Guru kajian,T1,Luring,-,2,4,5,0,Terkonfirmasi
+I064,A08,Teman grup daring,T1,Luring,-,4,3,5,1,Terkonfirmasi
+I064,A09,Admin grup daring,T1,Luring,-,2,5,5,0,Belum terkonfirmasi
+I064,A12,Rekan kerja,T1,Luring,-,2,2,4,1,Terkonfirmasi
+I064,A01,Rekan kerja,T2,Luring,-,5,2,4,1,Belum terkonfirmasi
+I064,A02,Teman sekolah,T2,Daring + luring,Facebook,5,2,4,1,Terkonfirmasi
+I064,A03,Keluarga inti,T2,Luring,-,5,2,2,1,Terkonfirmasi
+I064,A04,Teman grup daring,T2,Luring,-,2,3,3,0,Terkonfirmasi
+I064,A05,Rekan kerja,T2,Luring,-,5,5,3,0,Belum terkonfirmasi
+I064,A07,Guru kajian,T2,Luring,-,2,4,5,0,Terkonfirmasi
+I064,A08,Teman grup daring,T2,Luring,-,3,4,4,0,Terkonfirmasi
+I064,A09,Admin grup daring,T2,Luring,-,5,2,3,1,Belum pasti
+I064,A10,Rekan kerja,T2,Luring,-,3,4,3,0,Terkonfirmasi
+I064,A12,Rekan kerja,T2,Daring + luring,Instagram,2,5,5,1,Belum terkonfirmasi
+I064,A01,Rekan kerja,T3,Luring,-,4,5,2,0,Terkonfirmasi
+I064,A02,Teman sekolah,T3,Luring,-,4,5,4,0,Belum terkonfirmasi
+I064,A03,Keluarga inti,T3,Daring + luring,Instagram,4,5,5,1,Terkonfirmasi
+I064,A04,Teman grup daring,T3,Luring,-,2,2,5,1,Terkonfirmasi
+I064,A05,Rekan kerja,T3,Luring,-,5,2,2,0,Belum pasti
+I064,A07,Guru kajian,T3,Luring,-,3,2,2,1,Terkonfirmasi
+I064,A09,Admin grup daring,T3,Daring,Instagram,3,2,4,1,Terkonfirmasi
+I064,A12,Rekan kerja,T3,Luring,-,3,5,4,1,Terkonfirmasi
+I065,A01,Admin grup daring,T1,Luring,-,2,4,3,1,Terkonfirmasi
+I065,A03,Teman sekolah,T1,Luring,-,5,5,2,1,Terkonfirmasi
+I065,A05,Rekan kerja,T1,Luring,-,5,2,3,0,Belum terkonfirmasi
+I065,A07,Teman grup daring,T1,Daring + luring,Instagram,4,3,3,0,Belum pasti
+I065,A08,Rekan kerja,T1,Luring,-,2,2,3,1,Belum terkonfirmasi
+I065,A09,Pendamping (lapas),T1,Luring,-,4,4,3,0,Terkonfirmasi
+I065,A10,Teman sekolah,T1,Luring,-,3,4,4,1,Belum terkonfirmasi
+I065,A11,Admin grup daring,T1,Luring,-,4,3,3,0,Terkonfirmasi
+I065,A01,Admin grup daring,T2,Daring + luring,Facebook,3,2,5,1,Terkonfirmasi
+I065,A03,Teman sekolah,T2,Luring,-,3,3,5,1,Belum pasti
+I065,A04,Guru kajian,T2,Daring + luring,Twitter,2,3,5,1,Belum pasti
+I065,A05,Rekan kerja,T2,Daring,Instagram,2,2,4,1,Belum terkonfirmasi
+I065,A01,Admin grup daring,T3,Daring,Twitter,5,3,2,0,Belum pasti
+I065,A02,Rekan kerja,T3,Daring,Facebook,4,4,4,1,Terkonfirmasi
+I065,A03,Teman sekolah,T3,Daring + luring,Twitter,3,2,5,0,Terkonfirmasi
+I065,A05,Rekan kerja,T3,Luring,-,4,4,5,1,Terkonfirmasi
+I065,A07,Teman grup daring,T3,Daring,Facebook,2,2,3,1,Belum terkonfirmasi
+I065,A09,Pendamping (lapas),T3,Luring,-,5,5,5,0,Terkonfirmasi
+I065,A10,Teman sekolah,T3,Luring,-,2,5,2,0,Belum terkonfirmasi
+I065,A11,Admin grup daring,T3,Daring,Twitter,5,4,3,0,Belum terkonfirmasi
+I066,A01,Keluarga inti,T1,Luring,-,2,4,3,0,Belum terkonfirmasi
+I066,A04,Keluarga inti,T1,Luring,-,3,4,5,0,Belum terkonfirmasi
+I066,A05,Admin grup daring,T1,Daring,Twitter,4,5,5,1,Terkonfirmasi
+I066,A08,Guru kajian,T1,Luring,-,3,2,3,0,Belum terkonfirmasi
+I066,A09,Rekan kerja,T1,Luring,-,5,4,5,1,Belum pasti
+I066,A01,Keluarga inti,T2,Luring,-,2,5,4,1,Terkonfirmasi
+I066,A02,Keluarga inti,T2,Luring,-,2,2,5,0,Terkonfirmasi
+I066,A03,Pendamping (lapas),T2,Luring,-,4,5,5,0,Terkonfirmasi
+I066,A04,Keluarga inti,T2,Luring,-,3,2,2,1,Terkonfirmasi
+I066,A05,Admin grup daring,T2,Daring,Twitter,5,4,5,0,Belum terkonfirmasi
+I066,A07,Pendamping (lapas),T2,Daring,Twitter,4,2,5,1,Belum terkonfirmasi
+I066,A08,Guru kajian,T2,Luring,-,4,5,4,0,Terkonfirmasi
+I066,A09,Rekan kerja,T2,Daring,Instagram,3,5,5,0,Belum terkonfirmasi
+I066,A01,Keluarga inti,T3,Daring + luring,Twitter,5,2,3,1,Terkonfirmasi
+I066,A02,Keluarga inti,T3,Luring,-,2,3,2,0,Terkonfirmasi
+I066,A03,Pendamping (lapas),T3,Luring,-,2,2,2,1,Belum pasti
+I066,A05,Admin grup daring,T3,Luring,-,5,4,4,1,Terkonfirmasi
+I066,A06,Keluarga inti,T3,Luring,-,5,5,3,1,Terkonfirmasi
+I066,A07,Pendamping (lapas),T3,Daring,Twitter,5,5,5,0,Terkonfirmasi
+I066,A09,Rekan kerja,T3,Luring,-,5,2,4,1,Terkonfirmasi
+I067,A01,Teman sekolah,T1,Luring,-,4,3,4,1,Terkonfirmasi
+I067,A02,Teman grup daring,T1,Luring,-,2,5,3,0,Belum terkonfirmasi
+I067,A03,Teman grup daring,T1,Luring,-,3,5,5,0,Belum pasti
+I067,A05,Teman sekolah,T1,Luring,-,2,5,2,1,Terkonfirmasi
+I067,A08,Rekan kerja,T1,Luring,-,3,4,5,1,Belum terkonfirmasi
+I067,A09,Pendamping (lapas),T1,Luring,-,3,4,2,0,Belum terkonfirmasi
+I067,A02,Teman grup daring,T2,Daring + luring,Twitter,3,2,4,1,Belum pasti
+I067,A03,Teman grup daring,T2,Daring + luring,Facebook,2,3,3,1,Terkonfirmasi
+I067,A04,Keluarga inti,T2,Daring,Instagram,5,5,5,1,Belum terkonfirmasi
+I067,A05,Teman sekolah,T2,Daring + luring,Twitter,2,2,3,1,Terkonfirmasi
+I067,A06,Teman grup daring,T2,Daring,Facebook,4,3,5,1,Belum pasti
+I067,A07,Keluarga inti,T2,Daring + luring,Instagram,5,4,5,1,Belum terkonfirmasi
+I067,A08,Rekan kerja,T2,Luring,-,3,5,4,1,Belum terkonfirmasi
+I067,A09,Pendamping (lapas),T2,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I067,A01,Teman sekolah,T3,Luring,-,4,5,2,0,Terkonfirmasi
+I067,A02,Teman grup daring,T3,Luring,-,2,3,5,1,Terkonfirmasi
+I067,A04,Keluarga inti,T3,Luring,-,4,3,3,0,Terkonfirmasi
+I067,A05,Teman sekolah,T3,Luring,-,5,2,4,1,Belum pasti
+I067,A08,Rekan kerja,T3,Daring,Facebook,5,4,5,0,Terkonfirmasi
+I067,A09,Pendamping (lapas),T3,Luring,-,3,4,3,0,Terkonfirmasi
+I068,A01,Teman sekolah,T1,Luring,-,4,2,5,1,Belum pasti
+I068,A02,Admin grup daring,T1,Luring,-,4,5,2,0,Terkonfirmasi
+I068,A03,Guru kajian,T1,Luring,-,4,4,4,1,Terkonfirmasi
+I068,A04,Rekan kerja,T1,Luring,-,4,3,2,1,Belum terkonfirmasi
+I068,A05,Teman grup daring,T1,Luring,-,3,2,5,1,Belum terkonfirmasi
+I068,A06,Teman sekolah,T1,Daring,Twitter,5,4,4,1,Terkonfirmasi
+I068,A07,Teman sekolah,T1,Luring,-,2,3,3,0,Terkonfirmasi
+I068,A09,Teman sekolah,T1,Luring,-,2,2,5,0,Belum terkonfirmasi
+I068,A10,Guru kajian,T1,Luring,-,4,4,5,1,Belum terkonfirmasi
+I068,A11,Teman sekolah,T1,Luring,-,5,5,4,0,Belum pasti
+I068,A01,Teman sekolah,T2,Daring,Instagram,3,4,2,0,Belum pasti
+I068,A02,Admin grup daring,T2,Daring + luring,Instagram,4,3,4,0,Belum pasti
+I068,A04,Rekan kerja,T2,Daring + luring,Instagram,2,2,3,0,Terkonfirmasi
+I068,A05,Teman grup daring,T2,Luring,-,3,4,3,0,Belum pasti
+I068,A07,Teman sekolah,T2,Luring,-,5,5,4,0,Belum pasti
+I068,A08,Admin grup daring,T2,Luring,-,4,2,4,0,Belum terkonfirmasi
+I068,A09,Teman sekolah,T2,Luring,-,2,5,2,0,Belum pasti
+I068,A10,Guru kajian,T2,Luring,-,2,3,4,1,Belum pasti
+I068,A01,Teman sekolah,T3,Luring,-,3,4,2,1,Terkonfirmasi
+I068,A03,Guru kajian,T3,Luring,-,3,2,3,0,Terkonfirmasi
+I068,A04,Rekan kerja,T3,Luring,-,2,5,3,1,Terkonfirmasi
+I068,A05,Teman grup daring,T3,Daring,Facebook,3,5,3,1,Belum terkonfirmasi
+I068,A07,Teman sekolah,T3,Luring,-,4,2,5,1,Terkonfirmasi
+I068,A08,Admin grup daring,T3,Luring,-,2,2,5,0,Belum terkonfirmasi
+I068,A09,Teman sekolah,T3,Luring,-,4,2,2,0,Belum terkonfirmasi
+I068,A11,Teman sekolah,T3,Luring,-,4,2,3,1,Belum terkonfirmasi
+I069,A01,Teman sekolah,T1,Daring,Facebook,4,5,4,1,Belum pasti
+I069,A03,Teman grup daring,T1,Luring,-,4,2,5,1,Terkonfirmasi
+I069,A07,Guru kajian,T1,Luring,-,5,2,4,0,Belum terkonfirmasi
+I069,A09,Rekan kerja,T1,Luring,-,3,4,2,1,Terkonfirmasi
+I069,A11,Teman sekolah,T1,Luring,-,3,2,2,1,Terkonfirmasi
+I069,A12,Guru kajian,T1,Luring,-,4,2,2,0,Belum terkonfirmasi
+I069,A01,Teman sekolah,T2,Daring,Twitter,3,4,5,1,Terkonfirmasi
+I069,A02,Pendamping (lapas),T2,Daring,Twitter,5,2,4,1,Belum terkonfirmasi
+I069,A04,Teman sekolah,T2,Daring + luring,Instagram,4,4,2,1,Belum pasti
+I069,A05,Admin grup daring,T2,Daring,Twitter,4,5,3,1,Belum pasti
+I069,A08,Admin grup daring,T2,Daring,Facebook,3,3,3,1,Terkonfirmasi
+I069,A09,Rekan kerja,T2,Daring,Instagram,3,5,2,1,Terkonfirmasi
+I069,A10,Keluarga inti,T2,Daring + luring,Instagram,5,3,4,1,Belum pasti
+I069,A11,Teman sekolah,T2,Daring,Facebook,2,5,5,1,Terkonfirmasi
+I069,A12,Guru kajian,T2,Daring + luring,Twitter,3,3,3,0,Terkonfirmasi
+I069,A01,Teman sekolah,T3,Luring,-,5,5,2,0,Belum terkonfirmasi
+I069,A02,Pendamping (lapas),T3,Luring,-,5,5,5,0,Belum pasti
+I069,A03,Teman grup daring,T3,Daring,Facebook,4,4,2,1,Terkonfirmasi
+I069,A07,Guru kajian,T3,Daring,Twitter,2,5,2,0,Belum terkonfirmasi
+I069,A08,Admin grup daring,T3,Daring + luring,Instagram,2,3,4,1,Terkonfirmasi
+I069,A09,Rekan kerja,T3,Luring,-,4,3,2,0,Terkonfirmasi
+I069,A10,Keluarga inti,T3,Luring,-,3,5,2,1,Belum pasti
+I069,A12,Guru kajian,T3,Daring,Facebook,2,5,4,0,Belum pasti
+I069,A13,Pendamping (lapas),T3,Luring,-,2,2,5,1,Terkonfirmasi
+I069,A14,Teman grup daring,T3,Luring,-,4,2,3,1,Belum terkonfirmasi
+I070,A01,Admin grup daring,T1,Luring,-,4,5,5,1,Terkonfirmasi
+I070,A02,Pendamping (lapas),T1,Luring,-,3,2,5,0,Terkonfirmasi
+I070,A03,Pendamping (lapas),T1,Luring,-,2,4,5,1,Terkonfirmasi
+I070,A04,Admin grup daring,T1,Daring,Twitter,2,5,2,1,Terkonfirmasi
+I070,A05,Rekan kerja,T1,Luring,-,5,3,3,1,Terkonfirmasi
+I070,A06,Teman grup daring,T1,Luring,-,3,2,3,1,Terkonfirmasi
+I070,A08,Rekan kerja,T1,Luring,-,4,3,2,0,Belum pasti
+I070,A09,Pendamping (lapas),T1,Luring,-,5,5,4,0,Terkonfirmasi
+I070,A10,Guru kajian,T1,Luring,-,2,3,4,0,Belum pasti
+I070,A01,Admin grup daring,T2,Daring,Twitter,5,2,3,0,Belum pasti
+I070,A02,Pendamping (lapas),T2,Luring,-,3,5,4,0,Belum pasti
+I070,A04,Admin grup daring,T2,Luring,-,3,2,3,1,Belum terkonfirmasi
+I070,A05,Rekan kerja,T2,Luring,-,5,2,2,0,Terkonfirmasi
+I070,A06,Teman grup daring,T2,Luring,-,2,5,3,1,Belum pasti
+I070,A07,Keluarga inti,T2,Luring,-,2,5,2,0,Belum pasti
+I070,A08,Rekan kerja,T2,Luring,-,2,3,2,0,Belum terkonfirmasi
+I070,A09,Pendamping (lapas),T2,Luring,-,4,5,5,0,Belum terkonfirmasi
+I070,A01,Admin grup daring,T3,Luring,-,5,3,2,0,Terkonfirmasi
+I070,A03,Pendamping (lapas),T3,Daring,Facebook,3,3,3,1,Terkonfirmasi
+I070,A04,Admin grup daring,T3,Daring,Facebook,2,5,4,1,Belum terkonfirmasi
+I070,A09,Pendamping (lapas),T3,Daring + luring,Instagram,4,3,5,0,Terkonfirmasi
+I070,A10,Guru kajian,T3,Luring,-,5,2,4,0,Belum pasti
+I071,A02,Guru kajian,T1,Luring,-,3,5,3,1,Terkonfirmasi
+I071,A03,Teman sekolah,T1,Luring,-,4,4,5,1,Terkonfirmasi
+I071,A04,Admin grup daring,T1,Luring,-,2,4,5,0,Belum terkonfirmasi
+I071,A05,Rekan kerja,T1,Luring,-,3,4,3,0,Terkonfirmasi
+I071,A06,Keluarga inti,T1,Luring,-,5,3,5,1,Terkonfirmasi
+I071,A08,Guru kajian,T1,Luring,-,2,4,2,1,Belum terkonfirmasi
+I071,A10,Keluarga inti,T1,Luring,-,2,3,3,1,Belum pasti
+I071,A11,Guru kajian,T1,Luring,-,2,5,4,0,Belum terkonfirmasi
+I071,A12,Teman grup daring,T1,Luring,-,2,5,5,1,Terkonfirmasi
+I071,A13,Guru kajian,T1,Luring,-,2,3,2,0,Belum terkonfirmasi
+I071,A01,Pendamping (lapas),T2,Daring,Instagram,2,3,4,0,Belum terkonfirmasi
+I071,A02,Guru kajian,T2,Daring,Instagram,5,2,2,0,Terkonfirmasi
+I071,A03,Teman sekolah,T2,Luring,-,4,2,5,0,Belum terkonfirmasi
+I071,A08,Guru kajian,T2,Daring,Instagram,2,2,3,1,Belum pasti
+I071,A09,Pendamping (lapas),T2,Daring,Twitter,5,3,3,1,Terkonfirmasi
+I071,A11,Guru kajian,T2,Luring,-,3,3,3,0,Terkonfirmasi
+I071,A12,Teman grup daring,T2,Daring,Instagram,4,4,2,1,Belum terkonfirmasi
+I071,A13,Guru kajian,T2,Daring,Twitter,2,5,4,1,Terkonfirmasi
+I071,A01,Pendamping (lapas),T3,Daring,Twitter,3,2,5,1,Belum pasti
+I071,A03,Teman sekolah,T3,Daring + luring,Twitter,3,3,3,1,Belum pasti
+I071,A05,Rekan kerja,T3,Daring + luring,Twitter,4,5,4,1,Terkonfirmasi
+I071,A06,Keluarga inti,T3,Daring,Instagram,3,3,2,1,Terkonfirmasi
+I071,A08,Guru kajian,T3,Luring,-,4,3,4,1,Belum pasti
+I071,A09,Pendamping (lapas),T3,Luring,-,5,3,5,1,Belum terkonfirmasi
+I071,A10,Keluarga inti,T3,Luring,-,4,4,4,1,Terkonfirmasi
+I071,A11,Guru kajian,T3,Luring,-,3,5,4,0,Terkonfirmasi
+I071,A12,Teman grup daring,T3,Luring,-,2,5,3,1,Belum pasti
+I071,A14,Rekan kerja,T3,Daring + luring,Facebook,5,3,3,0,Belum pasti
+I072,A01,Admin grup daring,T1,Luring,-,5,2,2,0,Terkonfirmasi
+I072,A03,Keluarga inti,T1,Daring,Twitter,4,5,3,1,Belum pasti
+I072,A04,Guru kajian,T1,Daring,Twitter,2,4,4,1,Belum terkonfirmasi
+I072,A08,Keluarga inti,T1,Luring,-,5,5,4,1,Belum terkonfirmasi
+I072,A09,Rekan kerja,T1,Luring,-,3,4,3,0,Terkonfirmasi
+I072,A12,Pendamping (lapas),T1,Luring,-,4,2,3,0,Terkonfirmasi
+I072,A13,Guru kajian,T1,Luring,-,4,2,3,1,Terkonfirmasi
+I072,A01,Admin grup daring,T2,Luring,-,2,3,2,0,Terkonfirmasi
+I072,A02,Keluarga inti,T2,Daring,Facebook,4,4,4,1,Belum terkonfirmasi
+I072,A04,Guru kajian,T2,Luring,-,4,4,5,0,Belum terkonfirmasi
+I072,A07,Rekan kerja,T2,Daring,Facebook,3,5,4,0,Belum pasti
+I072,A08,Keluarga inti,T2,Luring,-,2,2,4,0,Terkonfirmasi
+I072,A10,Pendamping (lapas),T2,Luring,-,5,5,3,0,Terkonfirmasi
+I072,A11,Keluarga inti,T2,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I072,A13,Guru kajian,T2,Luring,-,3,3,3,0,Belum pasti
+I072,A01,Admin grup daring,T3,Luring,-,3,5,4,1,Belum terkonfirmasi
+I072,A02,Keluarga inti,T3,Daring,Instagram,4,4,5,1,Belum pasti
+I072,A03,Keluarga inti,T3,Daring + luring,Twitter,5,4,3,0,Terkonfirmasi
+I072,A04,Guru kajian,T3,Daring,Instagram,2,2,3,0,Belum terkonfirmasi
+I072,A05,Keluarga inti,T3,Luring,-,4,4,2,0,Belum pasti
+I072,A06,Keluarga inti,T3,Luring,-,2,2,3,1,Terkonfirmasi
+I072,A08,Keluarga inti,T3,Luring,-,3,5,3,1,Belum terkonfirmasi
+I072,A09,Rekan kerja,T3,Luring,-,5,5,5,1,Belum terkonfirmasi
+I072,A11,Keluarga inti,T3,Daring,Twitter,2,3,3,1,Terkonfirmasi
+I072,A13,Guru kajian,T3,Luring,-,4,5,4,0,Terkonfirmasi
+I073,A01,Admin grup daring,T1,Luring,-,2,5,2,0,Belum terkonfirmasi
+I073,A03,Teman sekolah,T1,Luring,-,4,5,4,1,Terkonfirmasi
+I073,A05,Rekan kerja,T1,Luring,-,3,3,2,0,Belum pasti
+I073,A06,Pendamping (lapas),T1,Luring,-,4,5,4,0,Terkonfirmasi
+I073,A07,Rekan kerja,T1,Luring,-,2,2,4,1,Terkonfirmasi
+I073,A08,Teman sekolah,T1,Luring,-,2,5,5,1,Belum pasti
+I073,A09,Teman grup daring,T1,Luring,-,4,3,3,0,Terkonfirmasi
+I073,A10,Keluarga inti,T1,Luring,-,2,2,2,1,Terkonfirmasi
+I073,A13,Rekan kerja,T1,Luring,-,5,4,4,0,Terkonfirmasi
+I073,A14,Rekan kerja,T1,Luring,-,2,4,4,0,Terkonfirmasi
+I073,A03,Teman sekolah,T2,Daring,Twitter,2,3,3,1,Terkonfirmasi
+I073,A04,Rekan kerja,T2,Daring + luring,Instagram,3,5,2,1,Belum terkonfirmasi
+I073,A06,Pendamping (lapas),T2,Luring,-,3,2,4,1,Terkonfirmasi
+I073,A07,Rekan kerja,T2,Daring + luring,Instagram,4,4,5,1,Terkonfirmasi
+I073,A08,Teman sekolah,T2,Luring,-,4,5,4,1,Terkonfirmasi
+I073,A09,Teman grup daring,T2,Daring,Facebook,4,5,5,1,Belum terkonfirmasi
+I073,A11,Teman sekolah,T2,Daring,Twitter,2,3,4,0,Terkonfirmasi
+I073,A12,Teman grup daring,T2,Daring,Instagram,4,4,2,1,Terkonfirmasi
+I073,A13,Rekan kerja,T2,Daring + luring,Facebook,5,4,3,1,Belum pasti
+I073,A14,Rekan kerja,T2,Daring + luring,Facebook,4,5,5,1,Belum pasti
+I073,A01,Admin grup daring,T3,Daring + luring,Facebook,2,2,2,1,Terkonfirmasi
+I073,A03,Teman sekolah,T3,Luring,-,5,5,4,0,Belum pasti
+I073,A04,Rekan kerja,T3,Daring,Facebook,2,5,4,1,Belum terkonfirmasi
+I073,A06,Pendamping (lapas),T3,Daring,Facebook,3,2,3,0,Belum terkonfirmasi
+I073,A07,Rekan kerja,T3,Daring,Twitter,2,3,3,1,Belum pasti
+I073,A08,Teman sekolah,T3,Luring,-,4,2,5,1,Terkonfirmasi
+I073,A09,Teman grup daring,T3,Daring,Twitter,3,4,3,0,Terkonfirmasi
+I073,A10,Keluarga inti,T3,Daring,Facebook,5,4,3,1,Terkonfirmasi
+I073,A12,Teman grup daring,T3,Daring,Twitter,2,2,4,0,Belum terkonfirmasi
+I073,A14,Rekan kerja,T3,Daring,Instagram,5,2,5,1,Belum terkonfirmasi
+I074,A01,Rekan kerja,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I074,A02,Keluarga inti,T1,Luring,-,4,3,4,0,Belum pasti
+I074,A03,Teman sekolah,T1,Luring,-,4,5,4,0,Terkonfirmasi
+I074,A05,Admin grup daring,T1,Luring,-,5,2,2,0,Belum pasti
+I074,A06,Pendamping (lapas),T1,Luring,-,2,5,5,1,Belum terkonfirmasi
+I074,A08,Teman sekolah,T1,Luring,-,3,4,5,1,Belum terkonfirmasi
+I074,A09,Keluarga inti,T1,Luring,-,2,3,4,0,Belum pasti
+I074,A10,Admin grup daring,T1,Luring,-,5,3,3,1,Belum pasti
+I074,A11,Rekan kerja,T1,Luring,-,4,5,4,1,Terkonfirmasi
+I074,A13,Admin grup daring,T1,Luring,-,3,5,4,0,Belum terkonfirmasi
+I074,A01,Rekan kerja,T2,Luring,-,2,5,5,0,Terkonfirmasi
+I074,A02,Keluarga inti,T2,Luring,-,5,3,2,1,Belum pasti
+I074,A03,Teman sekolah,T2,Luring,-,5,2,3,1,Belum terkonfirmasi
+I074,A04,Teman sekolah,T2,Luring,-,5,5,4,0,Belum pasti
+I074,A05,Admin grup daring,T2,Daring,Twitter,4,5,3,0,Belum pasti
+I074,A06,Pendamping (lapas),T2,Daring + luring,Instagram,5,2,3,0,Belum terkonfirmasi
+I074,A09,Keluarga inti,T2,Luring,-,5,5,3,1,Belum pasti
+I074,A12,Pendamping (lapas),T2,Daring + luring,Twitter,5,3,2,0,Belum pasti
+I074,A13,Admin grup daring,T2,Daring,Twitter,4,5,2,1,Terkonfirmasi
+I074,A02,Keluarga inti,T3,Luring,-,2,2,3,0,Terkonfirmasi
+I074,A03,Teman sekolah,T3,Luring,-,3,4,4,1,Terkonfirmasi
+I074,A04,Teman sekolah,T3,Luring,-,4,3,3,0,Belum pasti
+I074,A05,Admin grup daring,T3,Luring,-,5,3,3,1,Terkonfirmasi
+I074,A06,Pendamping (lapas),T3,Luring,-,4,5,4,1,Terkonfirmasi
+I074,A07,Teman sekolah,T3,Daring,Instagram,2,2,2,1,Terkonfirmasi
+I074,A11,Rekan kerja,T3,Luring,-,4,4,4,1,Terkonfirmasi
+I074,A12,Pendamping (lapas),T3,Luring,-,4,4,2,1,Belum terkonfirmasi
+I074,A13,Admin grup daring,T3,Luring,-,5,3,3,0,Terkonfirmasi
+I075,A01,Guru kajian,T1,Luring,-,3,3,2,1,Belum pasti
+I075,A02,Teman grup daring,T1,Daring,Facebook,2,2,4,1,Terkonfirmasi
+I075,A03,Rekan kerja,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I075,A06,Rekan kerja,T1,Luring,-,2,5,4,0,Terkonfirmasi
+I075,A07,Teman grup daring,T1,Luring,-,5,4,4,1,Terkonfirmasi
+I075,A08,Pendamping (lapas),T1,Luring,-,2,4,2,1,Belum terkonfirmasi
+I075,A10,Keluarga inti,T1,Luring,-,4,5,4,0,Belum terkonfirmasi
+I075,A01,Guru kajian,T2,Daring,Twitter,5,2,3,1,Belum terkonfirmasi
+I075,A02,Teman grup daring,T2,Luring,-,5,2,4,1,Belum terkonfirmasi
+I075,A04,Admin grup daring,T2,Daring + luring,Twitter,2,2,3,1,Belum pasti
+I075,A05,Guru kajian,T2,Daring,Instagram,4,4,4,0,Belum terkonfirmasi
+I075,A06,Rekan kerja,T2,Luring,-,5,3,3,1,Terkonfirmasi
+I075,A07,Teman grup daring,T2,Daring,Facebook,3,2,2,1,Terkonfirmasi
+I075,A08,Pendamping (lapas),T2,Luring,-,3,2,5,1,Belum terkonfirmasi
+I075,A09,Guru kajian,T2,Daring,Facebook,4,2,3,1,Terkonfirmasi
+I075,A10,Keluarga inti,T2,Daring,Facebook,4,4,4,1,Terkonfirmasi
+I075,A01,Guru kajian,T3,Luring,-,3,2,2,0,Belum terkonfirmasi
+I075,A02,Teman grup daring,T3,Daring,Twitter,4,3,2,0,Terkonfirmasi
+I075,A03,Rekan kerja,T3,Luring,-,4,3,2,0,Terkonfirmasi
+I075,A04,Admin grup daring,T3,Daring,Facebook,5,2,5,1,Terkonfirmasi
+I075,A05,Guru kajian,T3,Luring,-,3,2,5,0,Terkonfirmasi
+I075,A07,Teman grup daring,T3,Luring,-,5,4,4,1,Belum terkonfirmasi
+I075,A08,Pendamping (lapas),T3,Luring,-,3,4,3,0,Terkonfirmasi
+I075,A09,Guru kajian,T3,Luring,-,2,5,4,1,Terkonfirmasi
+I075,A10,Keluarga inti,T3,Luring,-,5,2,4,0,Terkonfirmasi
+I076,A04,Keluarga inti,T1,Luring,-,5,5,4,0,Terkonfirmasi
+I076,A06,Guru kajian,T1,Daring,Instagram,3,2,5,1,Terkonfirmasi
+I076,A07,Guru kajian,T1,Luring,-,4,3,3,0,Belum terkonfirmasi
+I076,A08,Pendamping (lapas),T1,Luring,-,5,4,2,1,Terkonfirmasi
+I076,A09,Guru kajian,T1,Luring,-,5,3,4,1,Terkonfirmasi
+I076,A11,Teman grup daring,T1,Luring,-,2,4,3,0,Terkonfirmasi
+I076,A12,Guru kajian,T1,Luring,-,4,3,2,1,Belum terkonfirmasi
+I076,A13,Keluarga inti,T1,Luring,-,5,2,4,1,Belum pasti
+I076,A14,Teman sekolah,T1,Luring,-,5,5,2,1,Belum pasti
+I076,A02,Admin grup daring,T2,Daring,Instagram,4,5,3,1,Terkonfirmasi
+I076,A03,Teman sekolah,T2,Daring,Instagram,2,2,2,1,Belum terkonfirmasi
+I076,A04,Keluarga inti,T2,Daring,Instagram,4,5,5,1,Belum terkonfirmasi
+I076,A05,Teman sekolah,T2,Luring,-,5,5,3,1,Terkonfirmasi
+I076,A06,Guru kajian,T2,Daring,Facebook,5,5,5,0,Belum pasti
+I076,A07,Guru kajian,T2,Daring,Facebook,2,2,2,0,Belum terkonfirmasi
+I076,A08,Pendamping (lapas),T2,Luring,-,2,5,4,1,Terkonfirmasi
+I076,A09,Guru kajian,T2,Luring,-,5,5,4,1,Belum terkonfirmasi
+I076,A10,Guru kajian,T2,Daring,Twitter,4,3,4,1,Terkonfirmasi
+I076,A12,Guru kajian,T2,Daring + luring,Instagram,5,3,2,1,Belum terkonfirmasi
+I076,A13,Keluarga inti,T2,Luring,-,3,3,3,1,Belum terkonfirmasi
+I076,A01,Teman sekolah,T3,Daring,Facebook,5,4,4,0,Belum pasti
+I076,A03,Teman sekolah,T3,Daring,Facebook,4,3,4,1,Terkonfirmasi
+I076,A04,Keluarga inti,T3,Luring,-,3,5,5,0,Belum terkonfirmasi
+I076,A05,Teman sekolah,T3,Daring + luring,Twitter,5,4,4,1,Terkonfirmasi
+I076,A06,Guru kajian,T3,Daring,Facebook,3,2,5,1,Terkonfirmasi
+I076,A08,Pendamping (lapas),T3,Luring,-,3,4,5,0,Belum pasti
+I076,A10,Guru kajian,T3,Daring,Twitter,3,2,5,0,Terkonfirmasi
+I076,A11,Teman grup daring,T3,Daring,Facebook,5,4,3,1,Belum pasti
+I076,A12,Guru kajian,T3,Daring,Facebook,5,2,3,1,Belum terkonfirmasi
+I077,A02,Teman grup daring,T1,Luring,-,5,4,2,1,Terkonfirmasi
+I077,A03,Teman sekolah,T1,Luring,-,2,4,4,1,Belum pasti
+I077,A04,Guru kajian,T1,Luring,-,4,3,5,0,Belum terkonfirmasi
+I077,A08,Pendamping (lapas),T1,Luring,-,5,3,4,0,Belum pasti
+I077,A10,Admin grup daring,T1,Luring,-,4,3,5,0,Belum pasti
+I077,A01,Teman grup daring,T2,Luring,-,5,4,5,0,Belum pasti
+I077,A03,Teman sekolah,T2,Daring,Instagram,3,3,4,0,Terkonfirmasi
+I077,A04,Guru kajian,T2,Luring,-,3,5,3,0,Belum terkonfirmasi
+I077,A08,Pendamping (lapas),T2,Luring,-,4,4,2,0,Terkonfirmasi
+I077,A02,Teman grup daring,T3,Luring,-,4,3,2,1,Terkonfirmasi
+I077,A04,Guru kajian,T3,Luring,-,4,5,2,0,Terkonfirmasi
+I077,A05,Teman sekolah,T3,Daring + luring,Facebook,5,3,4,1,Belum terkonfirmasi
+I077,A06,Guru kajian,T3,Daring,Instagram,2,3,4,0,Belum terkonfirmasi
+I077,A07,Keluarga inti,T3,Luring,-,5,2,2,1,Terkonfirmasi
+I077,A08,Pendamping (lapas),T3,Daring,Twitter,3,2,3,0,Belum terkonfirmasi
+I077,A10,Admin grup daring,T3,Daring + luring,Facebook,3,3,4,1,Belum pasti
+I078,A01,Teman grup daring,T1,Daring,Facebook,3,2,4,1,Terkonfirmasi
+I078,A03,Pendamping (lapas),T1,Luring,-,2,2,2,1,Terkonfirmasi
+I078,A05,Admin grup daring,T1,Daring,Twitter,3,5,3,0,Terkonfirmasi
+I078,A07,Guru kajian,T1,Luring,-,2,5,2,0,Belum pasti
+I078,A08,Rekan kerja,T1,Daring + luring,Twitter,4,2,2,0,Terkonfirmasi
+I078,A09,Pendamping (lapas),T1,Luring,-,3,2,5,1,Belum terkonfirmasi
+I078,A10,Teman sekolah,T1,Luring,-,4,3,5,1,Terkonfirmasi
+I078,A11,Admin grup daring,T1,Luring,-,4,4,5,0,Terkonfirmasi
+I078,A12,Teman sekolah,T1,Daring,Facebook,4,4,5,1,Terkonfirmasi
+I078,A13,Admin grup daring,T1,Luring,-,3,3,4,1,Belum pasti
+I078,A01,Teman grup daring,T2,Daring + luring,Facebook,3,2,2,1,Belum pasti
+I078,A02,Rekan kerja,T2,Luring,-,3,2,3,0,Terkonfirmasi
+I078,A04,Admin grup daring,T2,Luring,-,4,2,5,1,Terkonfirmasi
+I078,A07,Guru kajian,T2,Luring,-,4,5,3,0,Belum terkonfirmasi
+I078,A08,Rekan kerja,T2,Daring,Twitter,3,5,4,1,Terkonfirmasi
+I078,A09,Pendamping (lapas),T2,Daring,Twitter,4,5,3,0,Belum terkonfirmasi
+I078,A10,Teman sekolah,T2,Daring + luring,Twitter,3,2,3,1,Terkonfirmasi
+I078,A12,Teman sekolah,T2,Luring,-,3,3,5,0,Belum pasti
+I078,A13,Admin grup daring,T2,Luring,-,3,5,3,1,Belum pasti
+I078,A01,Teman grup daring,T3,Daring,Twitter,2,2,5,0,Terkonfirmasi
+I078,A03,Pendamping (lapas),T3,Luring,-,2,2,3,1,Belum pasti
+I078,A05,Admin grup daring,T3,Luring,-,5,3,4,0,Belum pasti
+I078,A06,Teman grup daring,T3,Luring,-,2,3,4,1,Terkonfirmasi
+I078,A07,Guru kajian,T3,Luring,-,3,2,3,0,Belum terkonfirmasi
+I078,A08,Rekan kerja,T3,Luring,-,3,5,3,0,Belum pasti
+I078,A09,Pendamping (lapas),T3,Daring + luring,Instagram,4,3,5,1,Terkonfirmasi
+I078,A11,Admin grup daring,T3,Luring,-,5,5,5,0,Terkonfirmasi
+I078,A12,Teman sekolah,T3,Luring,-,4,5,5,0,Belum pasti
+I078,A13,Admin grup daring,T3,Luring,-,2,5,2,0,Belum pasti
+I079,A01,Pendamping (lapas),T1,Luring,-,3,5,2,1,Terkonfirmasi
+I079,A02,Keluarga inti,T1,Luring,-,5,4,2,1,Belum terkonfirmasi
+I079,A03,Guru kajian,T1,Luring,-,3,4,5,1,Terkonfirmasi
+I079,A04,Pendamping (lapas),T1,Luring,-,4,2,5,1,Belum pasti
+I079,A05,Keluarga inti,T1,Luring,-,2,3,2,1,Belum pasti
+I079,A06,Admin grup daring,T1,Daring,Instagram,3,2,4,0,Terkonfirmasi
+I079,A07,Guru kajian,T1,Luring,-,2,4,2,0,Belum terkonfirmasi
+I079,A08,Rekan kerja,T1,Daring + luring,Twitter,2,5,2,1,Terkonfirmasi
+I079,A09,Pendamping (lapas),T1,Luring,-,3,3,5,1,Belum pasti
+I079,A12,Teman grup daring,T1,Luring,-,2,5,4,1,Belum terkonfirmasi
+I079,A13,Teman sekolah,T1,Luring,-,5,5,5,0,Terkonfirmasi
+I079,A01,Pendamping (lapas),T2,Luring,-,5,2,3,1,Terkonfirmasi
+I079,A02,Keluarga inti,T2,Daring,Instagram,4,4,5,1,Belum pasti
+I079,A05,Keluarga inti,T2,Daring,Twitter,5,3,5,0,Terkonfirmasi
+I079,A06,Admin grup daring,T2,Luring,-,3,3,4,1,Terkonfirmasi
+I079,A07,Guru kajian,T2,Luring,-,2,3,3,1,Belum terkonfirmasi
+I079,A08,Rekan kerja,T2,Luring,-,4,4,3,0,Terkonfirmasi
+I079,A09,Pendamping (lapas),T2,Luring,-,5,5,4,1,Terkonfirmasi
+I079,A10,Teman sekolah,T2,Luring,-,4,3,4,1,Terkonfirmasi
+I079,A11,Rekan kerja,T2,Luring,-,4,5,4,0,Belum pasti
+I079,A13,Teman sekolah,T2,Luring,-,4,4,2,0,Belum terkonfirmasi
+I079,A01,Pendamping (lapas),T3,Luring,-,4,3,2,1,Belum pasti
+I079,A02,Keluarga inti,T3,Daring,Twitter,5,4,5,0,Belum terkonfirmasi
+I079,A05,Keluarga inti,T3,Luring,-,3,5,2,1,Terkonfirmasi
+I079,A06,Admin grup daring,T3,Daring,Facebook,2,5,4,0,Terkonfirmasi
+I079,A07,Guru kajian,T3,Daring,Instagram,5,5,4,0,Terkonfirmasi
+I079,A11,Rekan kerja,T3,Luring,-,4,5,2,1,Belum terkonfirmasi
+I079,A12,Teman grup daring,T3,Luring,-,4,3,3,1,Belum terkonfirmasi
+I080,A01,Admin grup daring,T1,Luring,-,3,5,4,0,Belum terkonfirmasi
+I080,A02,Keluarga inti,T1,Luring,-,4,5,4,0,Terkonfirmasi
+I080,A04,Teman grup daring,T1,Luring,-,5,4,3,0,Terkonfirmasi
+I080,A05,Keluarga inti,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I080,A07,Keluarga inti,T1,Luring,-,4,3,5,0,Terkonfirmasi
+I080,A08,Guru kajian,T1,Luring,-,4,2,2,0,Belum pasti
+I080,A09,Admin grup daring,T1,Luring,-,5,2,3,1,Belum terkonfirmasi
+I080,A10,Rekan kerja,T1,Luring,-,5,2,3,1,Terkonfirmasi
+I080,A11,Guru kajian,T1,Luring,-,4,3,2,1,Belum pasti
+I080,A12,Admin grup daring,T1,Luring,-,5,5,2,1,Terkonfirmasi
+I080,A14,Guru kajian,T1,Luring,-,4,2,2,1,Terkonfirmasi
+I080,A15,Keluarga inti,T1,Daring,Instagram,3,2,2,1,Belum terkonfirmasi
+I080,A02,Keluarga inti,T2,Daring,Facebook,3,2,4,0,Belum terkonfirmasi
+I080,A03,Keluarga inti,T2,Luring,-,4,4,2,1,Terkonfirmasi
+I080,A04,Teman grup daring,T2,Daring + luring,Instagram,4,4,4,1,Belum terkonfirmasi
+I080,A05,Keluarga inti,T2,Daring,Facebook,4,3,3,0,Belum pasti
+I080,A06,Pendamping (lapas),T2,Luring,-,3,2,3,1,Terkonfirmasi
+I080,A07,Keluarga inti,T2,Daring + luring,Facebook,2,3,5,1,Terkonfirmasi
+I080,A10,Rekan kerja,T2,Daring,Twitter,2,2,2,0,Terkonfirmasi
+I080,A12,Admin grup daring,T2,Daring,Twitter,2,4,5,0,Belum terkonfirmasi
+I080,A13,Guru kajian,T2,Luring,-,4,4,2,1,Terkonfirmasi
+I080,A14,Guru kajian,T2,Luring,-,2,2,2,0,Terkonfirmasi
+I080,A15,Keluarga inti,T2,Daring,Twitter,5,3,4,0,Terkonfirmasi
+I080,A02,Keluarga inti,T3,Luring,-,2,4,2,1,Terkonfirmasi
+I080,A03,Keluarga inti,T3,Luring,-,4,5,3,0,Belum pasti
+I080,A04,Teman grup daring,T3,Luring,-,2,2,5,0,Terkonfirmasi
+I080,A05,Keluarga inti,T3,Daring,Instagram,4,5,5,0,Belum pasti
+I080,A06,Pendamping (lapas),T3,Luring,-,4,4,4,0,Terkonfirmasi
+I080,A07,Keluarga inti,T3,Daring,Facebook,5,4,5,1,Terkonfirmasi
+I080,A08,Guru kajian,T3,Luring,-,2,5,3,1,Terkonfirmasi
+I080,A09,Admin grup daring,T3,Daring + luring,Instagram,4,3,2,1,Belum pasti
+I080,A10,Rekan kerja,T3,Daring,Facebook,2,3,4,0,Belum pasti
+I080,A11,Guru kajian,T3,Luring,-,3,4,2,1,Terkonfirmasi
+I080,A12,Admin grup daring,T3,Luring,-,5,2,2,0,Terkonfirmasi
+I080,A13,Guru kajian,T3,Daring,Facebook,3,5,5,1,Terkonfirmasi
+I080,A14,Guru kajian,T3,Luring,-,2,5,4,1,Belum pasti
+I080,A15,Keluarga inti,T3,Daring,Instagram,3,5,3,1,Belum terkonfirmasi
+I081,A01,Teman grup daring,T1,Luring,-,3,4,4,0,Belum terkonfirmasi
+I081,A02,Teman sekolah,T1,Luring,-,4,5,3,0,Terkonfirmasi
+I081,A03,Keluarga inti,T1,Luring,-,3,2,2,0,Terkonfirmasi
+I081,A05,Admin grup daring,T1,Luring,-,2,3,5,1,Belum pasti
+I081,A06,Pendamping (lapas),T1,Luring,-,2,5,3,1,Terkonfirmasi
+I081,A07,Admin grup daring,T1,Daring + luring,Twitter,5,5,3,0,Belum pasti
+I081,A09,Teman sekolah,T1,Luring,-,2,2,5,0,Terkonfirmasi
+I081,A10,Admin grup daring,T1,Luring,-,5,4,4,0,Belum pasti
+I081,A11,Rekan kerja,T1,Daring,Facebook,3,5,5,1,Terkonfirmasi
+I081,A12,Admin grup daring,T1,Daring,Twitter,5,3,5,1,Terkonfirmasi
+I081,A13,Admin grup daring,T1,Daring + luring,Twitter,4,3,4,0,Belum pasti
+I081,A14,Teman grup daring,T1,Luring,-,5,3,3,0,Belum pasti
+I081,A15,Keluarga inti,T1,Luring,-,3,5,2,1,Terkonfirmasi
+I081,A01,Teman grup daring,T2,Daring + luring,Instagram,3,5,2,0,Belum terkonfirmasi
+I081,A02,Teman sekolah,T2,Daring,Instagram,4,4,5,1,Belum pasti
+I081,A03,Keluarga inti,T2,Daring,Twitter,4,5,2,0,Terkonfirmasi
+I081,A05,Admin grup daring,T2,Luring,-,3,2,5,0,Belum pasti
+I081,A06,Pendamping (lapas),T2,Luring,-,4,3,3,0,Terkonfirmasi
+I081,A07,Admin grup daring,T2,Daring,Instagram,4,2,4,0,Belum pasti
+I081,A08,Pendamping (lapas),T2,Luring,-,4,5,2,0,Belum pasti
+I081,A11,Rekan kerja,T2,Daring,Twitter,4,3,5,0,Terkonfirmasi
+I081,A13,Admin grup daring,T2,Luring,-,4,4,2,0,Belum terkonfirmasi
+I081,A14,Teman grup daring,T2,Daring,Twitter,5,5,3,0,Terkonfirmasi
+I081,A15,Keluarga inti,T2,Luring,-,5,3,5,1,Belum pasti
+I081,A01,Teman grup daring,T3,Daring,Facebook,4,5,4,1,Belum pasti
+I081,A02,Teman sekolah,T3,Luring,-,4,5,3,1,Terkonfirmasi
+I081,A03,Keluarga inti,T3,Luring,-,3,5,5,1,Belum pasti
+I081,A04,Rekan kerja,T3,Luring,-,5,5,4,1,Belum pasti
+I081,A05,Admin grup daring,T3,Luring,-,5,5,5,1,Terkonfirmasi
+I081,A07,Admin grup daring,T3,Luring,-,4,4,5,1,Belum pasti
+I081,A10,Admin grup daring,T3,Luring,-,5,5,5,1,Belum pasti
+I081,A11,Rekan kerja,T3,Luring,-,5,5,3,1,Terkonfirmasi
+I081,A12,Admin grup daring,T3,Luring,-,2,3,3,1,Terkonfirmasi
+I081,A13,Admin grup daring,T3,Luring,-,4,2,5,1,Terkonfirmasi
+I081,A14,Teman grup daring,T3,Luring,-,2,5,5,1,Belum terkonfirmasi
+I081,A15,Keluarga inti,T3,Luring,-,2,2,3,0,Terkonfirmasi
+I082,A01,Admin grup daring,T1,Luring,-,5,4,4,0,Belum terkonfirmasi
+I082,A03,Rekan kerja,T1,Luring,-,2,3,4,1,Belum terkonfirmasi
+I082,A04,Teman grup daring,T1,Luring,-,5,4,2,0,Terkonfirmasi
+I082,A05,Keluarga inti,T1,Luring,-,5,3,3,1,Belum pasti
+I082,A07,Teman grup daring,T1,Luring,-,2,2,4,0,Belum pasti
+I082,A01,Admin grup daring,T2,Luring,-,5,2,5,0,Belum pasti
+I082,A02,Guru kajian,T2,Luring,-,2,5,2,1,Belum pasti
+I082,A04,Teman grup daring,T2,Daring,Facebook,3,5,2,1,Belum pasti
+I082,A06,Guru kajian,T2,Luring,-,3,4,2,1,Terkonfirmasi
+I082,A08,Keluarga inti,T2,Daring,Instagram,3,4,5,0,Belum pasti
+I082,A09,Rekan kerja,T2,Luring,-,5,3,5,0,Belum terkonfirmasi
+I082,A01,Admin grup daring,T3,Daring,Twitter,4,2,4,1,Terkonfirmasi
+I082,A02,Guru kajian,T3,Luring,-,5,4,4,1,Terkonfirmasi
+I082,A04,Teman grup daring,T3,Daring + luring,Twitter,2,5,3,1,Belum terkonfirmasi
+I082,A05,Keluarga inti,T3,Luring,-,5,5,4,0,Terkonfirmasi
+I082,A06,Guru kajian,T3,Daring + luring,Twitter,3,4,2,0,Terkonfirmasi
+I082,A08,Keluarga inti,T3,Daring + luring,Facebook,2,5,2,0,Belum terkonfirmasi
+I082,A09,Rekan kerja,T3,Luring,-,4,2,5,1,Belum pasti
+I083,A01,Teman sekolah,T1,Daring + luring,Instagram,3,5,4,0,Terkonfirmasi
+I083,A02,Keluarga inti,T1,Daring,Instagram,2,5,3,0,Belum terkonfirmasi
+I083,A03,Teman grup daring,T1,Luring,-,2,5,5,0,Terkonfirmasi
+I083,A04,Teman sekolah,T1,Luring,-,3,5,2,1,Belum pasti
+I083,A05,Admin grup daring,T1,Luring,-,4,5,2,0,Terkonfirmasi
+I083,A07,Pendamping (lapas),T1,Luring,-,5,5,5,1,Belum pasti
+I083,A08,Keluarga inti,T1,Luring,-,2,3,4,0,Belum terkonfirmasi
+I083,A09,Pendamping (lapas),T1,Luring,-,2,4,2,1,Belum pasti
+I083,A10,Teman sekolah,T1,Daring + luring,Twitter,4,2,2,1,Terkonfirmasi
+I083,A01,Teman sekolah,T2,Luring,-,3,5,4,1,Terkonfirmasi
+I083,A02,Keluarga inti,T2,Luring,-,3,4,4,0,Belum pasti
+I083,A03,Teman grup daring,T2,Daring + luring,Instagram,4,3,2,1,Terkonfirmasi
+I083,A05,Admin grup daring,T2,Luring,-,3,2,5,1,Belum pasti
+I083,A09,Pendamping (lapas),T2,Daring + luring,Instagram,2,4,4,0,Terkonfirmasi
+I083,A10,Teman sekolah,T2,Daring,Facebook,5,4,4,1,Terkonfirmasi
+I083,A01,Teman sekolah,T3,Luring,-,3,5,2,0,Terkonfirmasi
+I083,A02,Keluarga inti,T3,Daring + luring,Instagram,2,2,4,0,Terkonfirmasi
+I083,A03,Teman grup daring,T3,Luring,-,4,4,2,1,Terkonfirmasi
+I083,A04,Teman sekolah,T3,Daring,Facebook,4,5,5,0,Terkonfirmasi
+I083,A06,Guru kajian,T3,Luring,-,4,3,2,0,Terkonfirmasi
+I083,A07,Pendamping (lapas),T3,Daring,Instagram,4,3,2,1,Belum terkonfirmasi
+I083,A08,Keluarga inti,T3,Daring + luring,Instagram,5,4,4,1,Belum terkonfirmasi
+I083,A10,Teman sekolah,T3,Daring,Twitter,2,5,4,0,Belum terkonfirmasi
+I084,A01,Keluarga inti,T1,Daring + luring,Twitter,3,4,5,0,Belum terkonfirmasi
+I084,A03,Rekan kerja,T1,Luring,-,2,4,3,1,Belum pasti
+I084,A04,Admin grup daring,T1,Luring,-,5,5,2,1,Belum pasti
+I084,A05,Keluarga inti,T1,Luring,-,4,5,2,0,Terkonfirmasi
+I084,A08,Pendamping (lapas),T1,Luring,-,4,5,4,1,Terkonfirmasi
+I084,A09,Pendamping (lapas),T1,Daring + luring,Twitter,4,2,2,1,Belum pasti
+I084,A10,Guru kajian,T1,Luring,-,2,4,2,0,Belum terkonfirmasi
+I084,A11,Guru kajian,T1,Luring,-,2,4,5,0,Terkonfirmasi
+I084,A12,Teman grup daring,T1,Daring + luring,Facebook,3,4,4,1,Terkonfirmasi
+I084,A13,Keluarga inti,T1,Luring,-,2,2,4,0,Terkonfirmasi
+I084,A02,Pendamping (lapas),T2,Luring,-,3,4,5,1,Terkonfirmasi
+I084,A04,Admin grup daring,T2,Luring,-,4,5,5,1,Belum pasti
+I084,A06,Rekan kerja,T2,Luring,-,2,3,2,1,Belum pasti
+I084,A08,Pendamping (lapas),T2,Daring,Instagram,4,3,5,0,Belum pasti
+I084,A10,Guru kajian,T2,Luring,-,3,4,2,1,Terkonfirmasi
+I084,A11,Guru kajian,T2,Luring,-,4,2,4,1,Belum pasti
+I084,A12,Teman grup daring,T2,Daring + luring,Twitter,4,3,2,1,Belum pasti
+I084,A13,Keluarga inti,T2,Luring,-,5,5,2,1,Belum terkonfirmasi
+I084,A01,Keluarga inti,T3,Luring,-,2,5,2,0,Belum pasti
+I084,A02,Pendamping (lapas),T3,Luring,-,2,4,4,1,Terkonfirmasi
+I084,A03,Rekan kerja,T3,Luring,-,5,3,3,0,Terkonfirmasi
+I084,A04,Admin grup daring,T3,Daring + luring,Twitter,3,3,5,0,Terkonfirmasi
+I084,A07,Teman grup daring,T3,Luring,-,5,5,3,1,Belum terkonfirmasi
+I084,A10,Guru kajian,T3,Luring,-,4,2,4,1,Belum pasti
+I084,A12,Teman grup daring,T3,Luring,-,3,2,2,0,Terkonfirmasi
+I084,A13,Keluarga inti,T3,Luring,-,3,2,3,0,Terkonfirmasi
+I085,A01,Guru kajian,T1,Luring,-,3,3,2,0,Belum pasti
+I085,A02,Admin grup daring,T1,Luring,-,2,5,3,1,Belum terkonfirmasi
+I085,A03,Teman sekolah,T1,Daring + luring,Instagram,3,4,2,1,Terkonfirmasi
+I085,A04,Pendamping (lapas),T1,Luring,-,5,4,5,1,Terkonfirmasi
+I085,A05,Pendamping (lapas),T1,Luring,-,3,2,2,1,Belum pasti
+I085,A06,Admin grup daring,T1,Luring,-,4,5,3,1,Terkonfirmasi
+I085,A07,Teman sekolah,T1,Luring,-,3,5,5,1,Belum terkonfirmasi
+I085,A08,Keluarga inti,T1,Luring,-,3,4,5,0,Belum pasti
+I085,A09,Pendamping (lapas),T1,Luring,-,3,3,2,0,Terkonfirmasi
+I085,A10,Teman sekolah,T1,Daring,Facebook,2,2,3,0,Belum pasti
+I085,A11,Guru kajian,T1,Daring + luring,Instagram,2,5,3,1,Belum pasti
+I085,A12,Teman grup daring,T1,Luring,-,4,3,3,0,Belum terkonfirmasi
+I085,A13,Pendamping (lapas),T1,Luring,-,3,3,4,1,Belum terkonfirmasi
+I085,A14,Teman grup daring,T1,Luring,-,4,5,4,1,Belum terkonfirmasi
+I085,A04,Pendamping (lapas),T2,Daring + luring,Instagram,4,5,2,1,Terkonfirmasi
+I085,A05,Pendamping (lapas),T2,Luring,-,5,2,4,0,Terkonfirmasi
+I085,A09,Pendamping (lapas),T2,Daring + luring,Instagram,2,2,3,0,Belum terkonfirmasi
+I085,A10,Teman sekolah,T2,Daring + luring,Instagram,2,2,2,1,Terkonfirmasi
+I085,A11,Guru kajian,T2,Luring,-,4,3,3,0,Terkonfirmasi
+I085,A12,Teman grup daring,T2,Daring + luring,Facebook,5,3,2,0,Terkonfirmasi
+I085,A13,Pendamping (lapas),T2,Daring + luring,Twitter,2,4,3,0,Belum pasti
+I085,A15,Teman grup daring,T2,Daring,Twitter,4,5,4,1,Terkonfirmasi
+I085,A03,Teman sekolah,T3,Luring,-,4,2,3,0,Terkonfirmasi
+I085,A05,Pendamping (lapas),T3,Luring,-,3,3,3,0,Terkonfirmasi
+I085,A07,Teman sekolah,T3,Daring,Instagram,4,2,3,1,Belum pasti
+I085,A08,Keluarga inti,T3,Luring,-,3,2,3,0,Terkonfirmasi
+I085,A09,Pendamping (lapas),T3,Luring,-,2,3,2,1,Belum terkonfirmasi
+I085,A10,Teman sekolah,T3,Daring,Twitter,2,5,4,1,Terkonfirmasi
+I085,A13,Pendamping (lapas),T3,Luring,-,2,2,4,1,Belum terkonfirmasi
+I085,A14,Teman grup daring,T3,Daring + luring,Twitter,5,3,4,1,Belum pasti

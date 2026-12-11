@@ -35,6 +35,9 @@ def build(platform, a):
     if platform == "facebook_sc":  # Page publik via ScrapeCreators (pihak ketiga, bukan API resmi Meta)
         from .collectors.scrapecreators_fb import ScrapeCreatorsFacebookCollector
         return ScrapeCreatorsFacebookCollector()
+    if platform == "facebook_apify":  # Page publik via Apify (pihak ketiga, bukan API resmi Meta)
+        from .collectors.apify_fb import ApifyFacebookCollector
+        return ApifyFacebookCollector()
     if platform in ("x_sc", "instagram_sc"):  # X / Instagram via ScrapeCreators (pihak ketiga)
         from .collectors.scrapecreators_social import ScrapeCreatorsInstagramCollector, ScrapeCreatorsXCollector
         return ScrapeCreatorsXCollector() if platform == "x_sc" else ScrapeCreatorsInstagramCollector()
@@ -47,7 +50,7 @@ def build(platform, a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="drno.crawl")
-    ap.add_argument("platform", choices=["x", "youtube", "instagram", "facebook", "facebook_sc", "x_sc", "instagram_sc", "web", "tiktok", "telegram", "discord", "reddit"])
+    ap.add_argument("platform", choices=["x", "youtube", "instagram", "facebook", "facebook_sc", "facebook_apify", "x_sc", "instagram_sc", "web", "tiktok", "telegram", "discord", "reddit"])
     ap.add_argument("--query", default=os.environ.get("DRNO_QUERY") or default_query(),
                     help="Ekspresi Boolean DRNO (dipakai juga sebagai filter lokal)")
     ap.add_argument("--native-query", default=None, help="Query dalam sintaks asli platform (opsional)")
@@ -71,7 +74,12 @@ def main(argv=None):
         kd = KeywordDictionary.baseline()
         # Kueri asli X (--native-query) sudah menyaring istilah tersamar di sumber; IG sudah tersaring hashtag; X = akun pilihan / hasil kueri itu sendiri; Page FB pilihan peneliti adalah kerangka sampelnya sendiri (semua posting + percakapan
         # disimpan, kredit komentar tidak terbuang); keyword_matched tetap menandai posting yang memuat kata pemicu.
-        pred = (lambda t: True) if (a.platform in ("instagram", "instagram_sc", "facebook_sc", "x_sc") or (a.platform == "x" and a.native_query)) else compile_query(a.query)
+        pred = (lambda t: True) if (a.platform in ("instagram", "instagram_sc", "facebook_sc", "facebook_apify", "x_sc") or (a.platform == "x" and a.native_query)) else compile_query(a.query)
+        # Istilah pengecualian dari menu Monitoring crawling berlaku untuk SEMUA platform, termasuk yang tidak memakai query Boolean
+        from .crawl_control import excluded_predicate
+        exc = excluded_predicate()
+        if exc:
+            pred = (lambda p, x: lambda t: p(t) and not x(t))(pred, exc)
         records, inter, rep = col.run(job, pred, kd.match)
     except NotConfigured as e:
         print(f"[DRNO] Konektor {a.platform} tidak dijalankan: {e}", file=sys.stderr)
