@@ -25,6 +25,15 @@
 .cr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .cr-chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--card-line); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12.5px; }
 .cr-chip.core { padding-right: 10px; color: var(--color-fg-muted); }
+.cr-dict { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.cr-dict th, .cr-dict td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--card-line); }
+.cr-dict th { font-size: 12.5px; font-weight: 600; white-space: nowrap; width: 11rem; }
+.cr-dict th small { display: block; font-weight: 400; color: var(--color-fg-muted); }
+.cr-chip.r-inti { padding-right: 10px; border-color: var(--color-brand, #3b3f8f); font-weight: 600; }
+.cr-chip.r-luas, .cr-chip.r-penanda { padding-right: 10px; border-style: dashed; }
+.cr-chip.r-pembanding { padding-right: 10px; color: var(--color-fg-muted); background: var(--color-bg-subtle, rgba(127,127,127,.08)); }
+.cr-chip.r-tambahan { padding-right: 10px; border-color: #b7791f; }
+.cr-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12px; color: var(--color-fg-muted); margin: 6px 0; }
 .cr-chip button { border: 0; background: transparent; color: var(--color-fg-muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 4px; }
 .cr-chip small { color: var(--color-fg-muted); }
 .cr-add { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -61,7 +70,15 @@ details.cr-d summary { cursor: pointer; font-size: 13px; }
         <h4>Istilah pengecualian (AND NOT)</h4>
         <div class="cr-chips" id="cr-exc"></div>
         <div class="cr-add"><input id="cr-exc-t" maxlength="60" placeholder="mis. sinetron, film horor"><button type="button" class="btn-ghost" id="cr-exc-add">Kecualikan</button></div>
-        <details class="cr-d" style="margin-top:10px"><summary>Istilah inti terkunci (<span id="cr-core-n">0</span>)</summary><div class="cr-chips" id="cr-core"></div></details>
+        <details class="cr-d" style="margin-top:10px"><summary>Kamus kata kunci per kelompok (<span id="cr-core-n">0</span> istilah terkunci<span id="cr-dict-v"></span>)</summary>
+          <div class="cr-legend"><span class="cr-chip r-inti">inti</span> penentu relevansi "di topik"
+            <span class="cr-chip r-luas">penanda</span> dihitung, tetapi sendirian tidak membuat unggahan relevan
+            <span class="cr-chip r-pembanding">pembanding</span> istilah keagamaan umum, bukan sinyal ekstremisme
+            <span class="cr-chip r-tambahan">tambahan</span> kamus v1.3 dari menu ini</div>
+          <p class="cr-small" id="cr-dict-sum"></p>
+          <table class="cr-dict" id="cr-dict"></table>
+          <p class="cr-small">Satu istilah bisa masuk lebih dari satu kelompok. Arahkan kursor ke istilah untuk melihat varian ejaan dan versi kamusnya. Istilah terkunci tidak bisa diubah di sini; perubahannya harus lewat versi kamus baru agar keterbandingan antarperiode terjaga.</p>
+        </details>
       </div>
       <div>
         <h4>Batas per run</h4>
@@ -166,6 +183,32 @@ details.cr-d summary { cursor: pointer; font-size: 13px; }
     if (onRemove && S.can_edit) { const b = document.createElement('button'); b.type = 'button'; b.title = 'Hapus'; b.textContent = '×'; b.addEventListener('click', onRemove); s.appendChild(b); }
     return s;
   }
+  function drawDict() {
+    const D = S.meta.dictionary, tb = $('cr-dict'); tb.innerHTML = '';
+    if (!D) {  // metadata lama tanpa kamus: tampilkan daftar istilah apa adanya
+      const tr = tb.insertRow(), td = tr.insertCell(); td.className = 'cr-chips';
+      (S.meta.core_terms || []).forEach((t) => td.appendChild(chip(t))); $('cr-core-n').textContent = (S.meta.core_terms || []).length; return;
+    }
+    const ROLE = { inti: 'inti', luas: 'penanda', penanda: 'penanda', pembanding: 'pembanding' };
+    const add = (draft.include_terms || []).map((x) => ({ term: x.term, groups: [x.group], role: 'tambahan', version: 'v1.3-aturan-dashboard', variants: [] }));
+    const all = [...D.terms, ...add], order = Object.keys(GROUP);
+    const groups = [...new Set(all.flatMap((t) => t.groups))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    groups.forEach((g) => {
+      const ts = all.filter((t) => t.groups.includes(g)).sort((a, b) => a.term.localeCompare(b.term, 'id'));
+      const tr = tb.insertRow(), th = document.createElement('th');
+      th.innerHTML = `${esc(GROUP[g] || g)}<small>${ts.length} istilah</small>`; tr.appendChild(th);
+      const td = tr.insertCell(); td.className = 'cr-chips';
+      ts.forEach((t) => {
+        const c = document.createElement('span'); c.className = 'cr-chip r-' + t.role; c.textContent = t.term;
+        c.title = `${ROLE[t.role] || t.role} · ${t.version}` + (t.variants.length ? ` · varian: ${t.variants.join(', ')}` : '');
+        td.appendChild(c);
+      });
+    });
+    const n = (r) => D.terms.filter((t) => r.includes(t.role)).length;
+    $('cr-core-n').textContent = D.terms.length;
+    $('cr-dict-v').textContent = ' · ' + D.versions.join(' + ');
+    $('cr-dict-sum').textContent = `${n(['inti'])} inti · ${n(['luas', 'penanda'])} penanda · ${n(['pembanding'])} pembanding` + (add.length ? ` · ${add.length} tambahan` : '') + ` · ${groups.length} kelompok`;
+  }
   function drawRules() {
     const ed = !!S.can_edit;
     const inc = $('cr-inc'); inc.innerHTML = '';
@@ -174,9 +217,7 @@ details.cr-d summary { cursor: pointer; font-size: 13px; }
     const exc = $('cr-exc'); exc.innerHTML = '';
     draft.exclude_terms.forEach((t, i) => exc.appendChild(chip(t, '', () => { draft.exclude_terms.splice(i, 1); setDirty(true); drawRules(); })));
     if (!draft.exclude_terms.length) exc.innerHTML = '<span class="cr-small">Belum ada pengecualian (bawaan: lowongan).</span>';
-    const core = $('cr-core'); core.innerHTML = '';
-    (S.meta.core_terms || []).forEach((t) => core.appendChild(chip(t)));
-    $('cr-core-n').textContent = (S.meta.core_terms || []).length;
+    drawDict();
     const g = $('cr-inc-g'); if (!g.options.length) (S.meta.groups || []).forEach((x) => { const o = document.createElement('option'); o.value = x; o.textContent = GROUP[x] || x; g.appendChild(o); });
     $('cr-lim').innerHTML = Object.entries(S.meta.limits || {}).map(([k, b]) => `<label>${esc(LIMIT[k] || k)}
       <input type="number" data-lim="${k}" min="${b.min}" max="${b.max}" step="1" placeholder="bawaan ${b.default}" value="${draft.limits[k] ?? ''}" ${ed ? '' : 'disabled'}>

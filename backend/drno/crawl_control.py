@@ -349,10 +349,27 @@ def build_status(runs: list[dict], phase: dict | None = None, heartbeat: float |
             "tools": tools, "runs": clean[:50]}
 
 
+def dictionary() -> dict:
+    """Kamus v1.0-v1.1 per istilah: kelompok, peran (inti = penentu relevansi; luas = penanda saja karena terlalu umum;
+    pembanding = istilah keagamaan umum), versi asal, dan varian ejaan yang ikut dicocokkan."""
+    from .keywords import BASELINE_GROUPS, BROAD_TERMS, KeywordDictionary
+    kd = KeywordDictionary.baseline()
+    base = kd.versions[1] if len(kd.versions) > 1 else kd.current
+    first = set(kd.versions[0].terms)
+    rel = kd.core_terms()
+    terms = []
+    for t, e in sorted(base.terms.items()):
+        role = "inti" if t in rel else "luas" if t in BROAD_TERMS else "pembanding" if set(e["groups"]) <= BASELINE_GROUPS else "penanda"
+        terms.append({"term": t, "groups": list(e["groups"]), "role": role, "version": kd.versions[0].label if t in first else base.label,
+                      "variants": sorted(set(e.get("variants") or []) - {t})})
+    return {"versions": [v.label for v in kd.versions[:2]], "terms": terms}
+
+
 def meta() -> dict:
     """Metadata statis untuk dashboard & crawl_config.php (ditulis build_static_site ke private/crawl_meta.json)."""
     from .keywords import REVIEW_GROUPS
     return {"tools": TOOLS, "groups": sorted(REVIEW_GROUPS), "core_terms": sorted(core_terms()), "max_terms": MAX_TERMS,
+            "dictionary": dictionary(),
             "limits": {k: {"env": e, "default": d, "min": lo, "max": hi} for k, (e, d, lo, hi) in LIMITS.items()},
             "native": {k: {"env": e, "max": m} for k, (e, m) in NATIVE.items()}}
 

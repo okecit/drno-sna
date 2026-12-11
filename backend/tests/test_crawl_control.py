@@ -134,3 +134,12 @@ def test_exclusion_applies_to_platforms_without_boolean_query(site, monkeypatch)
     _cfg(site, {"exclude_terms": ["sinetron"]})
     x = cc.excluded_predicate()
     assert x("ulasan SINETRON baru") and not x("berita terorisme")
+
+
+def test_meta_dictionary_roles():
+    from drno.crawl_control import dictionary, meta
+    d = dictionary()
+    roles = {t["term"]: t["role"] for t in d["terms"]}
+    assert roles["thaghut"] == "inti" and roles["jihad"] == "pembanding" and roles["demokrasi"] == "luas"
+    assert len(d["versions"]) == 2 and len(roles) == len(meta()["core_terms"])
+    assert all(t["groups"] for t in d["terms"])
