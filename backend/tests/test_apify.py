@@ -63,25 +63,39 @@ def test_apify_collector_maps_posts_comments_and_threads():
 
 
 def test_apify_discovery_pages_only_and_rejected_without_identity(tmp_path, monkeypatch):
+    # Bentuk nyata mode "pages": hanya id/nama/url (tanpa pengikut & posting); profile.php?id= = Page tanpa nama pengguna
+    S = "https://www.facebook.com/search/pages?q=hukum%20thaghut"
     items = [
-        {"facebookUrl": "https://www.facebook.com/search/pages?q=hukum%20thaghut", "pageUrl": "https://www.facebook.com/PageTakfiri", "title": "Page Takfiri",
-         "followers": 5000, "categories": ["Komunitas"], "posts": [{"text": "pemerintah thogut wajib dijauhi"}, {"text": "doa pagi"}]},
-        {"facebookUrl": "https://www.facebook.com/search/pages?q=hukum%20thaghut", "pageUrl": "https://www.facebook.com/PageKecil", "title": "Page Kecil",
-         "followers": 200, "posts": [{"text": "thaghut"}]},
-        {"facebookUrl": "https://www.facebook.com/search/pages?q=hukum%20thaghut", "url": "https://www.facebook.com/orang.biasa", "name": "Orang Biasa",
-         "personalProfile": {"id": "1"}, "id": "8888"},
+        {"facebookUrl": S, "id": "1001", "name": "Page Takfiri", "url": "https://www.facebook.com/PageTakfiri", "isVerified": False},
+        {"facebookUrl": S, "id": "1002", "name": "Page Baru", "url": "https://www.facebook.com/profile.php?id=1002", "isVerified": False},
+        {"facebookUrl": S, "id": "1003", "name": "Page Netral", "url": "https://www.facebook.com/PageNetral"},
+        {"facebookUrl": S, "id": "1004", "name": "Page Kecil", "url": "https://www.facebook.com/PageKecil", "followers": 200},
+        {"facebookUrl": S, "url": "https://www.facebook.com/orang.biasa", "name": "Orang Biasa", "personalProfile": {"id": "1"}, "id": "8888"},
     ]
+    posts = [{"inputUrl": "https://www.facebook.com/PageTakfiri", "text": "pemerintah thogut wajib dijauhi"},
+             {"inputUrl": "https://www.facebook.com/PageTakfiri", "text": "doa pagi"},
+             {"inputUrl": "https://www.facebook.com/profile.php?id=1002", "text": "demokrasi syirik, hukum thaghut"},
+             {"inputUrl": "https://www.facebook.com/PageNetral", "text": "kajian fiqih"}]
     seen = []
     monkeypatch.setenv("FB_SC_PAGES", "")
     monkeypatch.delenv("DRNO_PAGE_MIN_FOLLOWERS", raising=False)
     cand, rev, rej = tmp_path / "c.json", tmp_path / "r.json", tmp_path / "x.json"
-    res = discover(str(cand), str(rev), str(rej), token="tok", transport=_transport(seen, {"apify~facebook-search-scraper": items}),
-                   queries=['"hukum thaghut"'])
-    inp = next(s[2] for s in seen if s[0] == "input")
-    assert inp["searchType"] == "pages" and inp["categories"] == ["hukum thaghut"]
-    assert [c["handle"] for c in json.loads(cand.read_text(encoding="utf-8"))["candidates"]] == ["PageTakfiri"]
+    res = discover(str(cand), str(rev), str(rej), token="tok", queries=['"hukum thaghut"'],
+                   transport=_transport(seen, {"apify~facebook-search-scraper": items, "apify~facebook-posts-scraper": posts}))
+    inputs = {s[1]: s[2] for s in seen if s[0] == "input"}
+    assert inputs["apify~facebook-search-scraper"]["searchType"] == "pages"
+    assert {"url": "https://www.facebook.com/profile.php?id=1002"} in inputs["apify~facebook-posts-scraper"]["startUrls"]
+    got = {c["handle"]: c for c in json.loads(cand.read_text(encoding="utf-8"))["candidates"]}
+    assert set(got) == {"PageTakfiri", "1002"} and got["1002"]["url"].endswith("profile.php?id=1002")
+    assert got["PageTakfiri"]["followers_known"] is False  # pengikut tak diketahui: tidak ditolak, ditandai
     raw = rej.read_text(encoding="utf-8")
     assert "orang.biasa" not in raw and "Orang Biasa" not in raw and "PageKecil" not in raw
     assert sorted(i["jenis"] for i in json.loads(raw)["items"].values()) == ["page_kecil", "profil_pribadi"]
-    assert res["new_candidates"] == 1
+    assert res["new_candidates"] == 2
     assert isinstance(ApifyPageDiscovery(token="t", transport=_transport([], {})), ApifyPageDiscovery)
+
+
+def test_page_url_and_handle_roundtrip():
+    from drno.collectors.scrapecreators_fb import page_handle, page_url
+    assert page_url("1002") == "https://www.facebook.com/profile.php?id=1002" and page_handle(page_url("1002")) == "1002"
+    assert page_url("bnptri") == "https://www.facebook.com/bnptri" and page_handle("https://www.facebook.com/bnptri/") == "bnptri"

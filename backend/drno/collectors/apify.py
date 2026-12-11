@@ -25,6 +25,13 @@ class ApifyClient:
         self.wait_s = int(wait_s or os.environ.get("DRNO_APIFY_WAIT_S", 900))
         self.runs: list[dict] = []  # ringkasan run (id, status, biaya bila dilaporkan) untuk laporan crawl
 
+    def last_items(self, actor: str, limit: int = 1000) -> list[dict]:
+        """Item dataset dari run terakhir aktor ini (memakai ulang hasil yang sudah dibayar)."""
+        run = check(self.http.get(f"{API}/acts/{actor.replace('/', '~')}/runs/last"))["data"]
+        self.runs.append({"actor": actor, "id": run.get("id"), "status": run.get("status"), "usd": 0, "reused": True})
+        items = check(self.http.get(f"{API}/datasets/{run['defaultDatasetId']}/items", params={"clean": "true", "format": "json", "limit": limit}))
+        return [i for i in items if isinstance(i, dict) and not i.get("error")] if isinstance(items, list) else []
+
     def run(self, actor: str, run_input: dict, max_usd: float | None = None, limit: int = 1000) -> list[dict]:
         """Jalankan aktor dan kembalikan item dataset. Run yang melewati batas waktu dihentikan; item yang sudah ada tetap diambil."""
         params = {"waitForFinish": 60}

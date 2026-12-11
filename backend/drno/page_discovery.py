@@ -167,9 +167,11 @@ class PageDiscovery:
 class ApifyPageDiscovery(PageDiscovery):
     """Penemuan Page lewat aktor resmi apify/facebook-search-scraper, mode "pages" SAJA.
 
-    Mode "posts"/"profiles" sengaja tidak dipakai: hasilnya memuat posting & profil pribadi. Hasil berupa profil
-    pribadi dicatat tanpa identitas (sama seperti jalur ScrapeCreators). Skor nada dihitung dari posting terbaru yang
-    dikembalikan pencarian; bila tidak ada, dari judul/intro Page (posts_sampled = 0)."""
+    Mode "posts"/"profiles" sengaja tidak dipakai: hasilnya memuat posting & profil pribadi. Hasil mode "pages"
+    hanya berisi nama/URL/ID (tanpa pengikut & posting), jadi tiap kandidat dinilai dari beberapa posting terbarunya
+    lewat apify/facebook-posts-scraper (DRNO_APIFY_DISCOVERY_POSTS, bawaan 3). Alamat profile.php?id= di hasil
+    pencarian Page adalah Page tanpa nama pengguna, bukan profil pribadi. Ambang pengikut hanya berlaku bila jumlahnya
+    diketahui. Hasil berupa profil pribadi (personalProfile) dicatat tanpa identitas."""
     ACTOR = "apify/facebook-search-scraper"
 
     def __init__(self, token=None, transport=None, min_followers=None, max_candidates=None, queries=None, kd=None, max_usd=None):
@@ -184,50 +186,74 @@ class ApifyPageDiscovery(PageDiscovery):
         self.kd = kd or KeywordDictionary.baseline()
         self.tone_terms = {t for t, e in self.kd.current.terms.items() if TONE_GROUPS & set(e["groups"])}
         self.max_usd = float(max_usd or os.environ.get("DRNO_APIFY_DISCOVERY_MAX_USD", 0.30))
+        self.eval_posts = int(os.environ.get("DRNO_APIFY_DISCOVERY_POSTS", 3))
+        self.eval_usd = float(os.environ.get("DRNO_APIFY_DISCOVERY_EVAL_USD", 0.30))
+        self.reuse = os.environ.get("DRNO_APIFY_SEARCH_REUSE") == "1"  # pakai ulang hasil pencarian terakhir (tanpa biaya)
         self.calls = 0
 
+    @staticmethod
+    def _handle(url: str) -> str | None:
+        m = re.search(r"facebook\.com/profile\.php\?(?:.*&)?id=(\d+)", url)
+        return m.group(1) if m else candidate_handle(url)
+
     def run(self, exclude: set[str]) -> list[dict]:
+        from .collectors.apify_fb import POSTS_ACTOR
+        from .collectors.scrapecreators_fb import page_handle, page_url
         terms = [q.replace('"', "").strip() for q in self.queries]
-        items = self.client.run(self.ACTOR, {"categories": terms, "locations": ["Indonesia"], "searchType": "pages",
-                                             "resultsLimit": self.max_candidates * 4}, max_usd=self.max_usd, limit=self.max_candidates * 4 + 10)
-        self.calls = len(self.client.runs)
-        out, seen = [], set()
+        n = self.max_candidates * 4
+        items = (self.client.last_items(self.ACTOR, n + 10) if self.reuse else
+                 self.client.run(self.ACTOR, {"categories": terms, "locations": ["Indonesia"], "searchType": "pages", "resultsLimit": n},
+                                 max_usd=self.max_usd, limit=n + 10))
+        pool, seen = [], set()
         for it in items:
             via = str(it.get("facebookUrl") or "")
             url = str(it.get("pageUrl") or it.get("url") or "")
             q = next((t for t in terms if t.split()[0].lower() in via.lower()), terms[0] if terms else "")
             if it.get("personalProfile"):
-                self._reject(f"profile:{it.get('id') or url}", "profil_pribadi", q, self._tone(f"{it.get('name') or ''} {it.get('bio') or ''}"))
+                self._reject(f"profile:{it.get('id') or url}", "profil_pribadi", q, False)
                 continue
-            rk = rejected_key(url)
-            if rk:
+            if rejected_key(url) and "profile.php" not in url:  # grup dsb.
+                rk = rejected_key(url)
                 self._reject(rk[0], rk[1], q, False)
                 continue
-            h = candidate_handle(url)
+            h = self._handle(url) or (str(it.get("id")) if str(it.get("id") or "").isdigit() else None)
             if not h or h.lower() in exclude or h.lower() in seen:
                 continue
             seen.add(h.lower())
-            followers = int(it.get("followers") or it.get("likes") or 0)
-            if followers < self.min_followers:
-                self._reject(h.lower(), "page_kecil", q, False, followers)
+            followers = it.get("followers") if it.get("followers") is not None else it.get("likes")
+            if followers is not None and int(followers) < self.min_followers:
+                self._reject(h.lower(), "page_kecil", q, False, int(followers))
                 continue
-            texts = [str(p.get("text") or p.get("postText") or "") for p in (it.get("posts") or []) if isinstance(p, dict)]
-            if not texts:
-                texts = [" ".join(str(it.get(k) or "") for k in ("title", "intro", "description"))]
+            pool.append({"handle": h, "name": it.get("title") or it.get("name") or h, "followers": followers, "query": q,
+                         "verified": bool(it.get("isVerified")), "cats": it.get("categories") or []})
+        pool = pool[: self.max_candidates * 2]
+        if not pool:
+            return []
+        posts = self.client.run(POSTS_ACTOR, {"startUrls": [{"url": page_url(p["handle"])} for p in pool], "resultsLimit": self.eval_posts,
+                                              "captionText": False}, max_usd=self.eval_usd, limit=len(pool) * self.eval_posts + 10)
+        self.calls = len(self.client.runs)
+        texts: dict[str, list[str]] = {}
+        for p in posts:
+            h = page_handle(str(p.get("inputUrl") or p.get("facebookUrl") or p.get("url") or ""))
+            texts.setdefault(h.lower(), []).append(str(p.get("text") or ""))
+        out = []
+        for c in pool:
+            tx = texts.get(c["handle"].lower(), [])
             hits, terms_hit = 0, set()
-            for t in texts:
+            for t in tx:
                 m = set(self.kd.match(t)) & self.tone_terms
                 if m:
                     hits += 1
                     terms_hit |= m
-            score = round(hits / len(texts), 2) if texts else 0.0
+            score = round(hits / len(tx), 2) if tx else 0.0
             if score < self.min_tone or len(out) >= self.max_candidates:
                 continue
-            cats = it.get("categories") or []
-            out.append({"handle": h, "url": f"https://www.facebook.com/{h}", "name": it.get("title") or it.get("name") or h,
-                        "category": ", ".join(map(str, cats))[:80] if isinstance(cats, list) else str(cats), "followers": followers,
-                        "posts_sampled": len(it.get("posts") or []), "tone_posts": hits, "tone_score": score,
-                        "matched_terms": sorted(terms_hit), "found_via": q, "search_title": str(it.get("title") or "")[:140],
+            cats = c["cats"]
+            out.append({"handle": c["handle"], "url": page_url(c["handle"]), "name": c["name"],
+                        "category": ", ".join(map(str, cats))[:80] if isinstance(cats, list) else str(cats),
+                        "followers": int(c["followers"]) if c["followers"] is not None else 0, "followers_known": c["followers"] is not None,
+                        "posts_sampled": len(tx), "tone_posts": hits, "tone_score": score, "matched_terms": sorted(terms_hit),
+                        "found_via": c["query"], "search_title": str(c["name"])[:140], "verified": c["verified"],
                         "discovered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "apify"})
         return out
 
@@ -291,5 +317,6 @@ def discover(candidates_path: str | None = None, review_path: str | None = None,
 def accepted_pages(review_path: str | None = None) -> list[str]:
     """URL Page yang diterima peneliti lewat dashboard (dipakai crawl facebook_sc)."""
     review_path = review_path or os.environ.get("DRNO_PAGE_REVIEW", "config/page_review.json")
-    return [f"https://www.facebook.com/{d['handle']}" for d in load_json(review_path, {"decisions": []}).get("decisions", [])
+    from .collectors.scrapecreators_fb import page_url
+    return [page_url(str(d["handle"])) for d in load_json(review_path, {"decisions": []}).get("decisions", [])
             if d.get("decision") == "accept" and re.fullmatch(r"[A-Za-z0-9.\-_]{2,80}", str(d.get("handle", "")))]

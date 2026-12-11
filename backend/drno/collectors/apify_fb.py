@@ -15,7 +15,7 @@ import re
 from ..privacy import pseudonymize
 from .apify import ApifyClient
 from .base import Collector, JobConfig, NotConfigured
-from .scrapecreators_fb import _ts, page_handle, resolve_share_link
+from .scrapecreators_fb import _ts, page_handle, page_url, resolve_share_link
 
 POSTS_ACTOR = "apify/facebook-posts-scraper"
 COMMENTS_ACTOR = "apify/facebook-comments-scraper"
@@ -57,7 +57,7 @@ class ApifyFacebookCollector(Collector):
 
     @staticmethod
     def _url(page: str) -> str:
-        return page if page.startswith("http") else f"https://www.facebook.com/{page}"
+        return page_url(page)
 
     def fetch(self, job: JobConfig):
         posts = self.client.run(POSTS_ACTOR, {

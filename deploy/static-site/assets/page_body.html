@@ -1791,7 +1791,7 @@
     };
     if (PAGES.candidates.length) {
       const wrap = document.createElement('div'); wrap.className = 'drno-table-wrap';
-      wrap.appendChild(makeTable([['Page', pageCell], ['Kategori', (c) => c.category || ''], ['Pengikut', (c) => fmt(num(c.followers)), true],
+      wrap.appendChild(makeTable([['Page', pageCell], ['Kategori', (c) => c.category || ''], ['Pengikut', (c) => (c.followers_known === false ? 'tidak diketahui' : fmt(num(c.followers))), true],
         ['Skor nada', (c) => `${d3.format('.0%')(num(c.tone_score))} (${c.tone_posts}/${c.posts_sampled})`, true], ['Istilah cocok', (c) => (c.matched_terms || []).join(', ')],
         ['Ditemukan lewat', (c) => c.found_via], ['Tinjauan', reviewCell]], PAGES.candidates));
       box.appendChild(wrap);
