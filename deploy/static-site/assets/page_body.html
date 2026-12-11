@@ -593,7 +593,7 @@
         <span class="drno-note" id="ent-count"></span>
       </div>
       <p class="drno-note" id="ent-anon-note" hidden><b>Akun anonim/tersamar</b> = akun pseudonim yang profilnya menyembunyikan identitas (foto bawaan, nama pengguna berpola acak, tanpa nama tampilan; anonim ≥ 2 tanda, tersamar 1 tanda). Ini ciri profil, <b>bukan bukti sikap atau keterlibatan</b>; anonimitas juga umum pada pengguna biasa. Akun yang profilnya belum terbaca tercatat “tidak diketahui”. Bandingkan dengan tab <i>Anonimitas akun</i>.</p>
-      <div class="drno-table-wrap" style="max-height: 38rem" id="ent-wrap" data-source="entities"></div>
+      <div class="drno-table-wrap" style="max-height: 38rem" id="ent-wrap" data-source="entities platform_summary"></div>
     </div>
     <div class="drno-card">
       <h3 id="titik-bocor">Titik bocor: jejak publik jaringan tertutup</h3>
@@ -1680,7 +1680,16 @@
     if (!prep(wrap, ['entities'])) return;
     const all = D('entities');
     if (!entReady) {
-      fillSelect(document.getElementById('ent-plat'), [...new Set(all.map((r) => r.platform))].sort(), PLAT_ID);
+      // Semua platform yang terkumpul tampil; yang (hampir) tersaring filter relevansi diberi keterangan jumlah
+      const entPlats = new Set(all.map((r) => r.platform)), ps = st('platform_summary');
+      const psRows = ps && ps.status === 'ok' ? ps.data.filter((r) => num(r.collected) > 0) : [];
+      const plats = [...new Set([...entPlats, ...psRows.map((r) => r.platform)])].sort();
+      const lbl = {};
+      plats.forEach((p) => {
+        const r = psRows.find((x) => x.platform === p), n = all.filter((e) => e.platform === p).length, name = PLAT_ID[p] || p;
+        lbl[p] = r && num(r.off_topic) > 0 && n < 5 ? `${name} (${fmt(n)} entitas di topik · ${fmt(num(r.off_topic))} unggahan tersaring)` : name;
+      });
+      fillSelect(document.getElementById('ent-plat'), plats, lbl);
       ['ent-q', 'ent-type', 'ent-plat', 'ent-sort'].forEach((id) => document.getElementById(id).addEventListener(id === 'ent-q' ? 'input' : 'change', drawEntities));
       entReady = true;
     }
@@ -1695,6 +1704,7 @@
       .sort((a, b) => num(b[so]) - num(a[so]) || num(b.posts) - num(a.posts));
     const nAnon = all.filter((r) => r.anon_class === 'anonim').length, nUnk = all.filter((r) => r.type === 'account' && (!r.anon_class || r.anon_class === 'tidak_diketahui')).length;
     document.getElementById('ent-count').textContent = `${fmt(rows.length)} dari ${fmt(all.length)} entitas · ${fmt(all.filter((r) => r.type !== 'account').length)} bernama · ${fmt(nAnon)} anonim` + (nUnk ? ` · ${fmt(nUnk)} anonimitas belum terbaca` : '');
+    if (pl && !rows.length) document.getElementById('ent-count').textContent += ` · ${PLAT_ID[pl] || pl}: belum ada entitas di topik; data yang terkumpul tersaring filter relevansi`;
     const nameCell = (r) => { const s = document.createElement('span'); s.className = 'ent-name'; s.textContent = r.display_name || r.anon_label || r.entity_id; if (!r.display_name) s.title = `Pseudonim: ${r.entity_id}`; return s; };
     const ANON_ID = { anonim: 'Anonim', tersamar: 'Tersamar', terverifikasi: 'Terverifikasi', tidak_ada_tanda: 'Tanpa tanda', tidak_diketahui: '—' };
     const tag = (r) => { const s = document.createElement('span'); s.className = 'ent-tag' + (r.type !== 'account' ? ' pub' : ''); s.textContent = TYPE_ID[r.type] || r.type; return s; };
