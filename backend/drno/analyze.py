@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import discovery, explorer, nlp, sna
+from . import anonymity, discovery, explorer, nlp, sna
 from .keywords import KeywordDictionary, mark_on_topic
 
 PLATFORM_NOTES = {
@@ -60,8 +60,10 @@ def annotate_all(posts, sentiment_model=None):
     return ann
 
 
-def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_names: dict | None = None, relevance: str = "all"):
-    """public_names: {pseudonim: {"type", "name"}} hanya untuk entitas publik (kanal, media, Page).
+def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_names: dict | None = None, relevance: str = "all",
+                     traits: dict | None = None):
+    """traits: {pseudonim: indikator anonimitas} dari store.load_author_traits() (opsional).
+    public_names: {pseudonim: {"type", "name"}} hanya untuk entitas publik (kanal, media, Page).
 
     relevance: "all"   = semua unggahan di store dihitung (perilaku lama; dipakai data sintetis).
                "topic" = hanya unggahan DI TOPIK (memuat istilah inti kamus, atau komentar pada percakapan
@@ -80,6 +82,7 @@ def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_
             p["keyword_matched"] = kd.match(p["text"])
     mark_on_topic(posts, kd.core_terms())
     total_collected = len(posts)
+    all_posts = posts  # pembanding "di luar topik" untuk indikator anonimitas
     if relevance == "topic":
         posts = [p for p in posts if p["on_topic"]]
         if not posts:
@@ -143,19 +146,30 @@ def export_dashboard(posts, inter, out, mode: str, sentiment_model=None, public_
                      "note": PLATFORM_NOTES.get(plat, "")})
     w("platform_summary.csv", rows, ["platform", "posts", "accounts", "interactions", "uncertain_share", "violence_flag_review", "note"])
 
+    # --- Indikator anonimitas akun: agregat per kelas, dengan pembanding di luar topik (tanpa ID akun) ---
+    traits = traits or {}
+    w("anonymity.csv", anonymity.summary(all_posts, [p for p in posts if p["on_topic"]], traits, triggers),
+      ["platform", "kelas", "akun_topik", "akun_luar_topik", "unggahan_topik", "unggahan_pemicu", "unggahan_menolak", "akun_baru"])
+    w("anonymity_network.csv", anonymity.network(metrics, traits), ["kelas", "akun", "median_degree", "median_betweenness", "di_10persen_teratas"])
+    if traits and mode == "real":  # PRIVAT: URL unggahan per akun untuk validasi manual; tidak pernah dipublikasikan
+        w("anon_validation.csv", anonymity.validation_sample(posts, traits),
+          ["author", "platform", "url", "kelas_otomatis", "tanda", "penilaian_peneliti"])
+
     # --- Modul eksplorasi: entitas, penyebutan kata kunci, sebaran wilayah ---
-    w("entities.csv", explorer.entities(posts, inter, public_names, triggers, comm, metrics),
+    w("entities.csv", explorer.entities(posts, inter, public_names, triggers, comm, metrics, traits=traits),
       ["entity_id", "display_name", "anon_label", "type", "platform", "posts", "trigger_posts", "engagement", "interactions_in", "interactions_out",
-       "community", "pagerank", "first_seen", "last_seen", "top_keywords"])
+       "community", "pagerank", "first_seen", "last_seen", "top_keywords", "anon_class"])
     m_daily, m_public = explorer.mentions(posts, public_names, {t: e["groups"] for t, e in kd.current.terms.items()})
     w("mentions_daily.csv", m_daily, ["day", "keyword", "group", "platform", "posts"])
     w("mentions_public.csv", m_public, ["day", "source", "type", "platform", "keywords", "groups", "excerpt", "url", "engagement"])
     # Titik bocor: hanya istilah pemicu inti (kamus v1.0-v1.1), bukan istilah tinjauan yang bisa berupa kata umum
     coded = {t for t, e in kd.versions[1].terms.items() if discovery.TRIGGER_GROUPS & set(e["groups"])}
     l_sig, l_acc = explorer.leaks(posts, inter, public_names, coded)
+    for r in l_acc:  # kelas anonimitas profil (ciri, bukan bukti) untuk filter Titik bocor
+        r["anon_class"] = ((traits or {}).get(r["entity_id"]) or {}).get("anon_class") or "tidak_diketahui"
     w("leak_signals.csv", l_sig, ["day", "platform", "entity_id", "anon_label", "signals", "coded_terms", "excerpt", "context"])
     w("leak_accounts.csv", l_acc, ["entity_id", "anon_label", "platform", "posts", "coded_posts", "migration_signals", "migration_types",
-                                   "spaces", "top_terms", "first_seen", "last_seen", "score"])
+                                   "spaces", "top_terms", "first_seen", "last_seen", "score", "anon_class"])
     w("geo_provinces.csv", explorer.geo(posts, triggers),
       ["code", "province", "posts", "trigger_posts", "negative_posts", "positive_posts", "negative_share", "top_keywords"])
 
@@ -277,7 +291,8 @@ def main(argv=None):
     store = get_store()
     posts, inter, _ = store.load()
     posts = [p for p in posts if not p.get("is_synthetic")]
-    print(export_dashboard(posts, inter, a.out, "real", a.sentiment_model, public_names=store.load_public_names(), relevance=a.relevance))
+    print(export_dashboard(posts, inter, a.out, "real", a.sentiment_model, public_names=store.load_public_names(),
+                           relevance=a.relevance, traits=store.load_author_traits()))
 
 
 if __name__ == "__main__":

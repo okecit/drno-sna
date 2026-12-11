@@ -14,6 +14,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
+from ..anonymity import assess
 from ..privacy import content_hash, pseudonymize, retention_until
 
 
@@ -88,6 +89,8 @@ class Collector(ABC):
                 if not parent:
                     kept_parents.add(str(raw.get("id")))
                 rec = self.to_record(raw, job, matcher(text))
+                if raw.get("_profile") is not None:  # profil hanya dipakai di memori; yang disimpan hanya kelas turunan
+                    rec.update(assess(raw["_profile"], rec["timestamp"]))
                 key = rec["content_hash"] + rec["author_id_pseudonym"] + rec["timestamp"]
                 if key in self._seen:
                     rep.duplicates += 1

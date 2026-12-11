@@ -20,6 +20,10 @@ Sistem riset akademik untuk analisis jaringan sosial (SNA) wacana radikalisasi d
   kelompok, mengevaluasi aturan pola pra-registrasi (sidik SHA-256, diperiksa ulang di browser) dan ringkasan komunitas;
   `python -m drno.ego synth --out deploy/ego-sample` membuat data BUATAN. Komunitas DRNO khusus lokal: `--ego-komunitas`
   wajib bersama `--allow-ego-static`, dan skrip server tidak pernah memakainya (dijaga tes).
+- Tab "Anonimitas akun": `backend/drno/anonymity.py` menilai profil di memori saat crawling (X lengkap, Instagram sebagian,
+  YouTube/Facebook umumnya "tidak_diketahui"); disimpan hanya kelas turunan + kode tanda + bulan pembuatan akun (kolom author,
+  ALTER otomatis). Dashboard hanya agregat dengan pembanding di luar topik. `anon_validation.csv` PRIVAT (NEVER_PUBLISH) untuk
+  validasi manual (`python -m drno.anonymity agreement`). Anonimitas = variabel uji, bukan penanda; tidak ada pelacakan akun sinonim.
 - `python -m drno.analyze --relevance topic|all` (bawaan topic untuk data nyata): hanya unggahan di topik yang dihitung; sisanya tetap di database dan dilaporkan di `overview.csv`.
 
 ## Status cabang (Des 2026)

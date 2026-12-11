@@ -271,6 +271,7 @@
     <div class="side-h">Riset</div>
     <button class="drno-tab" role="tab" title="Temporal" data-tab="temporal" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Temporal</button>
     <button class="drno-tab" role="tab" title="Lensa teori" data-tab="teori" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 9h16M9 4v16"/><path d="M4 4h16v16H4z"/></svg>Lensa teori</button>
+    <button class="drno-tab" role="tab" title="Anonimitas akun" data-tab="anon" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M3 3l18 18"/></svg>Anonimitas akun</button>
 <!--EGO_NAV-->
 <!--CRAWL_NAV-->
     <button class="drno-tab" role="tab" title="Metode &amp; etika" data-tab="metode" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Metode &amp; etika</button>
@@ -484,6 +485,7 @@
   </section>
 
   <!-- LENSA TEORI -->
+<!--ANON_PAGE-->
 <!--EGO_PAGE-->
 <!--CRAWL_PAGE-->
   <section class="drno-page" id="teori">
@@ -584,11 +586,12 @@
       <p class="drno-note">Seluruh aktor dalam korpus. Media dan kanal publik (≥ ambang subscriber) tampil dengan nama; akun individu tampil sebagai pseudonim. Klik baris untuk membuka posisinya di Network. “Unggahan pemicu” = memuat penanda ideologis/jaringan, bukan bukti sikap.</p>
       <div class="drno-filters">
         <label>Cari<input class="sx-search" id="ent-q" placeholder="Nama, pseudonim, atau kata kunci…"></label>
-        <label>Jenis<select id="ent-type"><option value="">Semua</option><option value="public">Entitas publik (bernama)</option><option value="account">Akun pseudonim</option></select></label>
+        <label>Jenis<select id="ent-type"><option value="">Semua</option><option value="public">Entitas publik (bernama)</option><option value="account">Akun pseudonim</option><option value="anonim">Akun anonim</option><option value="tersamar">Akun tersamar</option></select></label>
         <label>Platform<select id="ent-plat"><option value="">Semua</option></select></label>
         <label>Urutkan<select id="ent-sort"><option value="trigger_posts">Unggahan pemicu</option><option value="posts">Jumlah unggahan</option><option value="engagement">Engagement</option><option value="interactions_in">Interaksi masuk</option><option value="pagerank">PageRank</option></select></label>
         <span class="drno-note" id="ent-count"></span>
       </div>
+      <p class="drno-note" id="ent-anon-note" hidden><b>Akun anonim/tersamar</b> = akun pseudonim yang profilnya menyembunyikan identitas (foto bawaan, nama pengguna berpola acak, tanpa nama tampilan; anonim ≥ 2 tanda, tersamar 1 tanda). Ini ciri profil, <b>bukan bukti sikap atau keterlibatan</b>; anonimitas juga umum pada pengguna biasa. Akun yang profilnya belum terbaca tercatat “tidak diketahui”. Bandingkan dengan tab <i>Anonimitas akun</i>.</p>
       <div class="drno-table-wrap" style="max-height: 38rem" id="ent-wrap" data-source="entities"></div>
     </div>
     <div class="drno-card">
@@ -597,6 +600,7 @@
       <div class="drno-filters">
         <label>Platform<select id="lk-plat"><option value="">Semua</option></select></label>
         <label>Sinyal<select id="lk-sig"><option value="">Semua</option><option value="migrasi">Ajakan migrasi</option><option value="coded">Istilah tersamar</option><option value="broker">Penghubung (≥ 2 ruang)</option></select></label>
+        <label>Anonimitas<select id="lk-anon"><option value="">Semua</option><option value="anon">Anonim + tersamar</option><option value="anonim">Anonim</option><option value="tersamar">Tersamar</option><option value="tidak_diketahui">Belum terbaca</option></select></label>
         <span class="drno-note" id="lk-count"></span>
       </div>
       <div class="drno-table-wrap" style="max-height: 26rem" id="lk-acc" data-source="leak_accounts"></div>
@@ -605,7 +609,7 @@
     </div>
     <div class="drno-card">
       <h3 id="page-sejenis">Kandidat Page Facebook sejenis (nada takfiri / anti-thaghut)</h3>
-      <p class="drno-note">Usulan otomatis dari pencarian (ScrapeCreators, pihak ketiga). Hanya <b>Page publik</b> dengan pengikut di atas ambang yang diusulkan; profil pribadi, grup, dan akun kecil dibuang tanpa dicatat. <b>Skor nada</b> = porsi posting sampel yang memuat penanda ideologis kamus DRNO; ini kriteria pemantauan, bukan bukti sikap atau afiliasi. Page yang diterima admin ikut di-crawl pada siklus berikutnya. Jalankan penemuan baru di VPS: <code>./deploy/vps/drno.sh discover-pages</code>.</p>
+      <p class="drno-note">Usulan otomatis dari pencarian (ScrapeCreators, pihak ketiga). Hanya <b>Page publik</b> dengan pengikut di atas ambang (bawaan 1.000) yang diusulkan, dan tetap wajib diterima admin sebelum di-crawl. Profil pribadi, grup, dan Page kecil <b>tidak di-crawl</b>, tetapi kemunculannya <b>dicatat tanpa identitas</b> (pseudonim HMAC, tanpa nama/URL/teks) dan diringkas di bawah sebagai hitungan. <b>Skor nada</b> = porsi posting sampel yang memuat penanda ideologis kamus DRNO; ini kriteria pemantauan, bukan bukti sikap atau afiliasi. Page yang diterima admin ikut di-crawl pada siklus berikutnya. Jalankan penemuan baru di VPS: <code>./deploy/vps/drno.sh discover-pages</code>.</p>
       <div id="pg-cand"></div>
     </div>
   </section>
@@ -1664,13 +1668,18 @@
     const pl = document.getElementById('ent-plat').value, so = document.getElementById('ent-sort').value;
     const canon = [...canonicalTerms(q)];   // "thagut" juga menemukan entitas dengan kata kunci "thaghut"
     const hay = (r) => `${r.display_name} ${r.anon_label} ${r.entity_id} ${r.top_keywords}`.toLowerCase();
-    const rows = all.filter((r) => (!ty || (ty === 'public' ? r.type !== 'account' : r.type === 'account')) && (!pl || r.platform === pl)
+    const okType = (r) => !ty || (ty === 'public' ? r.type !== 'account' : ty === 'account' ? r.type === 'account' : r.type === 'account' && r.anon_class === ty);
+    document.getElementById('ent-anon-note').hidden = !(ty === 'anonim' || ty === 'tersamar');
+    const rows = all.filter((r) => okType(r) && (!pl || r.platform === pl)
       && (!q || hay(r).includes(q) || canon.some((t) => hay(r).includes(t))))
       .sort((a, b) => num(b[so]) - num(a[so]) || num(b.posts) - num(a.posts));
-    document.getElementById('ent-count').textContent = `${fmt(rows.length)} dari ${fmt(all.length)} entitas · ${fmt(all.filter((r) => r.type !== 'account').length)} bernama`;
+    const nAnon = all.filter((r) => r.anon_class === 'anonim').length, nUnk = all.filter((r) => r.type === 'account' && (!r.anon_class || r.anon_class === 'tidak_diketahui')).length;
+    document.getElementById('ent-count').textContent = `${fmt(rows.length)} dari ${fmt(all.length)} entitas · ${fmt(all.filter((r) => r.type !== 'account').length)} bernama · ${fmt(nAnon)} anonim` + (nUnk ? ` · ${fmt(nUnk)} anonimitas belum terbaca` : '');
     const nameCell = (r) => { const s = document.createElement('span'); s.className = 'ent-name'; s.textContent = r.display_name || r.anon_label || r.entity_id; if (!r.display_name) s.title = `Pseudonim: ${r.entity_id}`; return s; };
+    const ANON_ID = { anonim: 'Anonim', tersamar: 'Tersamar', terverifikasi: 'Terverifikasi', tidak_ada_tanda: 'Tanpa tanda', tidak_diketahui: '—' };
     const tag = (r) => { const s = document.createElement('span'); s.className = 'ent-tag' + (r.type !== 'account' ? ' pub' : ''); s.textContent = TYPE_ID[r.type] || r.type; return s; };
-    wrap.appendChild(makeTable([['Entitas', nameCell], ['Jenis', tag], ['Platform', (r) => PLAT_ID[r.platform] || r.platform], ['Unggahan', (r) => fmt(num(r.posts)), true],
+    const anonCell = (r) => (r.type === 'account' ? (ANON_ID[r.anon_class] ?? '—') : '');
+    wrap.appendChild(makeTable([['Entitas', nameCell], ['Jenis', tag], ['Anonimitas', anonCell], ['Platform', (r) => PLAT_ID[r.platform] || r.platform], ['Unggahan', (r) => fmt(num(r.posts)), true],
       ['Pemicu', (r) => fmt(num(r.trigger_posts)), true], ['Engagement', (r) => fmt(num(r.engagement)), true], ['Interaksi masuk', (r) => fmt(num(r.interactions_in)), true],
       ['Komunitas', (r) => r.community], ['Aktif', (r) => `${r.first_seen} – ${r.last_seen}`], ['Kata kunci utama', (r) => String(r.top_keywords).replaceAll(';', ', ')]],
     rows.slice(0, 400), (r) => { if (!r.community && r.community !== 0) return; sxSel = r.entity_id; root.querySelector('.drno-tab[data-tab="sna"]').click(); }));
@@ -1686,17 +1695,20 @@
     const acc = D('leak_accounts'), sig = D('leak_signals');
     if (!lkReady) {
       fillSelect(document.getElementById('lk-plat'), [...new Set(acc.map((r) => r.platform))].sort(), PLAT_ID);
-      ['lk-plat', 'lk-sig'].forEach((id) => document.getElementById(id).addEventListener('change', drawLeaks));
+      ['lk-plat', 'lk-sig', 'lk-anon'].forEach((id) => document.getElementById(id).addEventListener('change', drawLeaks));
       lkReady = true;
     }
     const pl = document.getElementById('lk-plat').value, sg = document.getElementById('lk-sig').value;
     const ok = (r) => !sg || (sg === 'migrasi' ? num(r.migration_signals) > 0 : sg === 'coded' ? num(r.coded_posts) > 0 : num(r.spaces) >= 2);
-    const rows = acc.filter((r) => (!pl || r.platform === pl) && ok(r));
-    document.getElementById('lk-count').textContent = `${fmt(rows.length)} akun · ${fmt(acc.filter((r) => num(r.migration_signals) > 0).length)} dengan ajakan migrasi · ${fmt(acc.filter((r) => num(r.spaces) >= 2).length)} penghubung`;
+    const an = document.getElementById('lk-anon').value, ac = (r) => r.anon_class || 'tidak_diketahui';
+    const okA = (r) => !an || (an === 'anon' ? ['anonim', 'tersamar'].includes(ac(r)) : ac(r) === an);
+    const rows = acc.filter((r) => (!pl || r.platform === pl) && ok(r) && okA(r));
+    document.getElementById('lk-count').textContent = `${fmt(rows.length)} akun · ${fmt(acc.filter((r) => num(r.migration_signals) > 0).length)} dengan ajakan migrasi · ${fmt(acc.filter((r) => num(r.spaces) >= 2).length)} penghubung · ${fmt(acc.filter((r) => ['anonim', 'tersamar'].includes(ac(r))).length)} anonim/tersamar`;
+    const LK_ANON = { anonim: 'Anonim', tersamar: 'Tersamar', terverifikasi: 'Terverifikasi', tidak_ada_tanda: 'Tanpa tanda', tidak_diketahui: '—' };
     const nm = (r) => { const s = document.createElement('span'); s.className = 'ent-name'; s.textContent = r.anon_label || r.entity_id; s.title = `Pseudonim: ${r.entity_id}`; return s; };
     const migs = (v) => String(v || '').split(';').filter(Boolean).map((k) => MIG_ID[k] || k).join(', ');
     wa.appendChild(makeTable([['Akun', nm], ['Platform', (r) => PLAT_ID[r.platform] || r.platform], ['Skor', (r) => fmt(num(r.score)), true],
-      ['Ajakan migrasi', (r) => fmt(num(r.migration_signals)), true], ['Jenis migrasi', (r) => migs(r.migration_types)], ['Bertermin', (r) => fmt(num(r.coded_posts)), true],
+      ['Anonimitas', (r) => LK_ANON[ac(r)] ?? '—'], ['Ajakan migrasi', (r) => fmt(num(r.migration_signals)), true], ['Jenis migrasi', (r) => migs(r.migration_types)], ['Bertermin', (r) => fmt(num(r.coded_posts)), true],
       ['Ruang', (r) => fmt(num(r.spaces)), true], ['Istilah', (r) => String(r.top_terms).replaceAll(';', ', ')], ['Aktif', (r) => `${r.first_seen} – ${r.last_seen}`]],
     rows.slice(0, 300), (r) => { sxSel = r.entity_id; root.querySelector('.drno-tab[data-tab="sna"]').click(); }));
     const ids = new Set(rows.map((r) => r.entity_id));
@@ -1733,6 +1745,15 @@
     const dec = new Map(PAGES.decisions.map((d) => [String(d.handle).toLowerCase(), d]));
     box.appendChild(line(`${fmt(PAGES.candidates.length)} kandidat · ambang pengikut ${fmt(num(PAGES.min_followers || 0))} · diperbarui ${PAGES.updated ? new Date(PAGES.updated).toLocaleString('id-ID') : 'belum pernah'}${PAGES.can_review ? '' : ' · hanya admin yang dapat meninjau'}`, 'drno-note'));
     if (!PAGES.candidates.length) { box.appendChild(line('Belum ada kandidat. Jalankan penemuan di VPS (lihat catatan di atas).', 'drno-note')); }
+    const REJ_ID = { profil_pribadi: 'Profil pribadi', grup: 'Grup', page_kecil: 'Page di bawah ambang' };
+    const rj = (PAGES.rejected && PAGES.rejected.rows) || [];
+    if (rj.length) {
+      box.appendChild(line('Ditemukan tetapi tidak dipantau (tanpa identitas; hitungan kumulatif). “Bernada” = cuplikan hasil pencarian memuat penanda kamus DRNO; “berulang” = muncul di ≥ 2 putaran pencarian.', 'drno-note'));
+      const w = document.createElement('div'); w.className = 'drno-table-wrap';
+      w.appendChild(makeTable([['Jenis', (r) => REJ_ID[r.jenis] || r.jenis], ['Jumlah', (r) => fmt(num(r.jumlah)), true], ['Bernada', (r) => fmt(num(r.bernada)), true],
+        ['Berulang', (r) => fmt(num(r.berulang)), true], ['Terakhir terlihat', (r) => r.terakhir]], rj));
+      box.appendChild(w);
+    }
     const pageCell = (c) => { const a = document.createElement('a'); a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = c.name || c.handle; return a; };
     const reviewCell = (c) => {
       const s = document.createElement('span'); s.style.display = 'flex'; s.style.gap = '4px'; s.style.flexWrap = 'wrap';
@@ -2223,7 +2244,7 @@
   }));
   placeNav(); drawBand(tabs[0]);
   const startTab = location.hash.slice(1);
-  if (['overview', 'platform', 'narasi', 'sna', 'entity', 'geo', 'mention', 'report', 'templates', 'generated', 'temporal', 'teori', 'metode', 'ego', 'crawl'].includes(startTab)) {
+  if (['overview', 'platform', 'narasi', 'sna', 'entity', 'geo', 'mention', 'report', 'templates', 'generated', 'temporal', 'teori', 'metode', 'ego', 'crawl', 'anon'].includes(startTab)) {
     const b = root.querySelector(`.drno-tab[data-tab="${startTab}"]`);
     if (b) { const more = b.closest('details'); if (more) more.open = true; b.click(); }
   }

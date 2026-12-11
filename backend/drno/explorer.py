@@ -46,8 +46,9 @@ def anon_labels(posts, inter, public_names) -> dict[str, str]:
     return out
 
 
-def entities(posts, inter, public_names, triggers: set, comm=None, metrics=None, limit: int = 600) -> list[dict]:
-    comm, metrics = comm or {}, metrics or {}
+def entities(posts, inter, public_names, triggers: set, comm=None, metrics=None, limit: int = 600, traits=None) -> list[dict]:
+    """traits: indikator anonimitas per pseudonim (drno.anonymity); hanya kelas turunan, tanpa nama/handle."""
+    comm, metrics, traits = comm or {}, metrics or {}, traits or {}
     agg = defaultdict(lambda: {"posts": 0, "trigger": 0, "eng": 0, "plat": Counter(), "days": [], "kw": Counter()})
     for p in posts:
         a = agg[p["author_id_pseudonym"]]
@@ -69,7 +70,8 @@ def entities(posts, inter, public_names, triggers: set, comm=None, metrics=None,
                      "interactions_in": deg_in.get(n, 0), "interactions_out": deg_out.get(n, 0),
                      "community": comm.get(n, ""), "pagerank": round(metrics.get(n, {}).get("pagerank", 0), 6),
                      "first_seen": min(a["days"]), "last_seen": max(a["days"]),
-                     "top_keywords": ";".join(k for k, _ in a["kw"].most_common(3))})
+                     "top_keywords": ";".join(k for k, _ in a["kw"].most_common(3)),
+                     "anon_class": ((traits.get(n) or {}).get("anon_class") or "tidak_diketahui") if kind == "account" else ""})
     # Entitas publik selalu disertakan; sisanya diurutkan menurut unggahan pemicu lalu volume
     rows.sort(key=lambda r: (r["type"] == "account", -r["trigger_posts"], -r["posts"], -r["interactions_in"]))
     return rows[:limit]

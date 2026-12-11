@@ -46,8 +46,9 @@ class XCollector(Collector):
                 "start_time": f"{job.date_from}T00:00:00Z" if job.date_from else None,
                 "tweet.fields": "created_at,author_id,lang,public_metrics,referenced_tweets,entities,in_reply_to_user_id,conversation_id",
                 "expansions": "author_id,referenced_tweets.id,referenced_tweets.id.author_id,entities.mentions.username,in_reply_to_user_id",
-                "user.fields": "username", **({"next_token": token} if token else {})})
+                "user.fields": "username,name,created_at,verified,profile_image_url", **({"next_token": token} if token else {})})
             ref_author = {t["id"]: t.get("author_id") for t in res.get("includes", {}).get("tweets", [])}
+            users = {u["id"]: u for u in res.get("includes", {}).get("users", [])}
             for t in res.get("data", []):
                 n += 1
                 inter = []
@@ -65,10 +66,19 @@ class XCollector(Collector):
                        "likes": sum(pm.get(k, 0) for k in ("like_count", "retweet_count", "reply_count", "quote_count")),
                        "reply_to": next((f"x:{r['id']}" for r in t.get("referenced_tweets", []) if r["type"] == "replied_to"), None),
                        "repost_of": next((f"x:{r['id']}" for r in t.get("referenced_tweets", []) if r["type"] in ("retweeted", "quoted")), None),
-                       "_interactions": inter}
+                       "_interactions": inter, "_profile": self.profile(users.get(t["author_id"]))}
             token = res.get("meta", {}).get("next_token")
             if not token:
                 break
+
+    @staticmethod
+    def profile(u):
+        """Ciri profil untuk indikator anonimitas (dipakai di memori, tidak disimpan)."""
+        if not u:
+            return None
+        img = u.get("profile_image_url")
+        return {"handle": u.get("username"), "name": u.get("name"), "verified": u.get("verified"),
+                "default_photo": ("default_profile_images" in img) if img else None, "created_at": u.get("created_at")}
 
     def to_record(self, raw, job, matched):
         rec = self.base_record(native_post_id=raw["id"], native_author_id=raw["author"], ts=raw["ts"], text=raw["text"],

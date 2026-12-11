@@ -20,9 +20,10 @@ DATASETS = ["overview", "weekly_platform", "context_counts", "stance_weekly", "k
             "temporal", "community_context", "narrative_nodes", "narrative_edges", "position_change", "platform_context",
             "platform_sentiment", "platform_stance", "platform_summary", "broker_nodes", "tie_summary", "homophily",
             "mixing_stance", "identity_markers", "sna_nodes", "sna_edges", "sna_posts", "trigger_terms", "hidden_terms",
-            "entities", "mentions_daily", "mentions_public", "geo_provinces", "leak_signals", "leak_accounts"]
+            "entities", "mentions_daily", "mentions_public", "geo_provinces", "leak_signals", "leak_accounts",
+            "anonymity", "anonymity_network"]
 # Berkas yang TIDAK pernah diunggah ke web (teks lengkap / antrean internal)
-NEVER_PUBLISH = {"posts_REAL.csv", "posts_SYNTHETIC.csv", "manual_review_queue.csv"}
+NEVER_PUBLISH = {"posts_REAL.csv", "posts_SYNTHETIC.csv", "manual_review_queue.csv", "anon_validation.csv"}
 
 HTML = """<!doctype html>
 <html lang="id">
@@ -92,6 +93,8 @@ def main():
             sys.exit(f"Berkas ego tidak lengkap di {ego_dir}: {miss}")
     body = body.replace("<!--EGO_NAV-->", ("<!--EGO_NAV:BEGIN-->\n" + (SRC / "assets" / "ego_nav.html").read_text(encoding="utf-8") + "<!--EGO_NAV:END-->") if ego_dir else "")
     body = body.replace("<!--EGO_PAGE-->", ("<!--EGO_PAGE:BEGIN-->\n" + (SRC / "assets" / "ego_page.html").read_text(encoding="utf-8") + "<!--EGO_PAGE:END-->") if ego_dir else "")
+    # Tab Anonimitas akun: hanya agregat per kelas, terbuka untuk semua pengguna yang login
+    body = body.replace("<!--ANON_PAGE-->", (SRC / "assets" / "anon_page.html").read_text(encoding="utf-8"))
     # Menu Monitoring crawling (khusus admin): selalu di mode php (index.php membuangnya untuk non-admin);
     # di mode static hanya dengan --crawl-demo (status contoh, tanpa penyimpanan) karena mode static tanpa login.
     crawl = a.mode == "php" or a.crawl_demo

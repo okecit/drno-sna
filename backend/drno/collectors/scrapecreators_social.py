@@ -101,7 +101,10 @@ class ScrapeCreatorsXCollector(_SCBase):
         return {"id": str(_first(u, "rest_id", "id_str", "id", default="") or _first(leg, "id_str", default="") or _first(t.get("legacy") or {}, "user_id_str", default="")),
                 "handle": _first(core, "screen_name", default="") or _first(leg, "screen_name", "username", "handle", default=""),
                 "name": _first(core, "name", default="") or _first(leg, "name", default=""),
-                "followers": int(_first(leg, "followers_count", "followers", default=0) or 0)}
+                "followers": int(_first(leg, "followers_count", "followers", default=0) or 0),
+                "verified": bool(_first(u, "is_blue_verified", default=False) or _first(leg, "verified", default=False)),
+                "default_photo": _first(leg, "default_profile_image", default=None),
+                "created_at": _first(core, "created_at", default=None) or _first(leg, "created_at", default=None)}
 
     def fetch(self, job: JobConfig):
         d0, d1 = _ts(f"{job.date_from}T00:00:00+00:00"), _ts(f"{job.date_to}T23:59:59+00:00")
@@ -158,7 +161,8 @@ class ScrapeCreatorsXCollector(_SCBase):
         return {"id": pid, "author": ident, "ts": ts, "text": _first(leg, "full_text", "text", default="") or _first(t, "full_text", "text", default=""),
                 "url": _first(t, "url"), "likes": int(_first(leg, "favorite_count", default=0) or 0) + int(_first(leg, "retweet_count", default=0) or 0),
                 "reply_to": f"x:{_first(leg, 'in_reply_to_status_id_str')}" if _first(leg, "in_reply_to_status_id_str") else None,
-                "_interactions": inter}
+                "_interactions": inter,
+                "_profile": {k: u.get(k) for k in ("handle", "name", "verified", "default_photo", "created_at")}}
 
 
 class ScrapeCreatorsInstagramCollector(_SCBase):
@@ -196,10 +200,19 @@ class ScrapeCreatorsInstagramCollector(_SCBase):
                 url = _first(p, "url", "permalink") or (f"https://www.instagram.com/p/{sc}/" if sc else None)
                 pid = str(_first(p, "id", "pk", default="") or sc)
                 yield {"id": pid, "author": ident, "ts": ts, "text": text, "url": url,
-                       "likes": int(_first(p, "like_count", "likes", default=0) or 0) + int(_first(p, "comment_count", "comments", default=0) or 0)}
+                       "likes": int(_first(p, "like_count", "likes", default=0) or 0) + int(_first(p, "comment_count", "comments", default=0) or 0),
+                       "_profile": self.ig_profile(o)}
                 if url and commented < self.comment_posts:
                     commented += 1
                     yield from self._comments(url, pid, ident)
+
+    @staticmethod
+    def ig_profile(o):
+        """Instagram: foto bawaan hanya bila API memberi has_anonymous_profile_picture; umur akun tidak tersedia."""
+        if not o or not o.get("username"):
+            return None
+        return {"handle": o.get("username"), "name": o.get("full_name") if "full_name" in o else None,
+                "verified": o.get("is_verified"), "default_photo": o.get("has_anonymous_profile_picture")}
 
     def _comments(self, url, pid, owner):
         res = self._call("/v2/instagram/post/comments", {"url": url})
@@ -211,4 +224,5 @@ class ScrapeCreatorsInstagramCollector(_SCBase):
                 continue
             yield {"id": str(_first(c, "id", "pk")), "author": ident or "ig_unknown_commenter", "ts": ts, "text": _first(c, "text", default="") or "",
                    "url": url, "likes": int(_first(c, "like_count", default=0) or 0), "reply_to": f"instagram:{pid}", "_thread": pid,
-                   "_interactions": [(owner, "comment")] if ident and ident != owner else []}
+                   "_interactions": [(owner, "comment")] if ident and ident != owner else [],
+                   "_profile": self.ig_profile(u) if ident else None}
