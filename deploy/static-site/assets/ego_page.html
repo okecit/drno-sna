@@ -74,6 +74,12 @@
 #ego details.drno-card p, #ego details.drno-card li { font-size: 13px; line-height: 1.6; }
 #ego .eg-foot { font-size: 11px; color: var(--color-fg-muted); line-height: 1.6; }
 #ego [hidden] { display: none !important; }
+.eg-hit { fill: transparent; cursor: pointer; transition: fill .15s; }
+.eg-hit:hover { fill: color-mix(in srgb, var(--eg-navy) 10%, transparent); stroke: color-mix(in srgb, var(--eg-navy) 35%, transparent); stroke-dasharray: 3 3; }
+.eg-hit.on { fill: color-mix(in srgb, var(--eg-navy) 6%, transparent); }
+.eg-hitrow { border-radius: 6px; padding: 2px 4px; }
+.eg-hitrow:hover { background: color-mix(in srgb, var(--eg-navy) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) { .eg-hit { transition: none; } }
 </style>
 <section class="drno-page" id="ego">
   <div class="eg-banner" id="eg-banner"><b>TAMPILAN TERBATAS (admin).</b> Memuat data ego…</div>
@@ -127,7 +133,7 @@
     <div class="drno-card"><div class="eg-head"><h3>Gambaran kelompok</h3><span class="eg-muted" id="ek-ctx"></span></div>
       <div class="eg-muted">Nilai tengah (median) dengan rentang tengah (kuartil 1 sampai 3). Angka ini ringkasan kelompok, bukan penilaian terhadap satu informan.</div>
       <div class="eg-kpis" id="ek-kpis"></div></div>
-    <div class="drno-card"><div class="eg-head"><h3>Sebaran per periode</h3><span class="eg-muted">klik periode untuk memilihnya</span></div>
+    <div class="drno-card"><div class="eg-head"><h3>Sebaran per periode</h3><span class="eg-muted">Klik kolom <b>T1</b>, <b>T2</b>, atau <b>T3</b> pada grafik untuk memilih periode</span></div>
       <div class="eg-muted">Garis tipis = nilai terendah sampai tertinggi, kotak = kuartil 1 sampai 3, garis tebal = median. Kelompok dengan informan kurang dari 5 tidak ditampilkan.</div>
       <div class="eg-kpis" id="ek-box" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))"></div></div>
     <div class="eg-2">
@@ -427,7 +433,7 @@
           + `<rect x="${cx - 16}" y="${y(v.q3)}" width="32" height="${Math.max(1, y(v.q1) - y(v.q3))}" fill="color-mix(in srgb, var(--eg-navy) ${on ? 55 : 18}%, var(--card-bg))" stroke="var(--eg-navy)"/><line x1="${cx - 16}" x2="${cx + 16}" y1="${y(v.med)}" y2="${y(v.med)}" stroke="var(--eg-navy)" stroke-width="3"/>`;
         else s += `<text x="${cx}" y="${BH / 2}" text-anchor="middle" font-size="9" fill="var(--color-fg-muted)">n&lt;5</text>`;
         s += `<text x="${cx}" y="${BH - 18}" text-anchor="middle" font-size="10" font-weight="${on ? 700 : 400}" fill="var(--color-fg)">${per}</text><text x="${cx}" y="${BH - 6}" text-anchor="middle" font-size="9" fill="var(--color-fg-muted)">n=${v.n}</text>`
-          + `<rect x="${cx - 22}" y="0" width="44" height="${BH}" fill="transparent" style="cursor:pointer" data-act="gper" data-v="${per}"/>`;
+          + `<rect class="eg-hit${on ? ' on' : ''}" x="${cx - 22}" y="2" width="44" height="${BH - 2}" rx="6" data-act="gper" data-v="${per}"><title>Pilih periode ${per}${PER[per] ? ' · ' + PER[per] : ''}</title></rect>`;
       });
       return `<div class="eg-kpi"><span class="l">${l}</span>${s}</svg></div>`;
     }).join('');
@@ -435,7 +441,7 @@
     $('ek-med').innerHTML = '<div class="eg-muted" style="margin:6px 0"><span style="color:var(--eg-navy)">■</span> Luring &nbsp; <span style="color:var(--eg-teal)">■</span> Daring &nbsp; <span style="color:var(--eg-gold)">■</span> Daring + luring</div>' + periods.map((x) => {
       const r = rowsP(x), a = d3.mean(r, (q) => q.pct_luring) || 0, b = d3.mean(r, (q) => q.pct_daring_saja) || 0, c = d3.mean(r, (q) => q.pct_campuran) || 0, t = a + b + c || 1, on = x === p;
       const seg = (v, col, lab) => v > 0 ? `<div style="width:${100 * v / t}%;background:${col};opacity:${on ? 1 : 0.65};color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden">${v / t >= 0.06 ? Math.round(100 * v / t) + '%' : ''}</div>` : '';
-      return `<div style="display:flex;align-items:center;gap:10px;margin:8px 0;cursor:pointer" data-act="gper" data-v="${x}"><span style="width:22px;font-size:12px;font-weight:${on ? 700 : 400}">${x}</span><div style="flex:1;display:flex;height:22px;border-radius:4px;overflow:hidden">${seg(a, 'var(--eg-navy)')}${seg(b, 'var(--eg-teal)')}${seg(c, 'var(--eg-gold)')}</div></div>`;
+      return `<div class="eg-hitrow" style="display:flex;align-items:center;gap:10px;margin:8px 0;cursor:pointer" data-act="gper" data-v="${x}" title="Pilih periode ${x}"><span style="width:22px;font-size:12px;font-weight:${on ? 700 : 400}">${x}</span><div style="flex:1;display:flex;height:22px;border-radius:4px;overflow:hidden">${seg(a, 'var(--eg-navy)')}${seg(b, 'var(--eg-teal)')}${seg(c, 'var(--eg-gold)')}</div></div>`;
     }).join('');
     // cakupan
     const giW = gi.filter(wv), cons = d3.rollups(giW, (v) => v.length, (r) => r.persetujuan || '(kosong)');
