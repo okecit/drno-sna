@@ -134,3 +134,25 @@ def periods(weeks=WEEKS, step=1):
         e = (START + timedelta(weeks=w + step) - timedelta(days=1)).date().isoformat()
         out.append((f"M{w + 1:02d}" if step == 1 else f"P{w // step + 1}", s, e))
     return out
+
+
+# Peluang kelas anonimitas per arketipe (SINTETIS). Selisih sengaja moderat: anonimitas umum di semua kelompok,
+# sehingga dashboard melatih pembacaan pembanding, bukan "anonim = radikal".
+ANON_MIX = {"default": (0.04, 0.22, 0.30, 0.34, 0.10), "akademik": (0.15, 0.08, 0.22, 0.47, 0.08),
+            "kluster_sensitif": (0.0, 0.42, 0.30, 0.16, 0.12)}
+
+
+def synthetic_traits(d: dict, seed: int = 31) -> dict:
+    """{pseudonim: indikator anonimitas} SINTETIS untuk akun individu (tanpa mengubah urutan acak generate())."""
+    from .anonymity import CLASSES
+    rng, out = random.Random(seed), {}
+    for a in d["authors"]:
+        if a["author_type"] != "individual":
+            continue
+        cls = rng.choices(CLASSES, weights=ANON_MIX.get(a["archetype"], ANON_MIX["default"]))[0]
+        sig = {"anonim": ["foto_bawaan", "nama_pengguna_acak"], "tersamar": [rng.choice(["foto_bawaan", "nama_pengguna_acak", "tanpa_nama_tampilan"])],
+               "terverifikasi": ["terverifikasi"]}.get(cls, [])
+        baru = rng.random() < (0.3 if a["archetype"] == "kluster_sensitif" else 0.12)
+        out[a["author_pseudonym"]] = {"anon_class": cls, "anon_signals": sig + (["akun_baru"] if baru else []),
+                                      "account_created_month": None, "akun_baru": baru}
+    return out

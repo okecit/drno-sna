@@ -65,8 +65,19 @@ def resolve_share_link(url: str, transport=None) -> str:
         return url
 
 
+def page_url(handle: str) -> str:
+    """Handle -> URL Page. ID angka (Page tanpa nama pengguna) memakai bentuk profile.php?id=."""
+    handle = handle.strip()
+    if handle.startswith("http"):
+        return handle
+    return f"https://www.facebook.com/profile.php?id={handle}" if handle.isdigit() else f"https://www.facebook.com/{handle}"
+
+
 def page_handle(page: str) -> str:
-    """'https://www.facebook.com/bnptri/' -> 'bnptri'; ID angka dibiarkan."""
+    """'https://www.facebook.com/bnptri/' -> 'bnptri'; 'profile.php?id=123' -> '123'; ID angka dibiarkan."""
+    m = re.search(r"facebook\.com/profile\.php\?(?:.*&)?id=(\d+)", page)
+    if m:
+        return m.group(1)
     h = re.sub(r"^(https?://)?(www\.|m\.|web\.)?facebook\.com/", "", page.strip()).split("?")[0].strip("/")
     return h.split("/")[0] if h else page.strip()
 

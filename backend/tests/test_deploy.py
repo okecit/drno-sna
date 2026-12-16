@@ -17,7 +17,7 @@ def test_build_static_site_excludes_sensitive(tmp_path):
     assert (out / "index.html").exists() and (out / ".htaccess").exists() and (out / "assets" / "d3.v7.min.js").exists()
     assert not (out / "data" / "posts_REAL.csv").exists()
     m = json.loads((out / "data" / "manifest.json").read_text())
-    assert len(m["datasets"]) == 24
+    assert len(m["datasets"]) == 26  # + anonymity, anonymity_network
     html = (out / "index.html").read_text()
     assert "noindex" in html and "https://" not in html.split("<body>")[0]  # tanpa CDN eksternal
     assert "d3.csv(" not in (out / "assets" / "drno-runtime.js").read_text()  # patuh CSP (tanpa eval)

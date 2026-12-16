@@ -1,0 +1,288 @@
+<style>
+.cr-note { border: 1px solid var(--color-warn); color: var(--color-warn); border-radius: var(--cds-radius); padding: 10px 14px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.cr-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); }
+.cr-strip .drno-card { gap: 2px; }
+.cr-l { font-size: 12px; color: var(--color-fg-muted); }
+.cr-v { font-size: 15px; font-weight: 650; }
+.cr-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cds-gap-md); align-items: start; }
+@media (max-width: 1100px) { .cr-cols { grid-template-columns: 1fr; } }
+.cr-col h3 { margin: 0 0 4px; }
+.cr-tool { border: 1px solid var(--card-line); border-radius: 12px; padding: 12px; display: grid; gap: 6px; background: var(--card-bg); margin-top: 10px; }
+.cr-tool-h { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.cr-tool-n { font-weight: 650; font-size: 14px; }
+.cr-small { font-size: 12px; color: var(--color-fg-muted); }
+.cr-badge { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 650; white-space: nowrap; border: 1px solid transparent; }
+.cr-ok { background: #e6f6ee; color: #146c43; } .cr-warn { background: #fff4e0; color: #9a5b00; } .cr-bad { background: #fde8e8; color: #b42318; } .cr-off { background: var(--card-line); color: var(--color-fg-muted); }
+[data-theme="dark"] .cr-ok { background: #123d2a; color: #8be0b3; } [data-theme="dark"] .cr-warn { background: #3d2c0b; color: #f5c46b; } [data-theme="dark"] .cr-bad { background: #4a1a17; color: #f6a19a; }
+.cr-prob { font-size: 12.5px; color: #b42318; } [data-theme="dark"] .cr-prob { color: #f6a19a; }
+.cr-sw { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; cursor: pointer; }
+.cr-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cr-tbl th, .cr-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--card-line); vertical-align: top; }
+.cr-tbl th { font-size: 12px; color: var(--color-fg-muted); font-weight: 600; }
+.cr-tbl td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.cr-rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cds-gap-md); }
+@media (max-width: 1100px) { .cr-rules { grid-template-columns: 1fr; } }
+.cr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.cr-chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--card-line); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12.5px; }
+.cr-chip.core { padding-right: 10px; color: var(--color-fg-muted); }
+.cr-dict { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.cr-dict th, .cr-dict td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--card-line); }
+.cr-dict th { font-size: 12.5px; font-weight: 600; white-space: nowrap; width: 11rem; }
+.cr-dict th small { display: block; font-weight: 400; color: var(--color-fg-muted); }
+.cr-chip.r-inti { padding-right: 10px; border-color: var(--color-brand, #3b3f8f); font-weight: 600; }
+.cr-chip.r-luas, .cr-chip.r-penanda { padding-right: 10px; border-style: dashed; }
+.cr-chip.r-pembanding { padding-right: 10px; color: var(--color-fg-muted); background: var(--color-bg-subtle, rgba(127,127,127,.08)); }
+.cr-chip.r-tambahan { padding-right: 10px; border-color: #b7791f; }
+.cr-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12px; color: var(--color-fg-muted); margin: 6px 0; }
+.cr-chip button { border: 0; background: transparent; color: var(--color-fg-muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 4px; }
+.cr-chip small { color: var(--color-fg-muted); }
+.cr-add { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-add input, .cr-add select, .cr-lim input, .cr-nat textarea, .cr-save input { border: 1px solid var(--card-line); border-radius: 10px; background: var(--card-bg); color: var(--color-fg); padding: 7px 10px; font: inherit; font-size: 13px; }
+.cr-add input { flex: 1 1 10rem; }
+.cr-lim { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 10px; }
+.cr-lim label, .cr-nat label { display: grid; gap: 4px; font-size: 12.5px; }
+.cr-lim input { width: 100%; box-sizing: border-box; }
+.cr-nat { display: grid; gap: 10px; }
+.cr-nat textarea { width: 100%; box-sizing: border-box; min-height: 58px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.cr-save { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cr-save input { flex: 1 1 16rem; }
+.cr-msg { font-size: 13px; }
+.cr-msg.err { color: #b42318; } .cr-msg.ok { color: #146c43; }
+.cr-hist li { margin: 0 0 6px; font-size: 12.5px; }
+.cr-q { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; white-space: pre-wrap; word-break: break-word; color: var(--color-fg-muted); margin: 0; }
+details.cr-d summary { cursor: pointer; font-size: 13px; }
+</style>
+<section class="drno-page" id="crawl">
+  <div class="cr-note" id="cr-banner">KHUSUS ADMIN · Status alat pengumpul data dan aturan kata kunci crawling. Perubahan aturan berlaku pada siklus worker berikutnya dan tercatat sebagai versi baru.</div>
+  <div class="cr-strip" id="cr-strip"></div>
+  <div class="drno-card"><h3>Status alat crawling</h3>
+    <p class="drno-note">Status dibaca dari run terakhir di database. Pesan galat disaring: kunci API tidak pernah ditampilkan. Sakelar <b>Aktif</b> ikut disimpan bersama aturan di bawah.</p>
+    <div class="cr-cols" id="cr-tools"></div></div>
+  <div class="drno-card"><h3>Riwayat run</h3>
+    <div style="overflow:auto"><table class="cr-tbl" id="cr-runs"><thead><tr><th>Waktu</th><th>Alat</th><th>Status</th><th class="n">Diambil</th><th class="n">Disimpan</th><th>Masalah</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="drno-card"><h3>Kata kunci &amp; aturan crawling</h3>
+    <p class="drno-note">Istilah inti kamus (v1.0–v1.1) dikunci: istilah itu menentukan relevansi "di topik" dan keterbandingan antarperiode. Tambahan dari menu ini menjadi kamus <b>v1.3-aturan-dashboard</b>; pengecualian berlaku untuk semua platform, termasuk yang tidak memakai query Boolean.</p>
+    <div class="cr-rules">
+      <div>
+        <h4>Istilah tambahan</h4>
+        <div class="cr-chips" id="cr-inc"></div>
+        <div class="cr-add"><input id="cr-inc-t" maxlength="60" placeholder="istilah baru, mis. kafir zimmi"><select id="cr-inc-g"></select><button type="button" class="btn-brand" id="cr-inc-add">Tambah</button></div>
+        <h4>Istilah pengecualian (AND NOT)</h4>
+        <div class="cr-chips" id="cr-exc"></div>
+        <div class="cr-add"><input id="cr-exc-t" maxlength="60" placeholder="mis. sinetron, film horor"><button type="button" class="btn-ghost" id="cr-exc-add">Kecualikan</button></div>
+        <details class="cr-d" style="margin-top:10px"><summary>Kamus kata kunci per kelompok (<span id="cr-core-n">0</span> istilah terkunci<span id="cr-dict-v"></span>)</summary>
+          <div class="cr-legend"><span class="cr-chip r-inti">inti</span> penentu relevansi "di topik"
+            <span class="cr-chip r-luas">penanda</span> dihitung, tetapi sendirian tidak membuat unggahan relevan
+            <span class="cr-chip r-pembanding">pembanding</span> istilah keagamaan umum, bukan sinyal ekstremisme
+            <span class="cr-chip r-tambahan">tambahan</span> kamus v1.3 dari menu ini</div>
+          <p class="cr-small" id="cr-dict-sum"></p>
+          <table class="cr-dict" id="cr-dict"></table>
+          <p class="cr-small">Satu istilah bisa masuk lebih dari satu kelompok. Arahkan kursor ke istilah untuk melihat varian ejaan dan versi kamusnya. Istilah terkunci tidak bisa diubah di sini; perubahannya harus lewat versi kamus baru agar keterbandingan antarperiode terjaga.</p>
+        </details>
+      </div>
+      <div>
+        <h4>Batas per run</h4>
+        <div class="cr-lim" id="cr-lim"></div>
+        <h4>Query asli platform</h4>
+        <div class="cr-nat" id="cr-nat"></div>
+      </div>
+    </div>
+    <h4>Query Boolean yang dipakai siklus terakhir</h4>
+    <p class="cr-q" id="cr-query">—</p>
+    <div class="cr-save" style="margin-top:12px"><input id="cr-note" maxlength="200" placeholder="Catatan perubahan (dicatat di riwayat)"><button type="button" class="btn-brand" id="cr-save">Simpan aturan</button><button type="button" class="btn-ghost" id="cr-reset">Batalkan perubahan</button><span class="cr-msg" id="cr-msg"></span></div>
+  </div>
+  <div class="drno-card"><h3>Riwayat perubahan aturan</h3><ul class="cr-hist" id="cr-hist"></ul></div>
+</section>
+<script>
+(function () {
+  const btn = document.querySelector('.drno-tab[data-tab="crawl"]');
+  if (!btn) return;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dt = (s) => (s ? new Date(s).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
+  const nf = (n) => Number(n || 0).toLocaleString('id-ID');
+  const CAT = { open_source: 'Open source / gratis', api_resmi: 'API resmi (berkuota)', berbayar: 'Berbayar pihak ketiga' };
+  const STATE = { ok: ['Berjalan baik', 'cr-ok'], sebagian: ['Sebagian berhasil', 'cr-warn'], dibatasi: ['Kena batas laju', 'cr-warn'],
+    gagal: ['Gagal', 'cr-bad'], nonaktif: ['Dinonaktifkan', 'cr-off'], belum_dikonfigurasi: ['Belum dikonfigurasi', 'cr-off'], belum_berjalan: ['Belum berjalan', 'cr-off'] };
+  const RUN = { success: ['berhasil', 'cr-ok'], partial: ['sebagian', 'cr-warn'], rate_limited: ['dibatasi', 'cr-warn'], failed: ['gagal', 'cr-bad'], running: ['berjalan', 'cr-warn'] };
+  const GROUP = { ideologis: 'Penanda ideologis', jaringan_ekstrem: 'Jaringan / aksi', radikalisasi: 'Radikalisasi', terorisme: 'Terorisme',
+    narasi_digital: 'Narasi digital', politik_keagamaan: 'Politik keagamaan', konflik: 'Konflik', pencegahan: 'Pencegahan', keagamaan: 'Keagamaan (pembanding)' };
+  const LIMIT = { x_max: 'X API: maks. unggahan per run', yt_videos: 'YouTube: video per query', web_max: 'Scrapling: maks. artikel per run',
+    sc_max_calls: 'ScrapeCreators: maks. kredit per run', scrape_every_hours: 'Scrapling: jeda antar-run (jam)' };
+  const NAT = { youtube: 'YouTube (| = OR, - = NOT)', youtube_ideo: 'YouTube penanda ideologis', x: 'X API (sintaks X)' };
+  let S = null, draft = null, dirty = false, timer = null, loading = false;
+  const isDemo = () => !!(S && S.demo);
+  const clone = (o) => JSON.parse(JSON.stringify(o || {}));
+  function fromConfig(c) {
+    c = clone(c);
+    return { include_terms: c.include_terms || [], exclude_terms: c.exclude_terms || [], platforms: c.platforms || {}, limits: c.limits || {}, native: c.native || {} };
+  }
+  function msg(t, kind) { const m = $('cr-msg'); m.textContent = t || ''; m.className = 'cr-msg' + (kind ? ' ' + kind : ''); }
+  async function load(statusOnly) {
+    if (loading) return; loading = true;
+    try {
+      let j = null;
+      if (window.DRNO_DATA_URL) {
+        const r = await fetch('crawl_config.php', { credentials: 'same-origin', cache: 'no-store' });
+        j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+      } else {
+        const r = await fetch('data/crawl_demo.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error('Status contoh tidak tersedia (HTTP ' + r.status + ')');
+        j = await r.json();
+      }
+      if (statusOnly && S) { S.status = j.status; } else { S = j; if (!dirty) draft = fromConfig(j.config); }
+      if (!statusOnly) msg('');
+    } catch (e) { msg('Gagal memuat: ' + e.message, 'err'); }
+    loading = false; draw();
+  }
+  function setDirty(v) { dirty = v; $('cr-reset').disabled = !v; if (v) msg('Ada perubahan yang belum disimpan.', ''); }
+  function drawStrip() {
+    const st = S.status || {}, w = st.worker || {}, cf = st.config || {};
+    const saved = (S.config && S.config.version) || 0, used = cf.version || 0;
+    const cells = [
+      ['Fase worker', esc(w.phase || '—'), w.phase_at ? 'sejak ' + dt(w.phase_at) : ''],
+      ['Siklus terakhir dimulai', dt(w.cycle_started), ''],
+      ['Heartbeat terakhir', dt(w.heartbeat), st.generated_at ? 'status ditulis ' + dt(st.generated_at) : 'status belum ditulis worker'],
+      ['Perkiraan siklus berikutnya', dt(w.next_cycle), st.interval_hours ? 'interval ' + st.interval_hours + ' jam' : ''],
+      ['Aturan dipakai worker', 'v' + used + ' · ' + esc(cf.source || 'bawaan'), saved > used ? `v${saved} tersimpan, berlaku siklus berikutnya` : 'sesuai versi tersimpan'],
+    ];
+    $('cr-strip').innerHTML = cells.map(([l, v, s]) => `<div class="drno-card"><span class="cr-l">${l}</span><span class="cr-v">${v}</span><span class="cr-small">${esc(s)}</span></div>`).join('')
+      + ((cf.errors || []).length ? `<div class="drno-card" style="grid-column:1/-1"><span class="cr-prob"><b>Aturan terbaru tidak valid, worker memakai ${esc(cf.source)}:</b> ${esc(cf.errors.join('; '))}</span></div>` : '');
+    $('cr-query').textContent = cf.query || '—';
+  }
+  function drawTools() {
+    const tools = (S.status && S.status.tools) || (S.meta.tools || []).map((t) => ({ ...t, state: 'belum_berjalan', enabled: true }));
+    const by = {};
+    tools.forEach((t) => { (by[t.category] = by[t.category] || []).push(t); });
+    $('cr-tools').innerHTML = Object.keys(CAT).map((c) => `<div class="cr-col"><h3>${CAT[c]}</h3>${(by[c] || []).map((t) => {
+      const on = draft.platforms[t.id] !== undefined ? draft.platforms[t.id] : t.enabled !== false;
+      const st = on ? (t.state === 'nonaktif' ? 'belum_berjalan' : t.state) : 'nonaktif';
+      const [lab, cls] = STATE[st] || [st, 'cr-off'];
+      const l = t.last, rc = t.recent || {};
+      return `<div class="cr-tool"><div class="cr-tool-h"><span class="cr-tool-n">${esc(t.name)}</span><span class="cr-badge ${cls}">${lab}</span></div>
+        <span class="cr-small">${esc(t.cost)}</span>
+        ${t.configured === false ? '<span class="cr-small">Kredensial/berkas belum diisi di server (.env / config).</span>' : ''}
+        ${l ? `<span class="cr-small">Run terakhir ${dt(l.at)} · diambil ${nf(l.fetched)} · disimpan ${nf(l.inserted)}</span>` : ''}
+        ${l && l.problem ? `<span class="cr-prob" title="${esc(l.error)}">${esc(l.problem)}</span>` : ''}
+        ${t.recent ? `<span class="cr-small">10 run terakhir: ${rc.success || 0} berhasil · ${rc.partial || 0} sebagian · ${(rc.failed || 0) + (rc.rate_limited || 0)} gagal/dibatasi</span>` : ''}
+        <label class="cr-sw"><input type="checkbox" data-tool="${esc(t.id)}" ${on ? 'checked' : ''} ${S.can_edit ? '' : 'disabled'}> Aktif</label></div>`;
+    }).join('') || '<p class="cr-small">Tidak ada alat.</p>'}</div>`).join('');
+  }
+  function drawRuns() {
+    const names = Object.fromEntries((S.meta.tools || []).map((t) => [t.id, t.name]));
+    const runs = (S.status && S.status.runs) || [];
+    $('cr-runs').querySelector('tbody').innerHTML = runs.map((r) => {
+      const [lab, cls] = RUN[r.status] || [r.status, 'cr-off'];
+      return `<tr><td>${dt(r.at)}</td><td>${esc(names[r.tool] || r.tool)}</td><td><span class="cr-badge ${cls}">${lab}</span></td><td class="n">${nf(r.fetched)}</td><td class="n">${nf(r.inserted)}</td><td title="${esc(r.error)}">${esc(r.problem || '')}</td></tr>`;
+    }).join('') || '<tr><td colspan="6">Belum ada run tercatat. Status ditulis worker setelah siklus berikutnya.</td></tr>';
+  }
+  function chip(text, sub, onRemove) {
+    const s = document.createElement('span'); s.className = 'cr-chip' + (onRemove ? '' : ' core');
+    s.innerHTML = esc(text) + (sub ? ` <small>${esc(sub)}</small>` : '');
+    if (onRemove && S.can_edit) { const b = document.createElement('button'); b.type = 'button'; b.title = 'Hapus'; b.textContent = '×'; b.addEventListener('click', onRemove); s.appendChild(b); }
+    return s;
+  }
+  function drawDict() {
+    const D = S.meta.dictionary, tb = $('cr-dict'); tb.innerHTML = '';
+    if (!D) {  // metadata lama tanpa kamus: tampilkan daftar istilah apa adanya
+      const tr = tb.insertRow(), td = tr.insertCell(); td.className = 'cr-chips';
+      (S.meta.core_terms || []).forEach((t) => td.appendChild(chip(t))); $('cr-core-n').textContent = (S.meta.core_terms || []).length; return;
+    }
+    const ROLE = { inti: 'inti', luas: 'penanda', penanda: 'penanda', pembanding: 'pembanding' };
+    const add = (draft.include_terms || []).map((x) => ({ term: x.term, groups: [x.group], role: 'tambahan', version: 'v1.3-aturan-dashboard', variants: [] }));
+    const all = [...D.terms, ...add], order = Object.keys(GROUP);
+    const groups = [...new Set(all.flatMap((t) => t.groups))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    groups.forEach((g) => {
+      const ts = all.filter((t) => t.groups.includes(g)).sort((a, b) => a.term.localeCompare(b.term, 'id'));
+      const tr = tb.insertRow(), th = document.createElement('th');
+      th.innerHTML = `${esc(GROUP[g] || g)}<small>${ts.length} istilah</small>`; tr.appendChild(th);
+      const td = tr.insertCell(); td.className = 'cr-chips';
+      ts.forEach((t) => {
+        const c = document.createElement('span'); c.className = 'cr-chip r-' + t.role; c.textContent = t.term;
+        c.title = `${ROLE[t.role] || t.role} · ${t.version}` + (t.variants.length ? ` · varian: ${t.variants.join(', ')}` : '');
+        td.appendChild(c);
+      });
+    });
+    const n = (r) => D.terms.filter((t) => r.includes(t.role)).length;
+    $('cr-core-n').textContent = D.terms.length;
+    $('cr-dict-v').textContent = ' · ' + D.versions.join(' + ');
+    $('cr-dict-sum').textContent = `${n(['inti'])} inti · ${n(['luas', 'penanda'])} penanda · ${n(['pembanding'])} pembanding` + (add.length ? ` · ${add.length} tambahan` : '') + ` · ${groups.length} kelompok`;
+  }
+  function drawRules() {
+    const ed = !!S.can_edit;
+    const inc = $('cr-inc'); inc.innerHTML = '';
+    draft.include_terms.forEach((x, i) => inc.appendChild(chip(x.term, GROUP[x.group] || x.group, () => { draft.include_terms.splice(i, 1); setDirty(true); drawRules(); })));
+    if (!draft.include_terms.length) inc.innerHTML = '<span class="cr-small">Belum ada istilah tambahan.</span>';
+    const exc = $('cr-exc'); exc.innerHTML = '';
+    draft.exclude_terms.forEach((t, i) => exc.appendChild(chip(t, '', () => { draft.exclude_terms.splice(i, 1); setDirty(true); drawRules(); })));
+    if (!draft.exclude_terms.length) exc.innerHTML = '<span class="cr-small">Belum ada pengecualian (bawaan: lowongan).</span>';
+    drawDict();
+    const g = $('cr-inc-g'); if (!g.options.length) (S.meta.groups || []).forEach((x) => { const o = document.createElement('option'); o.value = x; o.textContent = GROUP[x] || x; g.appendChild(o); });
+    $('cr-lim').innerHTML = Object.entries(S.meta.limits || {}).map(([k, b]) => `<label>${esc(LIMIT[k] || k)}
+      <input type="number" data-lim="${k}" min="${b.min}" max="${b.max}" step="1" placeholder="bawaan ${b.default}" value="${draft.limits[k] ?? ''}" ${ed ? '' : 'disabled'}>
+      <span class="cr-small">${b.min}–${b.max} · kosong = bawaan/.env</span></label>`).join('');
+    $('cr-nat').innerHTML = Object.entries(S.meta.native || {}).map(([k, b]) => `<label>${esc(NAT[k] || k)}
+      <textarea data-nat="${k}" maxlength="${b.max}" placeholder="kosong = query bawaan worker" ${ed ? '' : 'disabled'}>${esc(draft.native[k] || '')}</textarea>
+      <span class="cr-small" data-cnt="${k}">${(draft.native[k] || '').length}/${b.max} karakter</span></label>`).join('');
+    ['cr-inc-t', 'cr-inc-g', 'cr-inc-add', 'cr-exc-t', 'cr-exc-add', 'cr-note', 'cr-save'].forEach((id) => { $(id).disabled = !ed; });
+    $('cr-reset').disabled = !dirty;
+  }
+  function drawHist() {
+    const h = ((S.config && S.config.history) || []).slice().reverse();
+    const sm = (s) => Object.entries(s || {}).filter(([, v]) => v && v.length).map(([k, v]) => `${k.replace('_', ' ')}: ${v.map(esc).join(', ')}`).join(' · ');
+    $('cr-hist').innerHTML = h.map((x) => `<li><b>v${x.version}</b> · ${dt(x.at)} · ${esc(x.by)}${x.note ? ' · “' + esc(x.note) + '”' : ''}${sm(x.summary) ? '<br><span class="cr-small">' + sm(x.summary) + '</span>' : ''}</li>`).join('')
+      || '<li class="cr-small">Belum ada perubahan; worker memakai aturan bawaan.</li>';
+  }
+  function draw() {
+    if (!S) return;
+    if (!draft) draft = fromConfig(S.config);
+    if (isDemo()) $('cr-banner').textContent = 'MODE LOKAL (CONTOH) · Status di bawah adalah data SINTETIS untuk melihat tampilan. Pengubahan aturan hanya dapat dilakukan di server (mode login, admin).';
+    drawStrip(); drawTools(); drawRuns(); drawRules(); drawHist();
+  }
+  const norm = (t) => String(t || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  $('cr-inc-add').addEventListener('click', () => {
+    const t = norm($('cr-inc-t').value); if (!t) return;
+    if ((S.meta.core_terms || []).includes(t)) { msg(`'${t}' sudah termasuk istilah inti.`, 'err'); return; }
+    if (draft.exclude_terms.includes(t)) { msg(`'${t}' ada di daftar pengecualian.`, 'err'); return; }
+    if (!draft.include_terms.some((x) => x.term === t)) draft.include_terms.push({ term: t, group: $('cr-inc-g').value });
+    $('cr-inc-t').value = ''; setDirty(true); drawRules();
+  });
+  $('cr-exc-add').addEventListener('click', () => {
+    const t = norm($('cr-exc-t').value); if (!t) return;
+    if ((S.meta.core_terms || []).includes(t)) { msg(`'${t}' adalah istilah inti dan tidak boleh dikecualikan.`, 'err'); return; }
+    if (draft.include_terms.some((x) => x.term === t)) { msg(`'${t}' ada di daftar tambahan.`, 'err'); return; }
+    if (!draft.exclude_terms.includes(t)) draft.exclude_terms.push(t);
+    $('cr-exc-t').value = ''; setDirty(true); drawRules();
+  });
+  ['cr-inc-t', 'cr-exc-t'].forEach((id) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $(id === 'cr-inc-t' ? 'cr-inc-add' : 'cr-exc-add').click(); }));
+  $('crawl').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.tool) { draft.platforms[t.dataset.tool] = t.checked; setDirty(true); drawTools(); }
+    if (t.dataset.lim) { const v = t.value.trim(); if (v === '') delete draft.limits[t.dataset.lim]; else draft.limits[t.dataset.lim] = Math.round(Number(v)); setDirty(true); }
+  });
+  $('crawl').addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.dataset.nat) { draft.native[t.dataset.nat] = t.value; const c = document.querySelector(`[data-cnt="${t.dataset.nat}"]`); if (c) c.textContent = t.value.length + '/' + t.maxLength + ' karakter'; setDirty(true); }
+  });
+  $('cr-reset').addEventListener('click', () => { draft = fromConfig(S.config); setDirty(false); msg(''); draw(); });
+  $('cr-save').addEventListener('click', async () => {
+    if (!S.can_edit) return;
+    const csrf = document.querySelector('.drno-userbar input[name="csrf"]')?.value || '';
+    const cfg = clone(draft);
+    Object.keys(cfg.native).forEach((k) => { if (!String(cfg.native[k]).trim()) delete cfg.native[k]; });
+    $('cr-save').disabled = true; msg('Menyimpan…');
+    try {
+      const r = await fetch('crawl_config.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ csrf, config: cfg, note: $('cr-note').value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { msg(j.error || 'Gagal (' + r.status + ')', 'err'); }
+      else { S = j; draft = fromConfig(j.config); dirty = false; $('cr-note').value = ''; draw(); msg(`Tersimpan sebagai v${j.config.version}. Berlaku pada siklus worker berikutnya.`, 'ok'); }
+    } catch (e) { msg('Gagal terhubung ke server.', 'err'); }
+    $('cr-save').disabled = false;
+  });
+  function start() { load(false); clearInterval(timer); timer = setInterval(() => { if (document.getElementById('crawl').classList.contains('on') && !document.hidden) load(true); }, 60000); }
+  btn.addEventListener('click', start);
+  if (location.hash === '#crawl') start();
+})();
+</script>

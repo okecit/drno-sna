@@ -8,15 +8,32 @@ drno_headers();
 header('Content-Type: application/json; charset=utf-8');
 define('DRNO_PAGE_CAND', DRNO_PRIVATE . '/page_candidates.json');
 define('DRNO_PAGE_REV', DRNO_PRIVATE . '/page_review.json');
+define('DRNO_PAGE_REJ', DRNO_PRIVATE . '/page_rejected.json');
 
 function pr_decode($raw, $key) {
   $d = $raw ? json_decode($raw, true) : null;
   return (is_array($d) && isset($d[$key]) && is_array($d[$key])) ? $d : [$key => []];
 }
+// Ringkasan kandidat yang TIDAK diusulkan (profil pribadi, grup, Page kecil): hanya hitungan, tanpa pseudonim
+function pr_rejected() {
+  $r = pr_decode(@file_get_contents(DRNO_PAGE_REJ), 'items');
+  $agg = [];
+  foreach ($r['items'] as $it) {
+    if (!is_array($it)) continue;
+    $j = preg_replace('/[^a-z_]/', '', (string) ($it['jenis'] ?? 'lain'));
+    if (!isset($agg[$j])) $agg[$j] = ['jenis' => $j, 'jumlah' => 0, 'bernada' => 0, 'berulang' => 0, 'terakhir' => ''];
+    $agg[$j]['jumlah']++;
+    if (($it['nada_cuplikan'] ?? 0) > 0) $agg[$j]['bernada']++;
+    if (($it['seen'] ?? 0) >= 2) $agg[$j]['berulang']++;
+    $ls = (string) ($it['last_seen'] ?? '');
+    if ($ls > $agg[$j]['terakhir']) $agg[$j]['terakhir'] = $ls;
+  }
+  return ['updated' => $r['updated'] ?? null, 'rows' => array_values($agg)];
+}
 function pr_out($rev, $admin) {
   $cand = pr_decode(@file_get_contents(DRNO_PAGE_CAND), 'candidates');
   echo json_encode(['can_review' => $admin, 'candidates' => $cand['candidates'], 'updated' => $cand['updated'] ?? null,
-                    'min_followers' => $cand['min_followers'] ?? null, 'decisions' => $rev['decisions']], JSON_UNESCAPED_UNICODE);
+                    'min_followers' => $cand['min_followers'] ?? null, 'decisions' => $rev['decisions'], 'rejected' => pr_rejected()], JSON_UNESCAPED_UNICODE);
 }
 
 $users = drno_users();

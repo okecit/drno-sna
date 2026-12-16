@@ -1,0 +1,121 @@
+<style>
+#anon .an-warn { border: 1px solid color-mix(in srgb, #e0a526 70%, transparent); background: color-mix(in srgb, #e0a526 10%, var(--card-bg)); border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.55; }
+#anon .an-ctl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+#anon .an-seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+#anon .an-seg button { border: 0; background: transparent; color: var(--color-fg); padding: 7px 13px; font: inherit; font-size: 13px; cursor: pointer; }
+#anon .an-seg button + button { border-left: 1px solid var(--card-line); }
+#anon .an-seg button[aria-pressed="true"] { background: var(--ui-indigo); color: #fff; }
+#anon .an-lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); }
+#anon .an-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 10px; }
+#anon .an-kpi { border: 1px solid var(--card-line); border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
+#anon .an-kpi .l { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); }
+#anon .an-kpi .v { font-size: 24px; font-weight: 700; }
+#anon .an-kpi .s { font-size: 11px; color: var(--color-fg-muted); }
+#anon .an-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { #anon .an-2 { grid-template-columns: 1fr; } }
+#anon svg { width: 100%; height: auto; display: block; }
+#anon table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#anon th, #anon td { padding: 8px 9px; border-bottom: 1px solid var(--card-line); text-align: right; }
+#anon th:first-child, #anon td:first-child { text-align: left; }
+#anon th { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); }
+#anon .an-muted { font-size: 12px; color: var(--color-fg-muted); line-height: 1.55; }
+#anon .an-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-fg-muted); }
+#anon .an-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+#anon details p, #anon details li { font-size: 13px; line-height: 1.6; }
+</style>
+<section class="drno-page" id="anon">
+  <div class="an-warn"><b>Variabel yang diuji, bukan penanda.</b> Kelas anonimitas dihitung otomatis dari ciri profil (foto bawaan, nama pengguna berpola acak, tanpa nama tampilan, verifikasi, umur akun). Anonimitas umum dimiliki pengguna biasa; tab ini hanya membandingkan kelompok. Nama, nama pengguna, dan foto tidak disimpan, dan tidak ada daftar akun.</div>
+  <div class="drno-card"><div class="an-ctl"><span class="an-lbl">Platform</span><div class="an-seg" id="an-plat"></div></div></div>
+  <div class="an-kpis" id="an-kpis"></div>
+  <div class="an-2">
+    <div class="drno-card"><h3>Komposisi akun: di topik vs di luar topik</h3>
+      <div class="an-muted">Pembanding tingkat dasar. Kalau porsi akun anonim di topik hampir sama dengan di luar topik, anonimitas tidak khas bagi wacana ini.</div>
+      <div id="an-comp"></div><div class="an-legend" id="an-leg"></div></div>
+    <div class="drno-card"><h3>Porsi unggahan pemicu per kelas</h3>
+      <div class="an-muted">Unggahan di topik yang memuat istilah pemicu inti. Garis = selang kepercayaan 95% (Wilson). Selang yang saling tumpang tindih berarti belum ada perbedaan yang meyakinkan.</div>
+      <div id="an-trig"></div></div>
+  </div>
+  <div class="drno-card"><h3>Rincian per kelas</h3>
+    <div style="overflow:auto"><table id="an-tbl"></table></div>
+    <div class="an-muted" id="an-note"></div></div>
+  <div class="drno-card"><h3>Posisi dalam jaringan interaksi</h3>
+    <div class="an-muted">Median degree dan betweenness per kelas, serta banyaknya akun di 10% betweenness teratas (semua platform). Ringkasan kelompok, bukan peringkat akun.</div>
+    <div style="overflow:auto"><table id="an-net"></table></div></div>
+  <details class="drno-card"><summary><b>Cara kerja, batas, dan validasi</b></summary>
+    <ul>
+      <li><b>Kelas:</b> <i>terverifikasi</i> (lencana) · <i>anonim</i> (≥ 2 dari 3 tanda penyamaran) · <i>tersamar</i> (1 tanda) · <i>tidak ada tanda</i> (0 tanda; bukan bukti identitas asli) · <i>tidak diketahui</i> (ciri terukur kurang dari 2).</li>
+      <li><b>Cakupan per platform:</b> X lengkap (foto, nama, verifikasi, umur akun); Instagram tanpa umur akun; YouTube baru nama pengguna sehingga umumnya “tidak diketahui”; komentator Facebook hampir selalu tidak diketahui.</li>
+      <li><b>Pembanding:</b> akun yang hanya muncul di unggahan di luar topik (cocok kueri, tanpa istilah inti). Pembanding ini terbatas pada data yang terkumpul, bukan seluruh pengguna platform.</li>
+      <li><b>Validasi:</b> analisis menulis sampel acak per kelas ke berkas privat <code>anon_validation.csv</code> (tidak dipublikasikan). Peneliti membuka URL, mengisi kolom <code>penilaian_peneliti</code>, lalu menjalankan <code>python -m drno.anonymity agreement anon_validation.csv</code> untuk akurasi dan Cohen's kappa.</li>
+      <li><b>Etika:</b> tidak ada pelacakan akun ganda/sinonim per individu dan tidak ada penautan lintas platform. Pola akun terkoordinasi direncanakan sebagai analisis perilaku tingkat komunitas.</li>
+    </ul></details>
+  <div class="drno-note" id="an-err" hidden></div>
+</section>
+<script>
+(function () {
+  const btn = document.querySelector('.drno-tab[data-tab="anon"]');
+  if (!btn) return;
+  const $ = (id) => document.getElementById(id);
+  const CL = ['terverifikasi', 'anonim', 'tersamar', 'tidak_ada_tanda', 'tidak_diketahui'];
+  const NAME = { terverifikasi: 'Terverifikasi', anonim: 'Anonim', tersamar: 'Tersamar', tidak_ada_tanda: 'Tidak ada tanda', tidak_diketahui: 'Tidak diketahui' };
+  const COL = { terverifikasi: '#2563c9', anonim: '#c2410c', tersamar: '#e0a526', tidak_ada_tanda: '#13998c', tidak_diketahui: '#9ca3af' };
+  const PLAT = { semua: 'Semua', x: 'X', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', news: 'Berita' };
+  const url = (f) => window.DRNO_DATA_URL ? window.DRNO_DATA_URL + encodeURIComponent(f) + '&v=' + Date.now() : 'data/' + f + '?v=' + Date.now();
+  const pct = (k, n) => n ? Math.round(100 * k / n) + '%' : '—';
+  function wilson(k, n) { if (!n) return [0, 0]; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; }
+  let R = null, N = null, plat = 'semua', loading = false;
+  async function csv(f) {
+    const r = await fetch(url(f), { cache: 'no-store', credentials: 'same-origin' });
+    if (!r.ok) throw new Error(f + ' · HTTP ' + r.status);
+    return d3.csvParse((await r.text()).replace(/^﻿/, ''), d3.autoType);
+  }
+  async function load() {
+    if (R || loading) return; loading = true;
+    try { [R, N] = await Promise.all([csv('anonymity.csv'), csv('anonymity_network.csv').catch(() => [])]); $('an-err').hidden = true; }
+    catch (e) { $('an-err').textContent = 'Data anonimitas belum tersedia: ' + e.message + '. Jalankan analisis ulang setelah crawling.'; $('an-err').hidden = false; }
+    loading = false; draw();
+  }
+  function draw() {
+    if (!R) return;
+    const plats = [...new Set(R.map((r) => r.platform))];
+    if (!plats.includes(plat)) plat = 'semua';
+    $('an-plat').innerHTML = plats.map((p) => `<button type="button" data-p="${p}" aria-pressed="${p === plat}">${PLAT[p] || p}</button>`).join('');
+    const rows = CL.map((c) => R.find((r) => r.platform === plat && r.kelas === c) || { kelas: c, akun_topik: 0, akun_luar_topik: 0, unggahan_topik: 0, unggahan_pemicu: 0, unggahan_menolak: 0, akun_baru: 0 });
+    const sum = (k) => d3.sum(rows, (r) => r[k]);
+    const At = sum('akun_topik'), Ao = sum('akun_luar_topik'), known = At - (rows[4].akun_topik || 0);
+    const an = rows[1], rest = rows.filter((r) => r.kelas !== 'anonim' && r.kelas !== 'tidak_diketahui');
+    const tAn = an.unggahan_topik ? an.unggahan_pemicu / an.unggahan_topik : NaN, tRest = d3.sum(rest, (r) => r.unggahan_topik) ? d3.sum(rest, (r) => r.unggahan_pemicu) / d3.sum(rest, (r) => r.unggahan_topik) : NaN;
+    $('an-kpis').innerHTML = [
+      ['Akun di topik', At, `${pct(known, At)} terukur (bukan “tidak diketahui”)`],
+      ['Anonim di topik', pct(an.akun_topik, known), `${an.akun_topik} dari ${known} akun terukur`],
+      ['Anonim di luar topik', pct(an.akun_luar_topik, Ao - (rows[4].akun_luar_topik || 0)), `pembanding · ${Ao} akun di luar topik`],
+      ['Rasio porsi pemicu', isNaN(tAn) || isNaN(tRest) || !tRest ? '—' : (tAn / tRest).toFixed(2).replace('.', ',') + '×', 'anonim dibanding kelas terukur lain'],
+    ].map(([l, v, s]) => `<div class="an-kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></div>`).join('');
+    // komposisi
+    const bar = (lab, key, tot, y) => { let x = 120, s = `<text x="0" y="${y + 15}" font-size="12" fill="var(--color-fg)">${lab}</text>`;
+      rows.forEach((r) => { const w = tot ? 360 * r[key] / tot : 0; if (w > 0) s += `<rect x="${x}" y="${y}" width="${w}" height="22" fill="${COL[r.kelas]}"><title>${NAME[r.kelas]}: ${r[key]} (${pct(r[key], tot)})</title></rect>` + (w > 28 ? `<text x="${x + w / 2}" y="${y + 15}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${pct(r[key], tot)}</text>` : ''); x += w; });
+      return s + `<text x="486" y="${y + 15}" font-size="10" fill="var(--color-fg-muted)">n=${tot}</text>`; };
+    $('an-comp').innerHTML = `<svg viewBox="0 0 520 80" role="img" aria-label="Komposisi kelas akun">${bar('Di topik', 'akun_topik', At, 8)}${bar('Di luar topik', 'akun_luar_topik', Ao, 44)}</svg>`;
+    $('an-leg').innerHTML = CL.map((c) => `<span><i style="background:${COL[c]}"></i>${NAME[c]}</span>`).join('');
+    // porsi pemicu dengan selang
+    const W = 520, x = (v) => 130 + v * 330, mx = Math.min(1, (d3.max(rows, (r) => wilson(r.unggahan_pemicu, r.unggahan_topik)[1]) || 0.1) * 1.15);
+    const sx = (v) => 130 + (v / mx) * 330;
+    let s = `<svg viewBox="0 0 ${W} ${rows.length * 30 + 30}" role="img" aria-label="Porsi unggahan pemicu">`;
+    rows.forEach((r, i) => { const y = 18 + i * 30, [lo, hi] = wilson(r.unggahan_pemicu, r.unggahan_topik), p = r.unggahan_topik ? r.unggahan_pemicu / r.unggahan_topik : null;
+      s += `<text x="0" y="${y + 4}" font-size="12" fill="var(--color-fg)">${NAME[r.kelas]}</text>`;
+      if (p == null) { s += `<text x="${sx(0)}" y="${y + 4}" font-size="11" fill="var(--color-fg-muted)">tidak ada unggahan</text>`; return; }
+      s += `<line x1="${sx(lo)}" x2="${sx(hi)}" y1="${y}" y2="${y}" stroke="${COL[r.kelas]}" stroke-width="2.5"/><circle cx="${sx(p)}" cy="${y}" r="5" fill="${COL[r.kelas]}"/><text x="${W - 4}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--color-fg)">${(100 * p).toFixed(1).replace('.', ',')}% · n=${r.unggahan_topik}</text>`; });
+    const ty = rows.length * 30 + 12; s += `<line x1="${sx(0)}" x2="${sx(mx)}" y1="${ty - 6}" y2="${ty - 6}" stroke="var(--cds-chart-axis)"/>` + [0, mx / 2, mx].map((t) => `<text x="${sx(t)}" y="${ty + 8}" text-anchor="middle" font-size="9" fill="var(--color-fg-muted)">${Math.round(t * 100)}%</text>`).join('');
+    $('an-trig').innerHTML = s + '</svg>';
+    $('an-tbl').innerHTML = '<thead><tr><th>Kelas</th><th>Akun di topik</th><th>Akun di luar topik</th><th>Unggahan di topik</th><th>Pemicu</th><th>Menolak / kontra</th><th>Akun baru (&lt; 90 hari)</th></tr></thead><tbody>'
+      + rows.map((r) => `<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${COL[r.kelas]};margin-right:6px"></i>${NAME[r.kelas]}</td><td>${r.akun_topik}</td><td>${r.akun_luar_topik}</td><td>${r.unggahan_topik}</td><td>${r.unggahan_pemicu} (${pct(r.unggahan_pemicu, r.unggahan_topik)})</td><td>${r.unggahan_menolak} (${pct(r.unggahan_menolak, r.unggahan_topik)})</td><td>${r.akun_baru} (${pct(r.akun_baru, r.akun_topik)})</td></tr>`).join('') + '</tbody>';
+    $('an-note').textContent = rows[4].akun_topik / (At || 1) > 0.5 ? 'Lebih dari separuh akun belum terukur pada platform ini; jangan menarik kesimpulan dari kelas lain.' : 'Akun media, Page, dan komentator tanpa identitas tidak dihitung.';
+    $('an-net').innerHTML = N && N.length ? '<thead><tr><th>Kelas</th><th>Akun dalam jaringan</th><th>Median degree</th><th>Median betweenness</th><th>Di 10% betweenness teratas</th></tr></thead><tbody>'
+      + N.map((r) => `<tr><td>${NAME[r.kelas] || r.kelas}</td><td>${r.akun}</td><td>${(+r.median_degree).toFixed(3).replace('.', ',')}</td><td>${(+r.median_betweenness).toFixed(4).replace('.', ',')}</td><td>${r.di_10persen_teratas} (${pct(r.di_10persen_teratas, r.akun)})</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td>Belum ada jaringan interaksi.</td></tr></tbody>';
+  }
+  $('an-plat').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { plat = b.dataset.p; draw(); } });
+  btn.addEventListener('click', load);
+  if (location.hash === '#anon') load();
+})();
+</script>

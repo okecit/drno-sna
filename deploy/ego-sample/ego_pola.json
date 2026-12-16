@@ -1,0 +1,35 @@
+{
+ "prereg_date": "2026-12-10",
+ "catatan": "DATA BUATAN. Aturan contoh.",
+ "patterns": [
+  {
+   "id": "P1",
+   "judul": "Geser ke daring dengan lingkaran sepaham",
+   "pembanding": false,
+   "deskripsi": "Porsi hubungan daring naik tajam dari T1 ke T2 dan sebagian besar alter T2 sepaham",
+   "aturan": "pct_daring:T2-T1>=30;pct_sepaham:T2>=65"
+  },
+  {
+   "id": "P2",
+   "judul": "Penghubung antar lingkaran daring",
+   "pembanding": false,
+   "deskripsi": "Ego menjadi penghubung alter yang tidak saling kenal (ego betweenness tinggi) dengan porsi daring besar",
+   "aturan": "betw:T2>=15;pct_daring:T2>=30"
+  },
+  {
+   "id": "P3",
+   "judul": "Melepas bertahap",
+   "pembanding": false,
+   "deskripsi": "Porsi sepaham dan porsi daring sama-sama turun dari T2 ke T3",
+   "aturan": "pct_sepaham:T3-T2<=-25;pct_daring:T3-T2<=-25"
+  },
+  {
+   "id": "P4",
+   "judul": "Daring tanpa lingkaran sepaham (pembanding)",
+   "pembanding": true,
+   "deskripsi": "Banyak hubungan daring di T2 tetapi alter sebagian besar tidak sepaham",
+   "aturan": "pct_daring:T2>=25;pct_sepaham:T2<=50"
+  }
+ ],
+ "sha256": "c8c22c003fce954a7f4b5051362cdb5a8189418972aadd560b72edbe11fe891d"
+}

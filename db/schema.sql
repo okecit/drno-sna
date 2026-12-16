@@ -79,6 +79,10 @@ CREATE TABLE author (
     public_entity_name TEXT,                       -- hanya untuk media/organisasi publik
     first_seen      TIMESTAMPTZ,
     last_seen       TIMESTAMPTZ,
+    anon_class      TEXT,                          -- indikator anonimitas (drno.anonymity): kelas turunan saja
+    anon_signals    TEXT[] NOT NULL DEFAULT '{}',  -- kode tanda; nama/handle/foto TIDAK disimpan
+    account_created_month DATE,                    -- dibulatkan ke bulan
+    akun_baru       BOOLEAN,
     CHECK (author_type <> 'individual' OR public_entity_name IS NULL)
 );
 

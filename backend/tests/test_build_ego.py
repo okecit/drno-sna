@@ -27,7 +27,9 @@ def test_ego_sample_php_tidak_masuk_manifest(tmp_path):
     assert r.returncode == 0, r.stderr
     out = tmp_path / "s"
     assert 'id="ego"' in (out / "private" / "app.html").read_text(encoding="utf-8")
-    assert {p.name for p in (out / "data").glob("ego_*")} == {"ego_alters.csv", "ego_ties.csv", "ego_altertie.csv"}
+    assert {p.name for p in (out / "data").glob("ego_*")} == {"ego_alters.csv", "ego_ties.csv", "ego_altertie.csv", "ego_meta.json",
+                                                              "ego_group_metrics.csv", "ego_group_informan.csv", "ego_pola.json"}
+    assert not list((out / "data").glob("ego_kom*"))  # Komunitas DRNO tidak pernah ikut build server
     ids = {d["id"] for d in json.loads((out / "data" / "manifest.json").read_text())["datasets"]}
     assert not any(i.startswith("ego") for i in ids)
 

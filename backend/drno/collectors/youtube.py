@@ -64,13 +64,15 @@ class YouTubeCollector(Collector):
                 a = s.get("authorChannelId", {}).get("value")
                 yield {"id": top["id"], "author": a or "anon", "ts": s["publishedAt"], "text": s.get("textOriginal", ""),
                        "url": f"https://www.youtube.com/watch?v={vid}&lc={top['id']}", "likes": s.get("likeCount", 0),
-                       "reply_to": f"youtube:{vid}", "_thread": vid, "_interactions": [(owner, "comment")] if a else []}
+                       "reply_to": f"youtube:{vid}", "_thread": vid, "_interactions": [(owner, "comment")] if a else [],
+                       "_profile": {"handle": s.get("authorDisplayName")} if a else None}
                 for rp in th.get("replies", {}).get("comments", []):
                     r = rp["snippet"]
                     ra = r.get("authorChannelId", {}).get("value")
                     yield {"id": rp["id"], "author": ra or "anon", "ts": r["publishedAt"], "text": r.get("textOriginal", ""),
                            "url": f"https://www.youtube.com/watch?v={vid}&lc={rp['id']}", "likes": r.get("likeCount", 0),
-                           "reply_to": f"youtube:{top['id']}", "_thread": vid, "_interactions": [(a, "comment_reply")] if (ra and a) else []}
+                           "reply_to": f"youtube:{top['id']}", "_thread": vid, "_interactions": [(a, "comment_reply")] if (ra and a) else [],
+                           "_profile": {"handle": r.get("authorDisplayName")} if ra else None}
             page = res.get("nextPageToken")
             if not page:
                 break
